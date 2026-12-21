@@ -1,263 +1,140 @@
-# 🧠 OpenClaw AI Daily · 你的个人 AI 前沿学习系统
+<h1 align="center">🍿 AI Daily Pulse · 装在你自己 Agent 里的微信 AI 吃瓜智囊</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-active-success?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License">
-  <img src="https://img.shields.io/badge/Powered_by-OpenClaw-purple?style=for-the-badge" alt="OpenClaw">
-  <img src="https://img.shields.io/badge/Knowledge-Obsidian-7C3AED?style=for-the-badge" alt="Obsidian">
+  <a href="./README.md"><b>简体中文</b></a> · <a href="./README_EN.md">English</a>
 </p>
 
 <p align="center">
-  <b>每天 8 分钟 · 10 道题 · 1 张知识图谱</b><br/>
-  用 AI Agent 自动化你的 AI 前沿知识学习，把"刷手机"变成"长知识"
+  <img src="https://img.shields.io/badge/version-v2.0-10B981?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/WeChat-Native_ClawBot_(iLink)-07C160?style=for-the-badge" alt="WeChat ClawBot">
+  <img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Codex-7C3AED?style=for-the-badge" alt="Multi-Agent">
+  <img src="https://img.shields.io/badge/Brain-Built--in_%7C_GitHub_Models_%7C_DeepSeek-2563EB?style=for-the-badge" alt="3 Brain Modes">
+  <img src="https://img.shields.io/badge/Deps-Zero_Pip-F59E0B?style=for-the-badge" alt="Zero Pip">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
+</p>
+
+<p align="center">
+  <b>脱离 OpenClaw · 原生直连个人微信 ClawBot · 结合你真实工作上下文 · 难度直降 90% 的 5 张轻松趣味卡</b><br/>
+  为 <b>Antigravity</b>、<b>Claude Code</b>、<b>Codex</b> 等现代 AI Agent 打造：每天 2 分钟，不考背书不焦虑，在微信里轻松吃瓜长谈资
+</p>
+
+<p align="center">
+  🌐 在线体验：<a href="https://scalesky.cc"><b>scalesky.cc</b></a> · 📖 <a href="./docs/wechat-setup.md"><b>微信 ClawBot 扫码直连指南</b></a> · 🧩 <a href="./SKILL.md"><b>Agent Skill</b></a>
 </p>
 
 ---
 
-## ✨ 为什么做这个？
+## ✨ 为什么从 v1.0 颠覆重构到 `ai-daily-pulse` v2.0？
 
-> "我不是 AI 从业者，但 AI 正在影响我的工作。我想跟上前沿，但没有时间每天读几十篇论文。"
-
-这是 Scale 的困惑，也是很多人的困惑。
-
-**OpenClaw AI Daily** 用 **AI Agent 完全自动化** 解决这个问题：
-
-```
-              ┌─────────────────────────────────┐
-              │  每晚 20:00 自动触发              │
-              │       ↓                          │
-              │  SerpAPI 搜索全球 AI 新闻        │
-              │       ↓                          │
-              │  web_fetch 抓取原文深度阅读      │
-              │       ↓                          │
-              │  LLM 生成 10 道选择题            │
-              │       ↓                          │
-              │  推送到 Telegram / WebChat       │
-              │       ↓                          │
-              │  ❓ 你在 Telegram 里答题         │
-              │       ↓                          │
-              │  🔍 自动批改 + 盲区分析          │
-              │       ↓                          │
-              │  🧠 写入 Obsidian 知识图谱       │
-              └─────────────────────────────────┘
-```
-
-**全自动。零操作。** 你只需要在 Telegram 里回复 `1③ 2② 3①...`，剩下的全部交给 Agent。
+| 维度 | 旧版 v1.0 (`openclaw-ai-daily`) | 全新 v2.0 (`ai-daily-pulse`) |
+|---|---|---|
+| **微信直连方式** | 仅支持 Telegram，依赖 OpenClaw | **零龙虾原生直连微信官方 ClawBot**（纯 Python 直连腾讯 `ilinkai.weixin.qq.com` 协议，扫码即进个人微信列表，支持双向聊天互动；同时兼容企业微信 / WxPusher / Server酱 / 飞书 / 钉钉） |
+| **适配 Agent** | 强绑定 OpenClaw | **原生面向 Antigravity / Claude Code / Codex / Cursor**（标准 `SKILL.md` + AI 一键代部署） |
+| **内容与难度** | 10 道硬核四选一，答错标红叉 | **难度直降 90%**：5 张 2 分钟趣味卡（⚡真假吃瓜 / 🎯直觉猜猜 / 🔮生活类比 / 💬压轴无对错站队），答错变成温暖的「💡冷知识反转」+ 今日冲浪称号 + 概念图鉴 |
+| **个性化价值** | 千人一面通用新闻 | **结合你的真实情况推送**：读取你本机私密画像（永不上传），每条新闻和每张卡都给出一句直击痛点的 **「🎯 和你有关」** |
+| **大模型选择** | 写死特定 API | **3 种大脑自由切换**：① 复用你自己的 Agent 内置大脑（**0 Key**）② GitHub Actions 免费 **GitHub Models**（**免申请第三方 Key**）③ 自定义 **DeepSeek / 通义 / OpenAI API** |
+| **资讯与依赖** | 依赖限额 SerpAPI | **免 Key 并发一手源**（HuggingFace Daily Papers / HN 定向搜索 / OpenAI & Verge & TechCrunch & Google AI RSS）+ **0 第三方 `pip` 依赖** |
 
 ---
 
-## 🎯 核心亮点
+## 🏗️ 系统架构
 
-| 特性 | 说明 |
-|------|------|
-| 🤖 **全自动 Agent 流水线** | 搜索→阅读→出题→推送→批改→图谱，0 人工干预 |
-| 📊 **10 大知识领域覆盖** | 产业趋势 / 技术方向 / 重大发布 / 政策治理 / 企业战略 / 学术前沿 / Agent 智能体 / AI+科学 / 安全对齐 / 开源生态 |
-| 🧠 **Obsidian 知识图谱** | 每道题自动生成概念页，每日笔记成为知识网络的入口节点 |
-| 🔍 **个性化盲区分析** | 答错的题自动映射到知识盲区，推荐学习资源 |
-| 📱 **Telegram 原生交互** | 下班路上、睡前刷一下，像聊天一样答题 |
-| 🗂️ **Cron 定时调度** | 隔离会话独立执行，主会话处理答题交互 |
+```mermaid
+flowchart TD
+    P["👤 个人实况画像 (仅存本机 .local.yaml)<br/>身份 · 在做项目 · 关注词 · 屏蔽噪音"] --> B
+    P --> C
+    A["🆓 免费一手资讯源<br/>HF Daily Papers · HN 定向检索 · OpenAI/Verge/TC/Google RSS"] --> B["scripts/fetch_news.py<br/>并发抓取 + 画像加权 + 14天去重"]
+    B --> C{"scripts/generate_daily.py<br/>3 种大脑模式自由切换"}
+    C -->|"--brain agent (0 Key)"| C1["🤖 复用 Antigravity / Claude Code / Codex 内置大脑"]
+    C -->|"--brain github (免申请Key)"| C2["☁️ GitHub Models (GITHUB_TOKEN)"]
+    C -->|"--brain api"| C3["🔑 自定义 DeepSeek / 通义 / OpenAI"]
+
+    C1 --> D["📦 结构化数据底座<br/>data/issues/YYYY-MM-DD.json + glossary.json"]
+    C2 --> D
+    C3 --> D
+
+    D --> E1["💚 原生微信 ClawBot (scripts/wechat_clawbot.py)<br/>脱离 OpenClaw · 扫码直连个人微信 · 双向聊天互动"]
+    D --> E2["💬 9 通道多端推送 (scripts/notify.py)<br/>企业微信 / WxPusher / Server酱 / 飞书 / 钉钉 / Bark / TG"]
+    D --> E3["🧠 Obsidian 双链日报 + AI 概念图鉴"]
+    D --> E4["🌐 scalesky.cc (GitHub Pages 交互活站)"]
+```
 
 ---
 
-## 🏗️ 架构
+## 🚀 3 分钟实战上手
 
+### 方式 1：脱离 OpenClaw，扫码直连个人微信 ClawBot（⭐ 最丝滑）
+
+全程 **0 第三方 `pip install`**，纯 Python 标准库即可运行：
+
+```bash
+git clone https://github.com/fishflysky/ai-daily-pulse.git
+cd ai-daily-pulse
+
+# 1. 弹出微信官方 ClawBot 绑定二维码，手机微信扫一下确认（凭据仅存本机，绝不上传）
+python3 scripts/wechat_clawbot.py --login
+
+# 2. 抓取今日一手新闻并生成 5 张轻松趣味卡（--mock 可先 0 Key 体验）
+python3 scripts/run_daily.py --mock --skip-notify
+
+# 3. 开启个人微信双向互动（在微信给 ClawBot 发“你好”或“今日吃瓜”立即收到卡片！）
+python3 scripts/wechat_clawbot.py --listen
 ```
-┌──────────────────────────────────────────────────────┐
-│                    OpenClaw Gateway                   │
-│  ┌──────────────┐  ┌──────────────┐  ┌────────────┐ │
-│  │  Cron Job     │  │  Main Session │  │  Subagent  │ │
-│  │  每日 20:00   │  │  答题+批改    │  │  新闻采集  │ │
-│  └──────┬───────┘  └──────┬───────┘  └─────┬──────┘ │
-│         │                 │                │         │
-└─────────┼─────────────────┼────────────────┼─────────┘
-          │                 │                │
-          ▼                 ▼                ▼
-   ┌──────────┐    ┌──────────────┐   ┌───────────┐
-   │ Telegram │    │ Obsidian 仓库│   │  SerpAPI  │
-   │  推送+答题│    │  知识图谱     │   │  新闻搜索 │
-   └──────────┘    └──────────────┘   └───────────┘
-```
+
+在个人微信里直接和 ClawBot 聊天：
+- 发 **`今日吃瓜`** → 收到今天 3 条 30 秒大白话趣闻（附「🎯和你有关」）+ 5 张零压力趣味卡
+- 发 **`1对 2A 3A 4假 5B`** → 秒解温暖「💡冷知识反转」+ 今日冲浪人格称号 + 点亮 AI 概念图鉴
+- 发 **`图鉴`** 或 **`概念 MCP`** → 随时查大白话概念收集册
+
+### 方式 2：一句话让你的 Agent 替你全自动部署（Antigravity / Claude Code / Codex）
+
+把仓库链接直接丢给你的 Agent：
+
+> **“帮我读取 `https://github.com/fishflysky/ai-daily-pulse` 的 `SKILL.md`，结合我平时的工作情况，帮我部署好个人专属微信 AI 吃瓜机器人。”**
+
+Agent 会自动调用 `scripts/auto_deploy.py`：探测环境 → 自动结合你的上下文写私密画像 `config/user-profile.local.yaml` → 让你自由选择 **Agent 内置大脑（0 Key）/ GitHub Models / DeepSeek API** → 弹出微信 ClawBot 二维码扫码即通！
+
+### 方式 3：零服务器云端每晚 20:00 自动推送（GitHub Actions）
+
+1. Fork 本仓库 → **Settings → Secrets and variables → Actions**。
+2. 添加任意推送渠道 Secret（支持微信 ClawBot、企业微信机器人、WxPusher、Server酱³、PushPlus、飞书、钉钉、Telegram，详见 [docs/wechat-setup.md](./docs/wechat-setup.md)）。
+   - *大模型默认自动免费使用 **GitHub Models**（已声明 `permissions: models: read`，无需填任何 LLM Key）；想切 DeepSeek 再填 `LLM_API_KEY` 即可。*
+3. 点开 **Actions → Daily AI Pulse → Run workflow** 立即试跑，之后每晚 20:00 电脑关机照常送达！
 
 ---
 
 ## 📂 项目结构
 
-```
-openclaw-ai-daily/
-├── README.md                  # 你在看的这个
-├── LICENSE
+```text
+ai-daily-pulse/
+├── SKILL.md                             # 多 Agent 标准 Skill（Antigravity / Claude Code / Codex）
+├── .github/workflows/daily-ai-pulse.yml # GitHub Actions 零服务器定时调度（内置 GitHub Models 免 Key 兜底）
+├── .env.example                         # 3 种大脑模式 + 多通道推送环境变量模板
 ├── config/
-│   ├── cron-job.json          # Cron 任务配置（模板）
-│   └── agent-prompt.md        # Agent 系统提示词
-├── obsidian/
-│   ├── README.md              # 知识体系说明
-│   ├── 知识图谱.md             # 图谱索引
-│   ├── 答案库.md              # 标准答案与解析
-│   ├── YYYY-MM-DD.md          # 每日日报（模板）
-│   └── 概念/                  # 自动生成的概念页
-│       ├── Physical AI.md
-│       ├── Agentic Era.md
-│       ├── 中国AI治理.md
-│       └── ...
-├── reports/
-│   └── YYYY-MM-DD-分析报告.md  # 答题分析报告
+│   ├── user-profile.example.yaml        # 个人实况画像模板（本地 .local.yaml 绝不上传）
+│   └── agent-prompt.md                  # v2.0 轻松趣味交互规范
+├── scripts/
+│   ├── wechat_clawbot.py                # 零龙虾原生微信 ClawBot 客户端（官方 iLink API 扫码 + 双向收发）
+│   ├── wechat_bot_bridge.py             # 轻松问答解析 + 概念图鉴查询 + 轻量 HTTP Webhook 桥
+│   ├── notify.py                        # 10 通道统一推送（ClawBot / 企业微信 / WxPusher / Server酱 / 飞书 / 钉钉等）
+│   ├── fetch_news.py                    # 免 Key 并发一手资讯采集 + 个人画像加权 + 14 天去重
+│   ├── generate_daily.py                # 3 模式大脑引擎（agent / github / api）+ 5 张轻松趣味卡
+│   ├── obsidian_export.py               # Obsidian 双链日报 + AI 概念图鉴导出器
+│   ├── auto_deploy.py                   # AI 专用一键环境探测 / 画像生成 / 托管部署脚本
+│   ├── profile_utils.py                 # 零依赖 .env 与个人画像解析器
+│   └── run_daily.py                     # 一键串联全流程总控脚本
+├── data/
+│   ├── issues/                          # 每日结构化 JSON & latest.json
+│   ├── glossary.json                    # 累计点亮的 AI 概念图鉴
+│   └── index.json                       # 往期归档索引
 └── docs/
-    ├── deploy.md              # 部署指南
-    └── architecture.md        # 架构详解
+    └── wechat-setup.md                  # 微信 ClawBot 直连 + 国内 IM 接入 + AI 代部署保姆指南
 ```
 
----
+## 🤝 相关项目
 
-## 🚀 快速开始
-
-### 前置条件
-
-- [OpenClaw](https://openclaw.ai) — AI Agent 运行时
-- [Obsidian](https://obsidian.md) — 知识图谱工具
-- Telegram Bot Token — 用于推送
-- SerpAPI Key — 用于搜索全球 AI 新闻（免费额度 100 次/月）
-
-### 三步部署
-
-```bash
-# 1. 克隆项目
-git clone https://github.com/fishflysky/openclaw-ai-daily.git
-cd openclaw-ai-daily
-
-# 2. 复制配置文件
-cp config/cron-job.example.json config/cron-job.json
-# 编辑 cron-job.json，填入你的 Telegram Bot Token、SerpAPI Key 等
-
-# 3. 注册 Cron 任务
-openclaw cron add --job "$(cat config/cron-job.json)"
-
-# 完成！明晚 20:00 你的第一篇 AI 日报就来了 🎉
-```
-
----
-
-## 🧪 效果展示
-
-### 📮 日报预览（Telegram）
-
-```
-📮 AI 前沿日报 · 2026-06-22
-
-🔬 本期覆盖：Anthropic 八篇重磅研究、递归自我改进、
-Claude Code 数据分析、AI+网络安全新范式
-
-【第1题 · 产业趋势】Anthropic 对 Claude Code ~40 万次
-会话分析表明，决定编码任务成功率的最关键因素是：
-
-1. 用户的编程语言熟练度
-2. 用户的领域专业知识
-3. 模型的参数规模
-4. 会话的长度和交互轮数
-
-📝 回复 1x 2x ... 10x
-```
-
-### 🧠 Obsidian 知识图谱
-
-答题后自动生成：
-- **每日笔记** → 知识网络的入口节点
-- **概念页** → `[[Physical AI]]`、`[[Agentic Era]]` 等双向链接
-- **分析报告** → 错题解析 + 盲区映射 + 学习建议
-- **知识图谱视图** → 在 Obsidian Graph View 中直观看到知识网络生长
-
----
-
-## 📊 知识领域矩阵
-
-| # | 领域 | 关注重点 | 学习价值 |
-|---|------|---------|---------|
-| 🏭 | 产业趋势 | 元年判断、市场格局 | 宏观感知力 |
-| 🔬 | 技术方向 | 架构、训练范式、推理优化 | 技术判断力 |
-| 📢 | 重大发布 | 模型/产品发布、开源动态 | 信息第一手 |
-| 🏛️ | 政策治理 | AI 监管、立法进展 | 合规意识 |
-| 🏢 | 企业战略 | 巨头布局、商业动向 | 商业敏感度 |
-| 📚 | 学术前沿 | 顶会论文、基准评测 | 学术视野 |
-| 🤖 | 智能体 | Agent/工具使用/自主系统 | 前沿技术 |
-| 🧬 | AI+科学 | 生物/化学/物理突破 | 交叉洞察 |
-| 🔐 | 安全对齐 | AI 安全、越狱、红队 | 安全意识 |
-| 🌐 | 开源生态 | 开源模型、工具链 | 动手能力 |
-
----
-
-## 🛠️ 技术栈
-
-- **Agent 运行时**: [OpenClaw](https://openclaw.ai)
-- **新闻搜索**: SerpAPI Google Engine
-- **内容抓取**: web_fetch（内置）
-- **LLM**: DeepSeek V4 Pro / MiMo V2.5（自动 fallback）
-- **推送通道**: Telegram Bot API
-- **知识管理**: Obsidian + 双向链接 + Dataview
-- **调度**: OpenClaw Cron（隔离会话执行）
-
----
-
-## 🤔 常见问题
-
-<details>
-<summary><b>不会编程能用吗？</b></summary>
-
-可以。部署只需要复制粘贴几条命令，日常使用只需要在 Telegram 里聊天式答题。
-</details>
-
-<details>
-<summary><b>需要科学上网吗？</b></summary>
-
-搜索全球新闻需要 Clash/代理。Agent 本身不需要，但 SerpAPI 和部分新闻源需要。
-</details>
-
-<details>
-<summary><b>能改成早上推送吗？</b></summary>
-
-改 Cron 表达式就行：`0 8 * * *` 就是每天早上 8 点。
-</details>
-
-<details>
-<summary><b>能换成微信/钉钉推送吗？</b></summary>
-
-OpenClaw 支持多通道。改成其他平台需要额外配置，欢迎 PR。
-</details>
-
-<details>
-<summary><b>题目质量怎么样？</b></summary>
-
-目标难度正确率 ~60%，设计在教育心理学的"学习区"（Zone of Proximal Development）。太简单无聊，太难劝退。
-</details>
-
----
-
-## 🎯 Roadmap
-
-- [x] 每日自动搜索 + 出题 + 推送
-- [x] Telegram 答题 + 自动批改
-- [x] Obsidian 知识图谱自动生成
-- [ ] 周报 / 月报汇总
-- [ ] 多人答题 + 排名
-- [ ] 自定义选题领域
-- [ ] 音频版日报（TTS）
-- [ ] 一键部署脚本 / Docker
-
----
-
-## 🙏 致谢
-
-- [OpenClaw](https://openclaw.ai) — 让 Agent 编排如此丝滑
-- [Obsidian](https://obsidian.md) — 最好的知识管理工具
-- [SerpAPI](https://serpapi.com) — 稳定的搜索引擎 API
-- [Anthropic](https://anthropic.com) — 每日日报的重要新闻源
-
----
+- [video-to-kb](https://github.com/fishflysky/video-to-kb) — 抖音 / B 站 / YouTube 多模态视频精读入库 Agent Skill
 
 ## 📄 License
 
-MIT © 2026 Scale & OpenClaw AI Daily Contributors
-
----
-
-<p align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/fishflysky">Scale</a> · Powered by <a href="https://openclaw.ai">OpenClaw</a></sub>
-</p>
+[MIT](./LICENSE) © 2026 [fishflysky](https://github.com/fishflysky)

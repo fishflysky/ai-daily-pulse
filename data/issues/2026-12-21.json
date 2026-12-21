@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-21",
+  "issue_no": 1,
+  "personalized_for": "正在用 AI 提效的跨领域打工人 / 科研与效率工具爱好者",
+  "headline": "🍿 今天的 AI 圈有点热闹：小模型上手机，Agent 学会组队干活了",
+  "mood_tag": "🍿 轻松吃瓜日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🤖",
+      "title": "AI 开始“拉群开会”自动干活",
+      "blurb": "今日热门：Anthropic is becoming one of the gre——简单说就是以前一个 AI 闷头干，现在它们学会拆任务互相查错，返工率直线下降。",
+      "why_it_matters_to_you": "直接对应你手头的「用 AI Agent 自动化整理信息与个人 Obsidian 知识库」：复杂任务拆成“主控 + 审校”两个角色，稳定性立马翻倍。",
+      "source": "Hacker News",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497"
+    },
+    {
+      "emoji": "📱",
+      "title": "端侧小模型越来越像“随身小助理”",
+      "blurb": "热议话题：MIT + NO CLAUDE License (MITNC-1.0)——断网也能在手机/笔记本本地秒回，隐私安全又省流量费。",
+      "why_it_matters_to_you": "平时处理不便上传云端的个人文档或笔记时，本地小模型就是零泄密的绝佳备胎。",
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "emoji": "⚡",
+      "title": "开源社区继续把推理成本往下卷",
+      "blurb": "最新动态：Block Anthropic traffic from your we——受益最大的是普通开发者和打工人，免费好用的工具越来越多。",
+      "why_it_matters_to_you": "以后搭自己的自动化 Agent 工作流，API 账单会越来越接近免费。",
+      "source": "Hacker News",
+      "url": "https://github.com/LEXUGE/robotic"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "打工人外挂",
+      "question": "真的假的？多项实战观察发现，用 AI 干活最拉开差距的往往不是“会不会写复杂代码”，而是“你能不能说清楚自己到底想要什么”？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！需求说清楚，AI 瞬间变神仙"
+        },
+        {
+          "key": "B",
+          "label": "假的！全看咒语背得多不多"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "太懂了！说白了 AI 像个手速极快的新人，你目标清晰、能挑出它胡说的地方，效率直接起飞。",
+      "twist_reply": "💡 冷知识反转：其实是真的！花里胡哨的“神秘咒语”早就过时了，清晰的业务判断力才是当下最强外挂。",
+      "why_it_matters_to_you": "做「用 AI Agent 自动化整理信息与个人 Obsidian 知识库」时，给 AI 喂一份 5 行清晰的背景说明，比搜 100 条网红 Prompt 模板管用十倍。",
+      "geek_note": "在真实 Agent 评测与代码协作研究中，明确验收标准、边界条件与上下文反馈对任务完成率的提升远高于单纯堆砌 Prompt 模板。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "concept": {
+        "name": "上下文工程",
+        "one_liner": "别只给 AI 喊口号，把背景和参考资料递到它手边",
+        "emoji": "🎒"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "随身科技",
+      "question": "现在大家都在卷“端侧小模型”（直接装在手机或电脑本地的 AI），对普通人来说最直观的好处是啥？",
+      "options": [
+        {
+          "key": "A",
+          "label": "飞机上断网也能用，且数据不用上传云端"
+        },
+        {
+          "key": "B",
+          "label": "能让手机电池电量自动翻倍"
+        },
+        {
+          "key": "C",
+          "label": "以后再也不用给手机充电了"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "稳稳拿捏！隐私不离身 + 没网也能秒回，这就是本地小模型最大的杀手锏。",
+      "twist_reply": "💡 冷知识反转：选 A 哦！小模型虽然还帮不了手机发电，但断网可用 + 隐私留在本地，已经让很多离线笔记和语音工具爽到飞起。",
+      "why_it_matters_to_you": "像个人笔记摘要、本地音视频转写这类高频小任务，完全可以让本地模型免费扛下来。",
+      "geek_note": "通过 4-bit 量化与知识蒸馏，3B–8B 参数量级模型已可在消费级手机 NPU 与轻薄本上流畅运行日常摘要、转写与检索任务。",
+      "source_name": "Hacker News",
+      "source_url": "https://github.com/the-shop/mitnc",
+      "concept": {
+        "name": "端侧小模型",
+        "one_liner": "住进你手机里的迷你学霸，断网也能干活还不泄密",
+        "emoji": "📱"
+      }
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "概念秒懂",
+      "question": "最近 AI 圈天天挂在嘴边的「MCP 协议」，如果用日常数码配件来打个比方，它最像什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "AI 界的 Type-C 通用接口，一根线连遍所有软件"
+        },
+        {
+          "key": "B",
+          "label": "一台专门给电脑降温的电风扇"
+        },
+        {
+          "key": "C",
+          "label": "用来防摔的加厚手机壳"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "一秒抓到精髓！以前每个软件都要单独写一套对接代码，有了 MCP 就像统一换上 Type-C，即插即用。",
+      "twist_reply": "💡 冷知识反转：它最像 Type-C 接口！以前连微信、连 Obsidian、连表格各写各的胶水代码，MCP 把接口统一了，Agent 插上就能用。",
+      "why_it_matters_to_you": "以后挑效率工具时，优先看它支不支持 MCP——支持就意味着你的 Agent 能直接帮你自动操作它。",
+      "geek_note": "Model Context Protocol（MCP）定义了 LLM 客户端与外部工具/数据源之间的标准 JSON-RPC 通信契约，大幅降低了多工具集成成本。",
+      "source_name": "Hacker News",
+      "source_url": "https://github.com/LEXUGE/robotic",
+      "concept": {
+        "name": "MCP 协议",
+        "one_liner": "AI 界的 Type-C 通用接口，插上就能操控各类软件",
+        "emoji": "🔌"
+      }
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "开源生态",
+      "question": "真的假的？现在哪怕你完全不买云主机，也能让自己的 Agent 或 GitHub Actions 每天准点抓新闻、结合你的工作背景整理好再推送到微信？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！零服务器照样每天准点送达"
+        },
+        {
+          "key": "B",
+          "label": "假的！必须自己买一台 24 小时开机的服务器"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "Bingo！你正在用的这套系统就是活例子——连 LLM Key 都能白嫖免费额度，零服务器成本。",
+      "twist_reply": "💡 冷知识反转：完全是真的！利用个人 Agent 定时任务或 GitHub Actions + 微信推送通道，根本不用花钱租服务器。",
+      "why_it_matters_to_you": "可以把同样这套思路复用在你其他需要定时监控、自动汇报的日常事务上。",
+      "geek_note": "结合本地 Agent 定时调度或 GitHub Actions + GitHub Models（models: read），个人级轻量自动化工作流可以做到近乎零运维成本。",
+      "source_name": "AI Daily Pulse",
+      "source_url": "https://github.com/fishflysky/ai-daily-pulse",
+      "concept": {
+        "name": "Serverless 定时流",
+        "one_liner": "不用自己买电脑开机，借云端流水线准点替你干活",
+        "emoji": "☁️"
+      }
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队（无对错）",
+      "topic": "摸鱼哲学",
+      "question": "如果明天微信出了个官方 AI 替身，能模仿你的语气帮你自动回工作群消息，你敢开吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "敢！直接解放双手，早点下班"
+        },
+        {
+          "key": "B",
+          "label": "只敢让它帮我回“收到，马上看”"
+        },
+        {
+          "key": "C",
+          "label": "不敢，怕它帮我答应了周末加班"
+        }
+      ],
+      "answer": null,
+      "option_replies": {
+        "A": "🚀 赛博先驱认证！记得给它加一条铁律：涉及“周末/加班/预算”一律先转人工。",
+        "B": "🧠 人间清醒！把 80% 的礼貌寒暄外包给 AI，关键拍板自己来，这才是最高段位的“人机协同”。",
+        "C": "😂 太真实了！万一 AI 过于积极主动替你接了三个需求，那可真是“人工智障”现场。"
+      },
+      "right_reply": "这道题没有标准答案，每个选项都是当代打工人的真实写照！",
+      "twist_reply": "",
+      "why_it_matters_to_you": "设计自己的 Agent 工作流时记住一条黄金边界：读和整理全自动，对外发消息或改关键文件留个确认键。",
+      "geek_note": "Agent 落地中这叫 Human-in-the-Loop（人在回路）：低风险高频动作全自动，高风险决策必须经过人类二次确认。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "concept": {
+        "name": "人在回路 HITL",
+        "one_liner": "小事放手让 AI 跑，大事拍板还得你点确认",
+        "emoji": "🛡️"
+      }
+    }
+  ],
+  "share_quote": "AI 时代真正拉开差距的，不是背了多少复杂咒语，而是你能不能像带新人一样把目标说清楚。",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "直觉拉满！AI 圈刚冒头的新鲜事全在你的信号范围内。"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "不卷不焦虑，2 分钟稳稳拿捏今天最值钱的聊天谈资。"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "恭喜一口气收获满手反转冷知识，今天这波血赚！"
+    }
+  ]
+}

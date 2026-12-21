@@ -1,0 +1,26 @@
+# Local secrets & runtime artifacts (never commit)
+.env
+.env.*
+!.env.example
+.weixin_clawbot.json
+.weixin_qr.html
+config/cron-job.json
+config/user-profile.local.yaml
+*.key
+*_api_key
+*cookies*.txt
+
+# Raw fetched news snapshots (issues & glossary stay tracked for GitHub Pages)
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-12-21T11:56:21.222961+00:00",
+  "total": 5,
+  "concepts": [
+    {
+      "name": "上下文工程",
+      "emoji": "🎒",
+      "one_liner": "别只给 AI 喊口号，把背景和参考资料递到它手边",
+      "topic": "打工人外挂",
+      "dates": [
+        "2026-12-21"
+      ],
+      "count": 1,
+      "latest_url": "https://twitter.com/mark_k/status/2134189805395120497"
+    },
+    {
+      "name": "端侧小模型",
+      "emoji": "📱",
+      "one_liner": "住进你手机里的迷你学霸，断网也能干活还不泄密",
+      "topic": "随身科技",
+      "dates": [
+        "2026-12-21"
+      ],
+      "count": 1,
+      "latest_url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "name": "MCP 协议",
+      "emoji": "🔌",
+      "one_liner": "AI 界的 Type-C 通用接口，插上就能操控各类软件",
+      "topic": "概念秒懂",
+      "dates": [
+        "2026-12-21"
+      ],
+      "count": 1,
+      "latest_url": "https://github.com/LEXUGE/robotic"
+    },
+    {
+      "name": "Serverless 定时流",
+      "emoji": "☁️",
+      "one_liner": "不用自己买电脑开机，借云端流水线准点替你干活",
+      "topic": "开源生态",
+      "dates": [
+        "2026-12-21"
+      ],
+      "count": 1,
+      "latest_url": "https://github.com/fishflysky/ai-daily-pulse"
+    },
+    {
+      "name": "人在回路 HITL",
+      "emoji": "🛡️",
+      "one_liner": "小事放手让 AI 跑，大事拍板还得你点确认",
+      "topic": "摸鱼哲学",
+      "dates": [
+        "2026-12-21"
+      ],
+      "count": 1,
+      "latest_url": "https://twitter.com/mark_k/status/2134189805395120497"
+    }
+  ]
+}

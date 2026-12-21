@@ -1,0 +1,96 @@
+name: Daily AI Pulse (WeChat & IM Bot)
+
+on:
+  schedule:
+    # 每天北京时间 20:00 (UTC 12:00) 自动运行
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      mock:
+        description: "使用离线演示模式（不消耗 LLM API）"
+        required: false
+        default: "false"
+        type: boolean
+      dry_run:
+        description: "仅预览推送内容，不实际发送到微信/IM"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  daily-pulse:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+      SITE_URL: ${{ vars.SITE_URL || 'https://scalesky.cc' }}
+      # 大脑模式：auto（有 LLM_API_KEY 优先用自定义 API，没填则自动免费兜底 GitHub Models）
+      BRAIN_MODE: ${{ vars.BRAIN_MODE || 'auto' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_MODELS_MODEL: ${{ vars.GITHUB_MODELS_MODEL || 'openai/gpt-4o-mini' }}
+      # 可选自定义 LLM 配置（如 DeepSeek / 通义 / OpenAI；不填也可用 GitHub Models 免费跑）
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      LLM_FALLBACK_MODELS: ${{ secrets.LLM_FALLBACK_MODELS }}
+      # 可选数据源增强
+      CUSTOM_RSS_URLS: ${{ vars.CUSTOM_RSS_URLS }}
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+      # 微信 ClawBot & 国内 IM 推送通道（按需填写任意一个或多个 Secret 即可自动启用）
+      WECHAT_CLAWBOT_TOKEN: ${{ secrets.WECHAT_CLAWBOT_TOKEN }}
+      WECHAT_CLAWBOT_USER_ID: ${{ secrets.WECHAT_CLAWBOT_USER_ID }}
+      WECHAT_CLAWBOT_BASEURL: ${{ secrets.WECHAT_CLAWBOT_BASEURL }}
+      WECHAT_CLAWBOT_CONTEXT_TOKEN: ${{ secrets.WECHAT_CLAWBOT_CONTEXT_TOKEN }}
+      WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+      WECOM_MSG_TYPE: ${{ vars.WECOM_MSG_TYPE || 'markdown' }}
+      WECOM_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
+      WECOM_CORP_SECRET: ${{ secrets.WECOM_CORP_SECRET }}
+      WECOM_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
+      WECOM_TO_USER: ${{ vars.WECOM_TO_USER || '@all' }}
+      WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+      WXPUSHER_UIDS: ${{ secrets.WXPUSHER_UIDS }}
+      SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+      PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+      FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+      FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+      DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
+      DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+      BARK_URL: ${{ secrets.BARK_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Daily AI Pulse pipeline (zero pip install)
+        run: |
+          ARGS=""
+          if [ "${{ inputs.mock }}" = "true" ]; then
+            ARGS="$ARGS --mock"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 scripts/run_daily.py --site-url "$SITE_URL" $ARGS
+
+      - name: Commit updated daily issue & glossary
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/issues/ data/index.json data/glossary.json data/seen_urls.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(daily): publish AI Daily Pulse $(date +%Y-%m-%d)"
+            git push
+          else
+            echo "No changes to commit."
+          fi

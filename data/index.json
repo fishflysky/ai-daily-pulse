@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-12-21T11:56:21.215393+00:00",
+  "issues": [
+    {
+      "date": "2026-12-21",
+      "issue_no": 1,
+      "headline": "🍿 今天的 AI 圈有点热闹：小模型上手机，Agent 学会组队干活了",
+      "mood_tag": "🍿 轻松吃瓜日",
+      "card_count": 5,
+      "concepts": [
+        "上下文工程",
+        "端侧小模型",
+        "MCP 协议",
+        "Serverless 定时流",
+        "人在回路 HITL"
+      ],
+      "file": "data/issues/2026-12-21.json"
+    }
+  ]
+}
