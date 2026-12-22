@@ -32,9 +32,9 @@ def main() -> None:
     ap.add_argument("--profile", default="", help="Optional path to config/user-profile.local.yaml")
     ap.add_argument(
         "--brain",
-        choices=["auto", "agent", "api", "github"],
+        choices=["auto", "agent", "api"],
         default=os.environ.get("BRAIN_MODE", "auto"),
-        help="Brain mode: agent (built-in Agent LLM), github (GitHub Models), api (DeepSeek/OpenAI), or auto",
+        help="Brain mode: agent (built-in Agent LLM), api (DeepSeek/GLM/OpenAI), or auto",
     )
     ap.add_argument("--skip-fetch", action="store_true", help="Skip news fetching")
     ap.add_argument("--skip-notify", action="store_true", help="Skip chat notification")

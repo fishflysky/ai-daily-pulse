@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/version-v2.0-10B981?style=for-the-badge" alt="Version">
   <img src="https://img.shields.io/badge/WeChat-Native_ClawBot_(iLink)-07C160?style=for-the-badge" alt="WeChat ClawBot">
   <img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Codex-7C3AED?style=for-the-badge" alt="Multi-Agent">
-  <img src="https://img.shields.io/badge/Brain-Built--in_%7C_GitHub_Models_%7C_DeepSeek-2563EB?style=for-the-badge" alt="3 Brain Modes">
+  <img src="https://img.shields.io/badge/Brain-Agent_Built--in_%7C_DeepSeek_%7C_GLM--4--Flash-2563EB?style=for-the-badge" alt="Brain Modes">
   <img src="https://img.shields.io/badge/Deps-Zero_Pip-F59E0B?style=for-the-badge" alt="Zero Pip">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
@@ -32,7 +32,7 @@
 | **适配 Agent** | 强绑定 OpenClaw | **原生面向 Antigravity / Claude Code / Codex / Cursor**（标准 `SKILL.md` + AI 一键代部署） |
 | **内容与难度** | 10 道硬核四选一，答错标红叉 | **难度直降 90%**：5 张 2 分钟趣味卡（⚡真假吃瓜 / 🎯直觉猜猜 / 🔮生活类比 / 💬压轴无对错站队），答错变成温暖的「💡冷知识反转」+ 今日冲浪称号 + 概念图鉴 |
 | **个性化价值** | 千人一面通用新闻 | **结合你的真实情况推送**：读取你本机私密画像（永不上传），每条新闻和每张卡都给出一句直击痛点的 **「🎯 和你有关」** |
-| **大模型选择** | 写死特定 API | **3 种大脑自由切换**：① 复用你自己的 Agent 内置大脑（**0 Key**）② GitHub Actions 免费 **GitHub Models**（**免申请第三方 Key**）③ 自定义 **DeepSeek / 通义 / OpenAI API** |
+| **大模型选择** | 写死特定 API | **自由切换**：① 复用你自己的 Agent 内置大脑（**0 Key**）② 任意 OpenAI 兼容 API（免费额度如 **智谱 GLM-4-Flash / 硅基流动 SiliconFlow / OpenRouter**，或 **DeepSeek / OpenAI**） |
 | **资讯与依赖** | 依赖限额 SerpAPI | **免 Key 并发一手源**（HuggingFace Daily Papers / HN 定向搜索 / OpenAI & Verge & TechCrunch & Google AI RSS）+ **0 第三方 `pip` 依赖** |
 
 ---
@@ -44,14 +44,12 @@ flowchart TD
     P["👤 个人实况画像 (仅存本机 .local.yaml)<br/>身份 · 在做项目 · 关注词 · 屏蔽噪音"] --> B
     P --> C
     A["🆓 免费一手资讯源<br/>HF Daily Papers · HN 定向检索 · OpenAI/Verge/TC/Google RSS"] --> B["scripts/fetch_news.py<br/>并发抓取 + 画像加权 + 14天去重"]
-    B --> C{"scripts/generate_daily.py<br/>3 种大脑模式自由切换"}
+    B --> C{"scripts/generate_daily.py<br/>大脑模式自由切换"}
     C -->|"--brain agent (0 Key)"| C1["🤖 复用 Antigravity / Claude Code / Codex 内置大脑"]
-    C -->|"--brain github (免申请Key)"| C2["☁️ GitHub Models (GITHUB_TOKEN)"]
-    C -->|"--brain api"| C3["🔑 自定义 DeepSeek / 通义 / OpenAI"]
+    C -->|"--brain api"| C2["🔑 DeepSeek / 智谱 GLM-4-Flash / SiliconFlow / OpenAI"]
 
     C1 --> D["📦 结构化数据底座<br/>data/issues/YYYY-MM-DD.json + glossary.json"]
     C2 --> D
-    C3 --> D
 
     D --> E1["💚 原生微信 ClawBot (scripts/wechat_clawbot.py)<br/>脱离 OpenClaw · 扫码直连个人微信 · 双向聊天互动"]
     D --> E2["💬 9 通道多端推送 (scripts/notify.py)<br/>企业微信 / WxPusher / Server酱 / 飞书 / 钉钉 / Bark / TG"]
@@ -92,13 +90,14 @@ python3 scripts/wechat_clawbot.py --listen
 
 > **“帮我读取 `https://github.com/fishflysky/ai-daily-pulse` 的 `SKILL.md`，结合我平时的工作情况，帮我部署好个人专属微信 AI 吃瓜机器人。”**
 
-Agent 会自动调用 `scripts/auto_deploy.py`：探测环境 → 自动结合你的上下文写私密画像 `config/user-profile.local.yaml` → 让你自由选择 **Agent 内置大脑（0 Key）/ GitHub Models / DeepSeek API** → 弹出微信 ClawBot 二维码扫码即通！
+Agent 会自动调用 `scripts/auto_deploy.py`：探测环境 → 自动结合你的上下文写私密画像 `config/user-profile.local.yaml` → 让你自由选择 **Agent 内置大脑（0 Key）或 DeepSeek / 智谱 / SiliconFlow API** → 弹出微信 ClawBot 二维码扫码即通！
 
 ### 方式 3：零服务器云端每晚 20:00 自动推送（GitHub Actions）
 
 1. Fork 本仓库 → **Settings → Secrets and variables → Actions**。
-2. 添加任意推送渠道 Secret（支持微信 ClawBot、企业微信机器人、WxPusher、Server酱³、PushPlus、飞书、钉钉、Telegram，详见 [docs/wechat-setup.md](./docs/wechat-setup.md)）。
-   - *大模型默认自动免费使用 **GitHub Models**（已声明 `permissions: models: read`，无需填任何 LLM Key）；想切 DeepSeek 再填 `LLM_API_KEY` 即可。*
+2. 添加以下 Secrets：
+   - **LLM 密钥**（兼容 DeepSeek / 智谱免费 `glm-4-flash` / SiliconFlow / OpenRouter）：`LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`（未填写时定时任务会自动安全跳过，不会报错发失败邮件）。
+   - **推送渠道**（微信 ClawBot / 企业微信 / WxPusher / Server酱³ / 飞书 / 钉钉 / Telegram，详见 [docs/wechat-setup.md](./docs/wechat-setup.md)）。
 3. 点开 **Actions → Daily AI Pulse → Run workflow** 立即试跑，之后每晚 20:00 电脑关机照常送达！
 
 ---

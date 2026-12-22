@@ -51,12 +51,14 @@ python3 scripts/notify.py --test --channels wecom_webhook
 
 ---
 
-## ☁️ GitHub Actions 零服务器每晚 20:00 自动跑（免 LLM Key！）
+## ☁️ GitHub Actions 零服务器每晚 20:00 自动跑
 
 1. Fork 本仓库 → **Settings → Secrets and variables → Actions → New repository secret**。
-2. **大脑模式二选一**：
-   - **免 Key 默认模式**：Workflow 已开启 `permissions: models: read`，自动使用仓库自带 `GITHUB_TOKEN` 免费调用 **GitHub Models（`openai/gpt-4o-mini`）**，**不用申请任何外部大模型 API Key**！
-   - **自定义 API 模式**：按需添加 `LLM_BASE_URL`（如 `https://api.deepseek.com/v1`）、`LLM_API_KEY`、`LLM_MODEL` 即可自动优先使用你的大模型。
+2. 添加 **LLM 密钥**（如 DeepSeek 或免费额度的智谱 `glm-4-flash` / SiliconFlow / OpenRouter）：
+   - `LLM_BASE_URL`（如 `https://api.deepseek.com/v1` 或 `https://open.bigmodel.cn/api/paas/v4`）
+   - `LLM_API_KEY`
+   - `LLM_MODEL`（如 `deepseek-chat` 或 `glm-4-flash`）
+   *(注：如果尚未填 `LLM_API_KEY`，云端定时任务会自动安全跳过，不会报错打扰你。)*
 3. 添加任意 1 个微信/IM 推送 Secret，在 **Actions → Daily AI Pulse → Run workflow** 点一次立即验证。
 
 ---
@@ -66,4 +68,4 @@ python3 scripts/notify.py --test --channels wecom_webhook
 直接把仓库链接发给你的 Agent 说：
 > *“按 `SKILL.md` 结合我平时的工作，帮我装好这套专属微信 AI 吃瓜机器人。”*
 
-AI 会自动探测环境、生成仅存本机的 `config/user-profile.local.yaml`、让你选大脑模式（**Agent 内置大脑 0 Key / GitHub Models / DeepSeek**），最后弹出微信 ClawBot 二维码让你扫一下即可完成！
+AI 会自动探测环境、生成仅存本机的 `config/user-profile.local.yaml`、让你选大脑模式（**Agent 内置大脑 0 Key / 免费额度 API / DeepSeek**），最后弹出微信 ClawBot 二维码让你扫一下即可完成！

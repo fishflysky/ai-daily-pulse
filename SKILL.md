@@ -18,15 +18,14 @@ description: >-
 
 ---
 
-## 3 Selectable Brain Modes (Zero Lock-In)
+## Selectable Brain Modes (Zero Lock-In)
 
 Users can freely choose how the daily digest is generated:
 
 | Mode | Flag / Env | Extra LLM API Key? | Best For |
 |---|---|---|---|
-| **1. Agent 内置大脑** ⭐ | `--brain agent` | **0 Key（完全免费复用当前 Agent）** | 装在自己的 Antigravity / Claude Code / OpenClaw / Codex 里，直接用自身大模型与自身推送通道 |
-| **2. GitHub Models 云端** ⭐ | `--brain github` | **0 第三方 Key（复用 `GITHUB_TOKEN`）** | 零服务器 GitHub Actions 每天 20:00 自动跑，免申请外部 API Key |
-| **3. 自定义 API** | `--brain api` | 填 `LLM_API_KEY` | 自由接入 DeepSeek / 通义千问 / 智谱 / Kimi / OpenRouter / OpenAI |
+| **1. Agent 内置大脑** ⭐ | `--brain agent` | **0 Key（完全免费复用当前 Agent）** | 装在自己的 Antigravity / Claude Code / Codex 里，直接用自身大模型与微信 ClawBot |
+| **2. OpenAI 兼容 API** | `--brain api` | 填 `LLM_API_KEY` | 自由接入 DeepSeek / 智谱免费 `glm-4-flash` / SiliconFlow / OpenRouter / OpenAI（适合 GitHub Actions 云端每晚 20:00 无人值守） |
 
 ---
 
@@ -50,7 +49,7 @@ When a user pastes this repo and asks their Agent to deploy it for them, execute
        --keywords "<kw1>,<kw2>,<kw3>"
      ```
 3. **Ask Only 2 Minimal Choices**:
-   - **Brain Mode**: Use this Agent's built-in brain (`agent`, 0 API key), GitHub Models cloud (`github`, 0 external key), or custom DeepSeek/OpenAI API (`api`)?
+   - **Brain Mode**: Use this Agent's built-in brain (`agent`, 0 API key), or an OpenAI-compatible API (`api`: DeepSeek / Zhipu GLM-4-Flash / SiliconFlow / OpenRouter)?
    - **Delivery Channel**: Connect personal WeChat directly via zero-OpenClaw native **WeChat ClawBot** (`python scripts/wechat_clawbot.py --login` → scan official QR once), deliver directly in this Agent's chat, OR use cloud webhooks (`wecom_webhook` / `wxpusher` / `serverchan` / `pushplus` / `feishu` / `dingtalk`).
 4. **Auto-Install & Verify**:
    - Install skill locally: `python scripts/auto_deploy.py --install-skill ~/.agents/skills`
@@ -84,12 +83,8 @@ When a user pastes this repo and asks their Agent to deploy it for them, execute
      python scripts/notify.py --issue data/issues/latest.json
      ```
 
-## Workflow 3 — Daily Run via Custom API or GitHub Models
+## Workflow 3 — Daily Run via OpenAI-Compatible API (DeepSeek / GLM / SiliconFlow)
 
 ```bash
-# Custom API (DeepSeek / Qwen / OpenAI)
 python scripts/run_daily.py --brain api --profile config/user-profile.local.yaml
-
-# Zero-key GitHub Models (inside GitHub Actions or with GITHUB_TOKEN)
-python scripts/run_daily.py --brain github --profile config/user-profile.local.yaml
 ```

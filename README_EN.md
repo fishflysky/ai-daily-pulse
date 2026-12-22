@@ -20,10 +20,9 @@
 - **Native WeChat ClawBot Without OpenClaw (`scripts/wechat_clawbot.py`)**: Pure Python stdlib client speaking directly to Tencent's official iLink Bot API (`ilinkai.weixin.qq.com`). Scan one QR code to bind personal WeChat with full two-way interactive chat.
 - **90% Easier, Zero Exam Stress**: 5 breezy 2-minute interactive cards per day (True-or-Myth, plain-language intuition, real-life analogy, and a no-wrong-answer Hot Take), positive surfer personas, warm plot-twist reveals, and collectible **AI Glossary** cards.
 - **Context-Aware ("For You")**: Reads your private local profile (`config/user-profile.local.yaml`, git-ignored) so every story explains *why it matters to your active projects*.
-- **3 Selectable Brain Modes**:
+- **Flexible Brain Modes**:
   1. `--brain agent`: Reuse your own Agent's built-in LLM (**0 external API key**).
-  2. `--brain github`: Free **GitHub Models** inside GitHub Actions (`permissions: models: read`, **0 third-party key**).
-  3. `--brain api`: Bring any OpenAI-compatible API (DeepSeek, Qwen, GLM, Kimi, OpenRouter, OpenAI).
+  2. `--brain api`: Plug in any OpenAI-compatible API (DeepSeek, free-tier Zhipu GLM-4-Flash, SiliconFlow, OpenRouter, OpenAI).
 - **10 Delivery Channels + Obsidian Export**: Native WeChat ClawBot, WeCom Webhook/App, WxPusher, ServerChan, PushPlus, Feishu, DingTalk, Bark, Telegram, plus Obsidian wikilink + Basic Memory Markdown export.
 
 ## 🚀 Quick Start

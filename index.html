@@ -1732,8 +1732,8 @@
         </article>
         <article class="liquid-glass bento-card">
           <div class="bento-icon">🧠</div>
-          <h3>内置大脑 / GitHub Models / API</h3>
-          <p>装在 Antigravity / Claude Code / Codex 里直接复用内置大脑（0 Key）；跑云端 Actions 自动白嫖 GitHub Models；也随时可接 DeepSeek。</p>
+          <h3>内置大脑 / 免费 API / DeepSeek</h3>
+          <p>装在 Antigravity / Claude Code / Codex 里直接复用内置大脑（0 Key）；跑云端 Actions 可免费接智谱 GLM-4-Flash / SiliconFlow，或随时切 DeepSeek。</p>
         </article>
         <article class="liquid-glass bento-card">
           <div class="bento-icon">🪶</div>
@@ -1757,7 +1757,7 @@
             <span class="selector-label">2. 选择大模型大脑</span>
             <div class="seg-row" data-group="brain">
               <button class="seg-btn active" data-val="agent">Agent 内置大脑 (0 Key)</button>
-              <button class="seg-btn" data-val="github">GitHub Models (免申请)</button>
+              <button class="seg-btn" data-val="freeapi">免费云端 API (智谱/硅基)</button>
               <button class="seg-btn" data-val="api">DeepSeek / 自定义 API</button>
             </div>
           </div>
@@ -2804,7 +2804,7 @@
 
       const brainDesc = {
         agent: "直接复用当前 Agent 内置大模型（0 外部 API Key）",
-        github: "使用免费 GitHub Models（GITHUB_TOKEN，免申请第三方 Key）",
+        freeapi: "使用免费额度 OpenAI 兼容 API（如智谱 GLM-4-Flash / SiliconFlow / OpenRouter）",
         api: "使用自定义 DeepSeek / 通义 / OpenAI API"
       }[brain];
 
@@ -2827,8 +2827,8 @@
         titleEl.textContent = "终端 3 行直跑 · 0 pip 依赖";
         const brainCmd = brain === "agent"
           ? "python3 scripts/generate_daily.py --brain agent"
-          : brain === "github"
-            ? "GITHUB_TOKEN=你的Token python3 scripts/run_daily.py --brain github"
+          : brain === "freeapi"
+            ? "LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4 LLM_MODEL=glm-4-flash LLM_API_KEY=你的Key python3 scripts/run_daily.py --brain api"
             : "LLM_API_KEY=你的DeepSeekKey python3 scripts/run_daily.py --brain api";
         const chCmd = channel === "clawbot"
           ? "# 扫码直连个人微信 ClawBot，并开启双向互动\npython3 scripts/wechat_clawbot.py --login\npython3 scripts/wechat_clawbot.py --listen"
@@ -2844,9 +2844,9 @@
           : channel === "wecom"
             ? "WECOM_WEBHOOK_URL"
             : "WXPUSHER_APP_TOKEN + WXPUSHER_UIDS (或 FEISHU_WEBHOOK_URL)";
-        const llmSecret = brain === "api"
-          ? "\n# 自定义模型 Secret：\nLLM_BASE_URL=https://api.deepseek.com/v1\nLLM_API_KEY=你的Key\nLLM_MODEL=deepseek-chat"
-          : "\n# 大脑 Secret：无需填写！Workflow 已开启 permissions: models: read\n# 自动白嫖 GitHub Models (openai/gpt-4o-mini)";
+        const llmSecret = brain === "freeapi"
+          ? "\n# 免费模型 Secret（以智谱 GLM-4-Flash 为例）：\nLLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4\nLLM_API_KEY=你的智谱Key\nLLM_MODEL=glm-4-flash"
+          : "\n# 自定义模型 Secret（以 DeepSeek 为例）：\nLLM_BASE_URL=https://api.deepseek.com/v1\nLLM_API_KEY=你的DeepSeekKey\nLLM_MODEL=deepseek-chat";
         codeEl.textContent = `# 1. Fork https://github.com/fishflysky/ai-daily-pulse\n# 2. 打开 Settings -> Secrets and variables -> Actions\n# 3. 添加微信/IM 推送 Secret：\n${secretHint}${llmSecret}\n\n# 4. 打开 Actions -> Daily AI Pulse -> Run workflow 立即收第一条！`;
         noteEl.textContent = "☁️ 电脑关机照常准点推送，同时每天自动刷新你的 scalesky.cc 网页与概念图鉴。";
       }

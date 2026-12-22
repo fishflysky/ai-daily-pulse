@@ -102,8 +102,7 @@ def inspect_env() -> dict[str, Any]:
         "configured_env_keys": configured_secrets,
         "recommended_brain_modes": [
             "agent (0 extra API key — uses your own Agent's built-in LLM)",
-            "github (0 external API key — uses GitHub Models via GITHUB_TOKEN in Actions)",
-            "api (bring your own DeepSeek / Qwen / GLM / Kimi / OpenAI API key)",
+            "api (DeepSeek / Zhipu GLM-4-Flash / SiliconFlow / OpenRouter / OpenAI API)",
         ],
     }
 

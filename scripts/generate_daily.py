@@ -163,12 +163,9 @@ def call_openai_compatible(
 
 def call_llm_with_fallbacks(system_prompt: str, user_prompt: str, brain: str = "auto") -> dict[str, Any]:
     api_key = os.environ.get("LLM_API_KEY", "").strip()
-    github_token = os.environ.get("GITHUB_TOKEN", "").strip()
     mode = (brain or os.environ.get("BRAIN_MODE", "auto")).strip().lower()
 
-    if mode == "api" or (mode == "auto" and api_key):
-        if not api_key:
-            raise RuntimeError("brain='api' selected, but LLM_API_KEY is not set.")
+    if mode in ("api", "auto") and api_key:
         base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1").strip()
         primary_model = os.environ.get("LLM_MODEL", "deepseek-chat").strip()
         fallback_models = [
@@ -176,20 +173,11 @@ def call_llm_with_fallbacks(system_prompt: str, user_prompt: str, brain: str = "
             for m in os.environ.get("LLM_FALLBACK_MODELS", "").split(",")
             if m.strip()
         ]
-    elif mode == "github" or (mode == "auto" and github_token):
-        if not github_token:
-            raise RuntimeError("brain='github' selected, but GITHUB_TOKEN is not set.")
-        api_key = github_token
-        base_url = "https://models.github.ai/inference"
-        primary_model = os.environ.get("GITHUB_MODELS_MODEL", "openai/gpt-4o-mini").strip()
-        fallback_models = ["openai/gpt-4o"]
-        print("[generate_daily] using zero-key GitHub Models (models.github.ai)!")
     else:
         raise RuntimeError(
-            "No external LLM API configured. Choose one of 3 modes:\n"
+            "LLM_API_KEY is not set. Choose one of 2 modes:\n"
             "  1) Agent built-in brain (0 extra API key): run `--brain agent` to export prompt for your Agent, then `--ingest <json>`\n"
-            "  2) GitHub Models (0 external key in Actions): set GITHUB_TOKEN + `--brain github`\n"
-            "  3) Custom API (DeepSeek/Qwen/OpenAI): set LLM_API_KEY + `--brain api`\n"
+            "  2) OpenAI-compatible API (DeepSeek / Zhipu GLM / SiliconFlow / OpenRouter / Gemini): set LLM_API_KEY + LLM_BASE_URL + LLM_MODEL\n"
             "  (Or pass `--mock` for an instant offline demo.)"
         )
 
@@ -500,9 +488,9 @@ def main() -> None:
     ap.add_argument("--profile", default="", help="Optional path to config/user-profile.local.yaml")
     ap.add_argument(
         "--brain",
-        choices=["auto", "agent", "api", "github"],
+        choices=["auto", "agent", "api"],
         default=os.environ.get("BRAIN_MODE", "auto"),
-        help="LLM brain mode: 'agent' (built-in Agent brain, 0 key), 'api' (DeepSeek/OpenAI), 'github' (GitHub Models), or 'auto'",
+        help="LLM brain mode: 'agent' (built-in Agent brain, 0 key), 'api' (DeepSeek/GLM/SiliconFlow/OpenAI), or 'auto'",
     )
     ap.add_argument(
         "--ingest",

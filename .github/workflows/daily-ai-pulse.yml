@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 jobs:
   daily-pulse:
@@ -27,11 +26,8 @@ jobs:
     env:
       TZ: Asia/Shanghai
       SITE_URL: ${{ vars.SITE_URL || 'https://scalesky.cc' }}
-      # 大脑模式：auto（有 LLM_API_KEY 优先用自定义 API，没填则自动免费兜底 GitHub Models）
-      BRAIN_MODE: ${{ vars.BRAIN_MODE || 'auto' }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GITHUB_MODELS_MODEL: ${{ vars.GITHUB_MODELS_MODEL || 'openai/gpt-4o-mini' }}
-      # 可选自定义 LLM 配置（如 DeepSeek / 通义 / OpenAI；不填也可用 GitHub Models 免费跑）
+      BRAIN_MODE: ${{ vars.BRAIN_MODE || 'api' }}
+      # OpenAI 兼容 API（如 DeepSeek / 智谱 GLM-4-Flash / 硅基流动 SiliconFlow / OpenRouter）
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       LLM_MODEL: ${{ secrets.LLM_MODEL }}
@@ -63,15 +59,30 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
     steps:
+      - name: Check configuration before running
+        id: guard
+        run: |
+          if [ -z "${LLM_API_KEY}" ] && [ "${{ inputs.mock }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ 未配置 LLM_API_KEY Secret：本次云端定时任务安全跳过（不报错）。"
+            echo "   若需开启每晚 20:00 云端自动出题，请在 Repo Settings -> Secrets -> Actions 添加 LLM_API_KEY（支持 DeepSeek / 智谱 GLM-4-Flash / SiliconFlow / OpenRouter）。"
+            echo "   若仅使用本地 Agent 内置大脑（0 Key），无需在云端填写任何密钥。"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
-        uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Run Daily AI Pulse pipeline (zero pip install)
+        if: steps.guard.outputs.skip != 'true'
         run: |
           ARGS=""
           if [ "${{ inputs.mock }}" = "true" ]; then
@@ -83,7 +94,7 @@ jobs:
           python3 scripts/run_daily.py --site-url "$SITE_URL" $ARGS
 
       - name: Commit updated daily issue & glossary
-        if: inputs.dry_run != true
+        if: steps.guard.outputs.skip != 'true' && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
