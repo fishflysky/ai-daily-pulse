@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-22",
+  "issue_no": 2,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🍿 AI 瓜田，笑果满满！",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "Anthropic 引发科学自由风波",
+      "blurb": "AI 大厂Anthropic成了科学自由的头号威胁，这瓜太硬核了！",
+      "why_it_matters_to_you": "关注AI发展的小伙伴，这可是了解行业动态的重要信息哦！",
+      "source": "Hacker News",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497"
+    },
+    {
+      "emoji": "🔍",
+      "title": "MIT 发布新许可证，MITNC-1.0",
+      "blurb": "MIT又放大招，推出了新的许可证，这将对开源界有何影响？",
+      "why_it_matters_to_you": "如果你是开源爱好者，这个新许可证可能会改变你对开源项目的看法。",
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "emoji": "🤖",
+      "title": "微软CEO炮轰AI实验室，涉嫌双重标准",
+      "blurb": "微软CEO Satya Nadella炮轰AI实验室，这背后有什么故事？",
+      "why_it_matters_to_you": "这涉及到AI领域的伦理问题，值得每一位AI从业者深思。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Anthropic真的威胁到科学自由了吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！离谱但合理"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属瞎编"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "恭喜你，选对了！AI的力量有时候确实让人瞠目结舌。",
+      "twist_reply": "看来你对AI界还是有所了解的，不过Anthropic具体做了什么，你可能还需要再挖挖。",
+      "why_it_matters_to_you": "了解AI界的动态，有助于你更好地把握行业趋势。",
+      "geek_note": "Anthropic是一家专注于AI研究的公司，其行为引起了科学界的广泛关注。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "concept": {
+        "name": "科学自由",
+        "one_liner": "科学自由是指科学家在研究过程中不受政治、经济等因素干扰的自由。",
+        "emoji": "🔬"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "开源界",
+      "question": "MITNC-1.0许可证与传统的MIT许可证有什么不同？",
+      "options": [
+        {
+          "key": "A",
+          "label": "更严格"
+        },
+        {
+          "key": "B",
+          "label": "更宽松"
+        },
+        {
+          "key": "C",
+          "label": "没有区别"
+        }
+      ],
+      "answer": "A",
+      "option_replies": {
+        "A": "选A的，你的直觉很准！MITNC-1.0确实比传统的MIT许可证更严格。",
+        "B": "选B的，你有点想多了。",
+        "C": "选C的，看来你对新许可证还不够了解。"
+      },
+      "why_it_matters_to_you": "了解新的开源许可证，有助于你更好地参与开源项目。",
+      "geek_note": "MITNC-1.0许可证在MIT许可证的基础上，增加了一些对开源项目的保护措施。",
+      "source_name": "Hacker News",
+      "source_url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "AI神器",
+      "question": "如果你把AI比作什么，你会选择以下哪个选项？",
+      "options": [
+        {
+          "key": "A",
+          "label": "超级大脑"
+        },
+        {
+          "key": "B",
+          "label": "智能助手"
+        },
+        {
+          "key": "C",
+          "label": "魔法师"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "选A的，你的想象力很丰富！AI确实像超级大脑一样，能够处理大量信息。",
+      "twist_reply": "选B的，AI确实是智能助手，但它的能力远不止于此。",
+      "why_it_matters_to_you": "理解AI的比喻，有助于你更好地与AI互动。",
+      "geek_note": "AI是一种能够模拟人类智能的技术，它能够学习、推理和解决问题。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "concept": {
+        "name": "AI",
+        "one_liner": "AI是一种模拟人类智能的技术，它能够学习、推理和解决问题。",
+        "emoji": "🤖"
+      }
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "微软CEO真的炮轰AI实验室了吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！怒火中烧"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属谣言"
+        },
+        {
+          "key": "C",
+          "label": "不知道"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "恭喜你，选对了！Satya Nadella确实在个人博客上炮轰了AI实验室。",
+      "twist_reply": "选C的，看来你对这个新闻还不够了解。",
+      "why_it_matters_to_you": "了解AI领域的伦理问题，有助于你更好地把握行业趋势。",
+      "geek_note": "Satya Nadella在个人博客上批评了AI实验室在网络安全方面的行为。",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "AI神器",
+      "question": "以下哪个AI应用最有可能改变你的生活？",
+      "options": [
+        {
+          "key": "A",
+          "label": "智能助手"
+        },
+        {
+          "key": "B",
+          "label": "智能家居"
+        },
+        {
+          "key": "C",
+          "label": "自动驾驶"
+        }
+      ],
+      "option_replies": {
+        "A": "选A的，你的生活已经被智能助手改变了。",
+        "B": "选B的，智能家居让你的生活更加便捷。",
+        "C": "选C的，自动驾驶让你的出行更加安全。"
+      }
+    }
+  ],
+  "share_quote": "今天AI界的瓜，比圣诞树上的彩灯还多！",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "吃瓜小能手，今天你瓜吃了多少？"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "今天的瓜，你冲浪了吗？"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "今天的瓜，你挖到什么宝藏了？"
+    }
+  ]
+}
