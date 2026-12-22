@@ -1,735 +1,3052 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenClaw AI Daily — 你的 AI 前沿学习系统</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="每天 8 分钟 · 10 道题 · 1 张知识图谱。AI Agent 全自动生成每日 AI 前沿日报。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  /* ===== Reset & Variables ===== */
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Daily Pulse — 装在你自己 Agent 里的微信 AI 吃瓜智囊</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="脱离 OpenClaw · 原生微信 ClawBot 直连 · 每天 2 分钟 5 张轻松 AI 趣味卡 · 结合你真实工作上下文与可交互 AI 概念图鉴。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <style>
+    /* =====================================================================
+       AI Daily Pulse · Raycast × Liquid Glass Design System
+       ===================================================================== */
+    :root {
+      --void: #06070b;
+      --void-2: #0b0d14;
+      --glass: rgba(18, 20, 30, 0.56);
+      --glass-strong: rgba(24, 27, 40, 0.72);
+      --glass-hover: rgba(34, 38, 56, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-bright: rgba(255, 255, 255, 0.24);
+      --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --specular-inner: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 
-  :root{
-    --bg:#f8fafc;
-    --bg-card:#fff;
-    --bg-alt:#f0f5ff;
-    --text:#1e293b;
-    --text-secondary:#64748b;
-    --text-muted:#94a3b8;
-    --border:#e2e8f0;
-    --accent:#059669;
-    --accent2:#2563eb;
-    --accent3:#7c3aed;
-    --accent4:#f59e0b;
-    --gradient:linear-gradient(135deg,#059669,#10b981);
-    --gradient-blue:linear-gradient(135deg,#2563eb,#6366f1);
-    --gradient-purple:linear-gradient(135deg,#7c3aed,#a855f7);
-    --shadow-sm:0 1px 2px rgba(0,0,0,.04);
-    --shadow:0 4px 24px rgba(0,0,0,.06);
-    --shadow-lg:0 12px 48px rgba(0,0,0,.08);
-    --shadow-xl:0 24px 80px rgba(0,0,0,.1);
-    --radius-sm:10px;
-    --radius:16px;
-    --radius-lg:24px;
-    --transition:0.3s cubic-bezier(0.4,0,0.2,1);
-    --font-mono:"JetBrains Mono","Fira Code","Consolas",monospace;
-  }
+      --ink: #f5f7fb;
+      --ink-2: #b4bcd0;
+      --ink-muted: #768099;
 
-  html{scroll-behavior:smooth; scroll-padding-top:80px}
+      --coral: #ff5c57;
+      --coral-glow: rgba(255, 92, 87, 0.26);
+      --amber: #ffb454;
+      --emerald: #2de1a2;
+      --emerald-glow: rgba(45, 225, 162, 0.22);
+      --cyan: #58d5ff;
+      --cyan-glow: rgba(88, 213, 255, 0.2);
 
-  body{
-    font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.7;
-    overflow-x:hidden;-webkit-font-smoothing:antialiased;
-  }
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
 
-  /* ===== Scroll Animations ===== */
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.visible{opacity:1;transform:translateY(0)}
-  .reveal-delay-1{transition-delay:.1s}
-  .reveal-delay-2{transition-delay:.2s}
-  .reveal-delay-3{transition-delay:.3s}
-  .reveal-delay-4{transition-delay:.4s}
+      --font-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
 
-  /* ===== Background ===== */
-  .bg-dots{
-    position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-    background-image:radial-gradient(#cbd5e1 1px,transparent 1px);
-    background-size:32px 32px;
-  }
-  .bg-blob{
-    position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(120px);opacity:.3;
-  }
-  .bg-blob-1{width:600px;height:600px;top:-200px;right:-100px;background:rgba(5,150,105,.12)}
-  .bg-blob-2{width:500px;height:500px;bottom:-150px;left:-100px;background:rgba(37,99,235,.1)}
-  .bg-blob-3{width:400px;height:400px;top:40%;left:50%;transform:translate(-50%,-50%);background:rgba(124,58,237,.08)}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; color-scheme: dark; }
 
-  .container{max-width:1000px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+    ::selection {
+      background: rgba(255, 92, 87, 0.34);
+      color: #ffffff;
+    }
 
-  /* ===== Nav ===== */
-  .nav{
-    position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
-    background:rgba(255,255,255,.85);backdrop-filter:blur(20px) saturate(1.8);
-    border:1px solid var(--border);border-radius:999px;
-    padding:6px;display:flex;align-items:center;gap:4px;
-    box-shadow:0 2px 24px rgba(0,0,0,.05);
-    transition:var(--transition);
-  }
-  .nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.1)}
-  .nav-logo{
-    display:flex;align-items:center;gap:8px;padding:8px 18px 8px 10px;
-    font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none;
-    white-space:nowrap;
-  }
-  .nav-logo .icon{width:34px;height:34px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-  .nav-links{display:flex;gap:2px;list-style:none}
-  .nav-links a{
-    display:block;padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:500;
-    color:var(--text-secondary);text-decoration:none;transition:var(--transition);white-space:nowrap;
-  }
-  .nav-links a:hover{color:var(--accent);background:rgba(5,150,105,.06)}
-  .nav-gh{
-    display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;
-    font-size:.82rem;font-weight:600;color:#fff;text-decoration:none;
-    background:var(--text);transition:var(--transition);white-space:nowrap;
-  }
-  .nav-gh:hover{background:#000;transform:scale(1.03)}
+    /* Custom Slim Liquid-Glass Scrollbars (eliminate harsh Windows default bars) */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); background-clip: padding-box; }
 
-  /* ===== Hero ===== */
-  .hero{padding:160px 0 80px;text-align:center;position:relative}
-  .hero-badge{
-    display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:999px;
-    font-size:.78rem;font-weight:600;margin-bottom:24px;
-    background:rgba(5,150,105,.08);color:var(--accent);border:1px solid rgba(5,150,105,.15);
-    animation:fadeInDown .6s ease;
-  }
-  .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s infinite}
-  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.8)}}
-  @keyframes fadeInDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+    /* Top 1.5px Liquid-Prism Scroll Reading Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 200;
+      pointer-events: none;
+      background: linear-gradient(90deg, #ff5c57 0%, #ffb454 42%, #2de1a2 75%, #58d5ff 100%);
+      box-shadow: 0 0 12px rgba(255, 92, 87, 0.65), 0 0 20px rgba(88, 213, 255, 0.4);
+      transition: width 0.08s linear;
+    }
 
-  .hero h1{font-size:3.2rem;font-weight:900;letter-spacing:-.04em;color:var(--text);line-height:1.15;margin-bottom:16px}
-  .hero h1 .hl{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero .subtitle{font-size:1.15rem;color:var(--text-secondary);margin-bottom:8px;font-weight:500}
-  .hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
-  .hero-tag{
-    padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:500;
-    background:var(--bg-card);color:var(--text-secondary);border:1px solid var(--border);
-  }
-  .hero-tag.accent{background:rgba(5,150,105,.06);color:var(--accent);border-color:rgba(5,150,105,.15)}
-  .hero-tag.blue{background:rgba(37,99,235,.06);color:var(--accent2);border-color:rgba(37,99,235,.15)}
+    body {
+      font-family: var(--font-body);
+      background: var(--void);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
 
-  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;
-    font-size:.88rem;font-weight:600;text-decoration:none;cursor:pointer;transition:var(--transition);
-    white-space:nowrap;position:relative;overflow:hidden;
-  }
-  .btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 20px rgba(5,150,105,.25)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(5,150,105,.35)}
-  .btn-outline{background:var(--bg-card);color:var(--text);border:1.5px solid var(--border)}
-  .btn-outline:hover{border-color:var(--accent2);background:var(--bg-alt)}
-  .btn-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:ripple .6s linear;pointer-events:none}
-  @keyframes ripple{to{transform:scale(4);opacity:0}}
+    /* ===== Ambient Liquid-Prism Atmosphere ===== */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 35%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      will-change: transform;
+      opacity: 0.55;
+    }
+    .orb-coral {
+      width: 640px; height: 420px; top: -140px; left: 50%; transform: translateX(-58%);
+      background: radial-gradient(circle, rgba(255, 92, 87, 0.36), rgba(255, 145, 77, 0.14) 55%, transparent 75%);
+    }
+    .orb-cyan {
+      width: 560px; height: 440px; top: 80px; right: -120px;
+      background: radial-gradient(circle, rgba(88, 213, 255, 0.24), rgba(99, 102, 241, 0.14) 55%, transparent 75%);
+    }
+    .orb-emerald {
+      width: 520px; height: 420px; bottom: -140px; left: -120px;
+      background: radial-gradient(circle, rgba(45, 225, 162, 0.2), rgba(14, 165, 233, 0.08) 55%, transparent 75%);
+    }
+    /* Raycast-Signature Curved Optical Horizon Dispersion Arc */
+    .horizon-arc {
+      position: absolute;
+      top: 300px;
+      left: 50%;
+      width: min(1420px, 145vw);
+      height: 520px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(255, 175, 140, 0.42);
+      background: radial-gradient(ellipse 68% 36% at 50% 0%, rgba(255, 92, 87, 0.2) 0%, rgba(255, 180, 84, 0.09) 34%, rgba(88, 213, 255, 0.05) 62%, transparent 80%);
+      box-shadow:
+        0 -2px 32px rgba(255, 92, 87, 0.26),
+        inset 0 1px 24px rgba(255, 210, 180, 0.14);
+      opacity: 0.82;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 32%, transparent 62%);
+    }
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-  /* ===== Stats ===== */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:80px}
-  .stat-card{
-    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:28px 20px;text-align:center;transition:var(--transition);cursor:default;
-    box-shadow:var(--shadow-sm);
-  }
-  .stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-  .stat-icon{font-size:1.8rem;margin-bottom:8px}
-  .stat-num{font-size:2rem;font-weight:800;color:var(--accent)}
-  .stat-num.blue{color:var(--accent2)}
-  .stat-num.purple{color:var(--accent3)}
-  .stat-label{font-size:.82rem;color:var(--text-muted);margin-top:4px}
+    /* ===== Liquid Glass Surface Mixin (4mm Double-Bevel Optical Craft) ===== */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.095) 0%,
+        rgba(255, 255, 255, 0.028) 38%,
+        rgba(11, 13, 22, 0.66) 100%
+      );
+      backdrop-filter: blur(30px) saturate(1.85);
+      -webkit-backdrop-filter: blur(30px) saturate(1.85);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 2px 14px rgba(130, 210, 255, 0.065),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.48),
+        0 28px 72px -18px rgba(0, 0, 0, 0.76),
+        0 0 0 1px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, -20%),
+        rgba(255, 255, 255, 0.14),
+        rgba(88, 213, 255, 0.05) 36%,
+        transparent 68%
+      );
+      opacity: var(--hover-opacity, 0);
+      transition: opacity 0.35s ease;
+    }
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, -10%),
+        rgba(255, 130, 110, 0.55),
+        rgba(88, 213, 255, 0.38) 42%,
+        rgba(255, 255, 255, 0.08) 70%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: var(--rim-opacity, 0.28);
+      transition: opacity 0.35s ease;
+    }
+    .liquid-glass:hover::before { --hover-opacity: 1; }
+    .liquid-glass:hover::after { --rim-opacity: 0.95; }
 
-  /* ===== Sections ===== */
-  .section{padding:80px 0}
-  .section-header{text-align:center;margin-bottom:56px}
-  .section-label{
-    display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;
-    letter-spacing:.1em;color:var(--accent);margin-bottom:12px;
-  }
-  .section-title{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-.02em}
-  .section-desc{font-size:.95rem;color:var(--text-secondary);margin-top:10px;max-width:500px;margin-left:auto;margin-right:auto}
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
 
-  /* ===== Pain Cards ===== */
-  .pain-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .pain-card{
-    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:32px 28px;text-align:center;transition:var(--transition);box-shadow:var(--shadow-sm);
-    cursor:default;
-  }
-  .pain-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
-  .pain-card .icon-wrap{
-    width:56px;height:56px;border-radius:var(--radius-sm);margin:0 auto 18px;
-    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
-  }
-  .pain-card:nth-child(1) .icon-wrap{background:rgba(245,158,11,.1)}
-  .pain-card:nth-child(2) .icon-wrap{background:rgba(37,99,235,.1)}
-  .pain-card:nth-child(3) .icon-wrap{background:rgba(124,58,237,.1)}
-  .pain-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--text)}
-  .pain-card p{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
+    /* ===== Floating Liquid-Glass Nav ===== */
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 16, 24, 0.72);
+      backdrop-filter: blur(24px) saturate(1.8);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 16px 40px rgba(0, 0, 0, 0.55);
+      max-width: 100%;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-gem {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ff5c57 0%, #ff9452 52%, #58d5ff 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.55), 0 4px 16px rgba(255, 92, 87, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-cmd-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--ink-2);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-cmd-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(228,233,245,0.92));
+      color: #090b10;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 2px 14px rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.26);
+    }
 
-  /* ===== Pipeline ===== */
-  .pipeline-wrap{
-    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
-    padding:40px 32px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
-  }
-  .pipeline-wrap::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:3px;
-    background:var(--gradient);
-  }
-  .pipeline{display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:0;position:relative}
-  .pipe-step{
-    display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px;min-width:105px;
-    transition:var(--transition);cursor:default;
-  }
-  .pipe-step:hover{transform:translateY(-4px)}
-  .pipe-step .step-num{
-    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:.7rem;font-weight:700;background:var(--bg-alt);color:var(--text-muted);
-  }
-  .pipe-icon{
-    width:56px;height:56px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;
-    font-size:1.4rem;background:var(--bg-alt);border:1px solid var(--border);
-    z-index:1;position:relative;
-  }
-  .pipe-step.active .pipe-icon{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.3);box-shadow:0 0 0 6px rgba(5,150,105,.04)}
-  .pipe-step p{font-size:.75rem;color:var(--text-muted);text-align:center;line-height:1.4;max-width:90px}
-  .pipe-step p strong{display:block;color:var(--text);font-size:.8rem}
-  .pipe-arrow{font-size:1rem;color:var(--border);align-self:center;margin:0 -6px}
-  @media(max-width:900px){.pipeline{flex-direction:column;align-items:center}.pipe-arrow{transform:rotate(90deg);margin:-4px 0}}
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
 
-  /* ===== Feature Tabs ===== */
-  .tabs{display:flex;gap:4px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
-  .tab-btn{
-    padding:10px 22px;border-radius:999px;font-size:.84rem;font-weight:600;
-    background:transparent;color:var(--text-secondary);border:1px solid transparent;
-    cursor:pointer;transition:var(--transition);
-  }
-  .tab-btn:hover{color:var(--text);background:var(--bg-alt)}
-  .tab-btn.active{background:var(--bg-card);color:var(--accent);border-color:var(--border);box-shadow:var(--shadow-sm)}
-  .tab-panel{display:none;animation:fadeIn .4s ease}
-  .tab-panel.active{display:block}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    /* ===== Hero ===== */
+    .hero {
+      padding: 126px 0 36px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      margin-bottom: 24px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: breathe 2.2s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .hero-eyebrow code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+      background: rgba(45, 225, 162, 0.12);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
 
-  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .feature-card{
-    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:28px;transition:var(--transition);box-shadow:var(--shadow-sm);
-    cursor:default;
-  }
-  .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
-  .feature-card .badge{
-    display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:600;margin-bottom:14px;
-  }
-  .feature-card .badge.green{background:rgba(5,150,105,.08);color:var(--accent)}
-  .feature-card .badge.blue{background:rgba(37,99,235,.08);color:var(--accent2)}
-  .feature-card .badge.purple{background:rgba(124,58,237,.08);color:var(--accent3)}
-  .feature-card h4{font-size:1rem;font-weight:700;margin-bottom:6px;color:var(--text)}
-  .feature-card p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5.2vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.04em;
+      max-width: 840px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 30%, rgba(214, 222, 240, 0.76) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 .prism-word {
+      background: linear-gradient(95deg, #ff7b6b 0%, #ffb454 45%, #58d5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:active, .mini-pill:active, .option-btn:active:not(:disabled), .seg-btn:active, .g-pill:active {
+      transform: scale(0.982) !important;
+    }
+    .btn-prism {
+      background: linear-gradient(135deg, #ff5c57 0%, #ff804f 100%);
+      color: #fff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(120, 18, 14, 0.35),
+        0 10px 30px -6px rgba(255, 92, 87, 0.58);
+    }
+    .btn-prism::after, .btn-glass::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-prism:hover::after, .btn-glass:hover::after { left: 165%; }
+    .btn-prism:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 38px -4px rgba(255, 92, 87, 0.74);
+    }
+    .btn-glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.045));
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(20px);
+    }
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.07));
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink-2);
+    }
 
-  /* ===== Knowledge Matrix ===== */
-  .matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .matrix-item{
-    display:flex;align-items:flex-start;gap:14px;padding:18px 20px;
-    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-    transition:var(--transition);cursor:default;
-  }
-  .matrix-item:hover{transform:translateX(4px);border-color:rgba(37,99,235,.2);box-shadow:var(--shadow)}
-  .matrix-num{
-    font-family:var(--font-mono);font-size:.8rem;font-weight:700;color:var(--accent2);
-    min-width:24px;padding-top:2px;
-  }
-  .matrix-content h4{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:2px}
-  .matrix-content p{font-size:.8rem;color:var(--text-muted)}
+    /* =====================================================================
+       SIGNATURE CENTERPIECE: Raycast Liquid-Glass Command Stage
+       ===================================================================== */
+    .stage-shell {
+      border-radius: var(--radius-xl);
+      padding: 0;
+      margin-bottom: 92px;
+    }
+    /* Delicate top specular light sweep + internal curved lens caustic */
+    .stage-specular-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 165, 130, 0.65) 35%, rgba(255, 255, 255, 0.95) 50%, rgba(88, 213, 255, 0.65) 65%, transparent 100%);
+      background-size: 46% 100%;
+      background-repeat: no-repeat;
+      animation: topSweep 8.5s ease-in-out infinite;
+      opacity: 0.78;
+    }
+    @keyframes topSweep {
+      0% { background-position: -60% 0; }
+      50% { background-position: 160% 0; }
+      100% { background-position: -60% 0; }
+    }
+    .stage-caustic {
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 180px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.085) 0%, rgba(88, 213, 255, 0.03) 45%, transparent 72%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-specular-sweep { animation: none; background-position: 50% 0; opacity: 0.45; }
+    }
+    .stage-chrome {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+      flex-wrap: wrap;
+    }
+    .chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+    .traffic-lights span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .traffic-lights span:nth-child(1) { background: rgba(255, 95, 86, 0.85); }
+    .traffic-lights span:nth-child(2) { background: rgba(255, 189, 46, 0.85); }
+    .traffic-lights span:nth-child(3) { background: rgba(39, 201, 63, 0.85); }
 
-  /* ===== Screenshot Carousel ===== */
-  .carousel-wrap{position:relative;overflow:hidden;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl)}
-  .carousel-track{display:flex;transition:transform .5s cubic-bezier(0.4,0,0.2,1)}
-  .carousel-slide{min-width:100%}
-  .carousel-slide img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-  .carousel-slide .caption{
-    padding:16px 24px;background:var(--bg-card);font-size:.88rem;font-weight:600;
-    color:var(--text);text-align:center;border-top:1px solid var(--border);
-  }
-  .carousel-btn{
-    position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;
-    border-radius:50%;background:var(--bg-card);border:1px solid var(--border);
-    font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
-    z-index:2;transition:var(--transition);box-shadow:var(--shadow);
-  }
-  .carousel-btn:hover{background:var(--bg-alt);border-color:var(--accent2)}
-  .carousel-btn.prev{left:16px}
-  .carousel-btn.next{right:16px}
-  .carousel-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
-  .carousel-dot{
-    width:10px;height:10px;border-radius:50%;background:var(--border);
-    border:none;cursor:pointer;transition:var(--transition);
-  }
-  .carousel-dot.active{background:var(--accent);transform:scale(1.3)}
+    .stage-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .stage-meta strong { color: var(--ink); font-weight: 600; }
+    .issue-select {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 24px 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398a0b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .issue-select option { background: #121521; color: #f5f7fb; }
 
-  /* ===== Architecture ===== */
-  .arch-diagram{
-    display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;align-items:center;
-  }
-  .arch-col{display:flex;flex-direction:column;gap:12px}
-  .arch-box{
-    padding:16px 20px;border-radius:var(--radius-sm);text-align:center;
-    font-size:.84rem;font-weight:600;transition:var(--transition);cursor:default;
-    border:1px solid transparent;
-  }
-  .arch-box:hover{transform:scale(1.03)}
-  .arch-box.green{background:rgba(5,150,105,.08);color:var(--accent);border-color:rgba(5,150,105,.15)}
-  .arch-box.blue{background:rgba(37,99,235,.08);color:var(--accent2);border-color:rgba(37,99,235,.15)}
-  .arch-box.purple{background:rgba(124,58,237,.08);color:var(--accent3);border-color:rgba(124,58,237,.15)}
-  .arch-arrows{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1.2rem;color:var(--border)}
-  @media(max-width:768px){.arch-diagram{grid-template-columns:1fr}.arch-arrows{flex-direction:row}}
+    .stage-tabs {
+      position: relative;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+    .stage-tab-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 4px 16px rgba(0, 0, 0, 0.38),
+        0 0 18px rgba(88, 213, 255, 0.14);
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-tab {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .stage-tab:hover { color: var(--ink); }
+    .stage-tab.active {
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+    }
 
-  /* ===== Code Block ===== */
-  .code-block{
-    background:#1e293b;border-radius:var(--radius);padding:28px 32px;overflow-x:auto;
-    position:relative;
-  }
-  .code-block pre{
-    font-family:var(--font-mono);font-size:.82rem;color:#e2e8f0;line-height:1.9;margin:0;
-  }
-  .code-block .c{color:#94a3b8}
-  .code-block .k{color:#a78bfa}
-  .code-block .s{color:#6ee7b7}
-  .copy-btn{
-    position:absolute;top:12px;right:16px;padding:6px 14px;border-radius:999px;
-    font-size:.76rem;font-weight:600;background:rgba(255,255,255,.1);color:#fff;
-    border:none;cursor:pointer;transition:var(--transition);
-  }
-  .copy-btn:hover{background:rgba(255,255,255,.2)}
-  .copy-btn.copied{background:var(--accent)}
+    .chrome-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-2);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mini-pill:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+    }
+    .mini-pill.speaking {
+      border-color: rgba(45, 225, 162, 0.48);
+      background: rgba(45, 225, 162, 0.14);
+      color: var(--emerald);
+    }
+    .streak-pill {
+      cursor: default;
+      color: var(--amber);
+      border-color: rgba(255, 180, 84, 0.28);
+      background: rgba(255, 180, 84, 0.08);
+    }
 
-  /* ===== Steps ===== */
-  .steps{list-style:none;counter-reset:step;margin-top:20px}
-  .steps li{
-    counter-increment:step;position:relative;padding:20px 0 20px 52px;
-    border-bottom:1px solid var(--border);
-  }
-  .steps li:last-child{border-bottom:none}
-  .steps li::before{
-    content:counter(step);position:absolute;left:0;top:18px;
-    width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:.85rem;font-weight:700;background:var(--gradient);color:#fff;
-  }
-  .steps li h4{font-size:1rem;font-weight:700;color:var(--text)}
-  .steps li p{font-size:.85rem;color:var(--text-secondary);margin-top:2px}
+    .stage-body {
+      padding: 28px;
+      min-height: 460px;
+    }
+    .stage-pane { display: none; }
+    .stage-pane.active { display: block; }
 
-  /* ===== CTA ===== */
-  .cta{
-    text-align:center;padding:80px 0;
-    background:linear-gradient(180deg,transparent,rgba(5,150,105,.04) 50%,transparent);
-  }
-  .cta h2{font-size:2rem;font-weight:800;margin-bottom:12px}
-  .cta p{color:var(--text-secondary);margin-bottom:32px}
+    /* ----- Pane 1: 5-Card Interactive Quiz Sandbox ----- */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .quiz-headline {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p-dot {
+      width: 32px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      border: 0;
+      transition: all 0.28s ease;
+    }
+    .p-dot.current {
+      width: 48px;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      box-shadow: 0 0 16px rgba(255, 92, 87, 0.5);
+    }
+    .p-dot.answered {
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(45, 225, 162, 0.45);
+    }
 
-  /* ===== Footer ===== */
-  .footer{
-    text-align:center;padding:40px 0;border-top:1px solid var(--border);
-    color:var(--text-muted);font-size:.82rem;
-  }
-  .footer a{color:var(--accent2);text-decoration:none;font-weight:500}
-  .footer a:hover{text-decoration:underline}
+    .quiz-card {
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      background: rgba(11, 13, 21, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 92, 87, 0.14);
+      border: 1px solid rgba(255, 92, 87, 0.3);
+      color: #ff9a96;
+    }
+    .badge-chip.vote {
+      background: rgba(88, 213, 255, 0.13);
+      border-color: rgba(88, 213, 255, 0.3);
+      color: var(--cyan);
+    }
+    .topic-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .quiz-question {
+      font-size: clamp(1.12rem, 2vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: #fff;
+      margin-bottom: 22px;
+    }
 
-  /* ===== Responsive ===== */
-  @media(max-width:768px){
-    .nav{top:8px;padding:4px;border-radius:var(--radius-lg)}
-    .nav-links a{padding:6px 12px;font-size:.76rem}
-    .nav-logo{padding:6px 12px 6px 6px}
-    .nav-gh{padding:6px 14px;font-size:.76rem}
-    .hero{padding:120px 0 60px}
-    .hero h1{font-size:2rem}
-    .pain-cards,.features-grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .matrix{grid-template-columns:1fr}
-    .section-title{font-size:1.5rem}
-  }
-  @media(max-width:480px){.stats{grid-template-columns:1fr}}
-</style>
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+    .option-btn:disabled { cursor: default; }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-2);
+    }
+    .option-btn.selected-hit {
+      background: rgba(45, 225, 162, 0.14);
+      border-color: rgba(45, 225, 162, 0.55);
+      box-shadow: 0 0 28px rgba(45, 225, 162, 0.18);
+    }
+    .option-btn.selected-hit .opt-key {
+      background: var(--emerald);
+      color: #041c13;
+      border-color: transparent;
+    }
+    .option-btn.selected-twist {
+      background: rgba(255, 180, 84, 0.12);
+      border-color: rgba(255, 180, 84, 0.48);
+    }
+    .option-btn.selected-twist .opt-key {
+      background: var(--amber);
+      color: #211402;
+      border-color: transparent;
+    }
+    .option-btn.selected-vote {
+      background: rgba(88, 213, 255, 0.14);
+      border-color: rgba(88, 213, 255, 0.55);
+    }
+    .option-btn.selected-vote .opt-key {
+      background: var(--cyan);
+      color: #031922;
+      border-color: transparent;
+    }
+    .option-btn.dimmed { opacity: 0.48; }
+
+    /* Feedback Panel */
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.hit { border-color: rgba(45, 225, 162, 0.35); background: rgba(45, 225, 162, 0.075); }
+    .feedback-box.twist { border-color: rgba(255, 180, 84, 0.35); background: rgba(255, 180, 84, 0.075); }
+    .feedback-box.vote { border-color: rgba(88, 213, 255, 0.35); background: rgba(88, 213, 255, 0.075); }
+    .feedback-main { font-size: 0.96rem; color: #fff; font-weight: 500; margin-bottom: 10px; }
+    .for-you-box {
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(45, 225, 162, 0.08);
+      border: 1px solid rgba(45, 225, 162, 0.22);
+      font-size: 0.88rem;
+      color: #c8f9e6;
+      margin-bottom: 10px;
+    }
+    .for-you-box strong { color: var(--emerald); }
+    .concept-unlock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .concept-unlock strong { color: #fff; }
+    .geek-drawer summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 600;
+      user-select: none;
+      margin-top: 6px;
+    }
+    .geek-drawer p {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .geek-drawer a {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quiz-nav-btns { display: flex; gap: 8px; }
+
+    /* ----- Summary / Poster Result View ----- */
+    .result-card {
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .persona-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(255, 92, 87, 0.2), rgba(88, 213, 255, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .result-desc { color: var(--ink-2); max-width: 560px; margin: 0 auto 22px; font-size: 0.96rem; }
+    .quote-slab {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .quote-slab small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+    .unlocked-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ----- Pane 2: 30s TL;DR 3 Stories ----- */
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 880px) { .tldr-grid { grid-template-columns: 1fr; } }
+    .tldr-card {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: rgba(11, 13, 21, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .tldr-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .tldr-icon { font-size: 1.7rem; }
+    .tldr-card h3 { font-size: 1.05rem; font-weight: 700; color: #fff; line-height: 1.4; }
+    .tldr-blurb { font-size: 0.9rem; color: var(--ink-2); flex: 1; }
+    .tldr-source {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tldr-source:hover { text-decoration: underline; }
+
+    /* ----- Pane 3: Live WeChat ClawBot Simulator ----- */
+    .wechat-sim {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .wechat-sim { grid-template-columns: 1fr; } }
+    .wechat-info {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: rgba(11, 13, 21, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wechat-info h3 { font-size: 1.08rem; color: #fff; margin-bottom: 8px; }
+    .wechat-info p { font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; }
+    .quick-cmds { display: flex; flex-direction: column; gap: 8px; }
+    .cmd-chip {
+      appearance: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(45, 225, 162, 0.08);
+      border: 1px solid rgba(45, 225, 162, 0.25);
+      color: #d3fce9;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .cmd-chip:hover {
+      background: rgba(45, 225, 162, 0.16);
+      transform: translateX(3px);
+    }
+    .wechat-phone {
+      border-radius: var(--radius-lg);
+      background: rgba(9, 11, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 360px;
+    }
+    .wechat-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .wechat-header span small {
+      font-weight: 500;
+      color: var(--emerald);
+      font-size: 0.74rem;
+      margin-left: 8px;
+    }
+    .wechat-messages {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+    .msg-row { display: flex; }
+    .msg-row.user { justify-content: flex-end; }
+    .msg-bubble {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      white-space: pre-wrap;
+    }
+    .msg-row.bot .msg-bubble {
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+      border-top-left-radius: 4px;
+    }
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, #07c160, #16a34a);
+      color: #ffffff;
+      font-weight: 600;
+      border-top-right-radius: 4px;
+    }
+    .wechat-input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .wechat-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .wechat-input:focus { border-color: rgba(45, 225, 162, 0.55); }
+    .wechat-send-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #07c160;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    .wechat-send-btn:hover { background: #09d46a; }
+
+    /* ===== Raycast Cmd+K Command Palette & Poster Preview Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(4, 5, 10, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .cmdk-box {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px;
+      background: rgba(18, 20, 31, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 32px 90px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+    .cmdk-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .cmdk-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+    .cmdk-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+      display: grid;
+      gap: 4px;
+    }
+    .cmdk-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+    .cmdk-item:hover, .cmdk-item.active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .cmdk-item small { color: var(--ink-muted); font-size: 0.76rem; }
+
+    .poster-modal {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 24px;
+      padding: 20px;
+      background: rgba(18, 20, 31, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 30px 90px rgba(0, 0, 0, 0.78);
+      text-align: center;
+    }
+    .poster-modal img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .poster-modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       SECTION 2: Interactive Liquid-Glass AI Concept Star Map
+       ===================================================================== */
+    .block { padding: 48px 0 76px; }
+    .block-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--coral);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .block-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .block-head p {
+      color: var(--ink-2);
+      max-width: 440px;
+      font-size: 0.93rem;
+    }
+
+    .constellation-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .constellation-grid { grid-template-columns: 1fr; } }
+
+    .star-stage {
+      border-radius: var(--radius-xl);
+      height: 390px;
+      position: relative;
+      cursor: grab;
+    }
+    .star-stage:active { cursor: grabbing; }
+    #star-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .star-overlay-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      background: rgba(7, 8, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 10px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    .glossary-inspector {
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .inspector-active {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .inspector-active .emoji { font-size: 1.8rem; margin-bottom: 6px; display: block; }
+    .inspector-active h3 { font-size: 1.15rem; color: #fff; margin-bottom: 6px; }
+    .inspector-active p { font-size: 0.92rem; color: var(--ink-2); margin-bottom: 10px; }
+    .inspector-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .inspector-meta a { color: var(--cyan); text-decoration: none; }
+    .inspector-meta a:hover { text-decoration: underline; }
+
+    .glossary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+    }
+    .g-pill {
+      appearance: none;
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .g-pill:hover, .g-pill.active {
+      background: rgba(45, 225, 162, 0.14);
+      border-color: rgba(45, 225, 162, 0.45);
+      color: #fff;
+    }
+
+    /* =====================================================================
+       SECTION 3: Raycast-Style Bento Features & Zero-Effort Deploy Switcher
+       ===================================================================== */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) { .bento-3 { grid-template-columns: 1fr; } }
+    .bento-card {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .bento-card h3 { font-size: 1.04rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .bento-card p { font-size: 0.89rem; color: var(--ink-2); line-height: 1.65; }
+
+    .deploy-console {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .deploy-console { grid-template-columns: 1fr; } }
+
+    .selector-group { margin-bottom: 18px; }
+    .selector-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .seg-btn {
+      appearance: none;
+      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .seg-btn:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+    .seg-btn.active {
+      background: rgba(255, 92, 87, 0.16);
+      border-color: rgba(255, 92, 87, 0.55);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 92, 87, 0.18);
+    }
+
+    .terminal-box {
+      border-radius: var(--radius-lg);
+      background: rgba(6, 8, 13, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+    .copy-cmd-btn {
+      appearance: none;
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .copy-cmd-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .copy-cmd-btn.copied {
+      background: rgba(45, 225, 162, 0.2);
+      border-color: rgba(45, 225, 162, 0.5);
+      color: var(--emerald);
+    }
+    .terminal-code {
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.72;
+      color: #d7e2f8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+    .terminal-note {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.82rem;
+      color: var(--emerald);
+      background: rgba(45, 225, 162, 0.05);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 40px 0 64px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer a { color: var(--ink-2); text-decoration: none; }
+    .footer a:hover { color: #fff; }
+
+    /* ===== Confetti Canvas & Toast ===== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 22, 34, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(45, 225, 162, 0.45);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      transition: all 0.28s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .traffic-lights { display: none; }
+      .stage-chrome { padding: 12px 14px; gap: 10px; }
+      .stage-tabs { width: 100%; justify-content: space-between; overflow-x: auto; }
+      .stage-tab { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+      .stage-body { padding: 18px; }
+      .quiz-card { padding: 20px; }
+      .deploy-console { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
+  <!-- Top 1.5px Liquid-Prism Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-<div class="bg-dots"></div>
-<div class="bg-blob bg-blob-1"></div>
-<div class="bg-blob bg-blob-2"></div>
-<div class="bg-blob bg-blob-3"></div>
+  <!-- Ambient Refraction Orbs & Raycast Horizon Arc -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="orb orb-coral"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-emerald"></div>
+    <div class="horizon-arc"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Navigation -->
-<nav class="nav" id="nav">
-  <a href="#" class="nav-logo">
-    <span class="icon">🧠</span>
-    OpenClaw AI Daily
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">特性</a></li>
-    <li><a href="#how">流程</a></li>
-    <li><a href="#domains">领域</a></li>
-    <li><a href="#gallery">截图</a></li>
-    <li><a href="#start">开始</a></li>
-  </ul>
-  <a href="https://github.com/fishflysky/openclaw-ai-daily" target="_blank" rel="noopener" class="nav-gh">
-    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/></svg>
-    GitHub
-  </a>
-</nav>
-
-<main class="container">
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-badge"><span class="dot"></span> AI Agent 全自动驱动</div>
-    <h1>每天 <span class="hl">8 分钟</span><br>把「刷手机」变成「长知识」</h1>
-    <p class="subtitle">AI 前沿知识，自动送到你的 Telegram</p>
-    <div class="hero-tags">
-      <span class="hero-tag accent">🤖 全自动 Agent</span>
-      <span class="hero-tag blue">📱 Telegram 交互</span>
-      <span class="hero-tag">🧠 Obsidian 图谱</span>
-      <span class="hero-tag">🔍 盲区分析</span>
+  <!-- Raycast Cmd+K Liquid-Glass Command Palette -->
+  <div class="modal-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="快捷指令面板">
+    <div class="cmdk-box">
+      <div class="cmdk-input-wrap">
+        <span style="color:var(--ink-muted)">⌘</span>
+        <input class="cmdk-input" id="cmdk-input" type="text" placeholder="搜索指令、切换模块或查 AI 概念图鉴…" autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
     </div>
-    <div class="hero-actions">
-      <a href="https://github.com/fishflysky/openclaw-ai-daily" target="_blank" rel="noopener" class="btn btn-primary" onclick="ripple(event)">
-        ⭐ GitHub 上查看
-      </a>
-      <a href="#start" class="btn btn-outline">🚀 快速开始</a>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <div class="stats reveal">
-    <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-num">10</div><div class="stat-label">知识领域覆盖</div></div>
-    <div class="stat-card"><div class="stat-icon">🤖</div><div class="stat-num blue" data-count="100">全自动</div><div class="stat-label">零人工干预</div></div>
-    <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-num purple">8 分钟</div><div class="stat-label">每日学习时长</div></div>
-    <div class="stat-card"><div class="stat-icon">🌐</div><div class="stat-num">全球</div><div class="stat-label">AI 资讯源覆盖</div></div>
   </div>
 
-  <!-- Pain Points -->
-  <section class="section">
-    <div class="section-header reveal">
-      <div class="section-label">你不是 AI 从业者，但 AI 正在改变你的工作</div>
-      <h2 class="section-title">信息时代的三重困境</h2>
-    </div>
-    <div class="pain-cards">
-      <div class="pain-card reveal reveal-delay-1">
-        <div class="icon-wrap">📄</div>
-        <h3>信息过载</h3>
-        <p>每天数百篇 AI 论文与新闻，筛选成本极高，根本看不过来。</p>
-      </div>
-      <div class="pain-card reveal reveal-delay-2">
-        <div class="icon-wrap">⏰</div>
-        <h3>时间碎片</h3>
-        <p>工作之余难有大块时间深度学习，知识更新总是慢人一步。</p>
-      </div>
-      <div class="pain-card reveal reveal-delay-3">
-        <div class="icon-wrap">🧩</div>
-        <h3>学了就忘</h3>
-        <p>东看一篇西读一篇不成体系，过几天全部清零，毫无积累。</p>
+  <!-- Poster Preview Modal -->
+  <div class="modal-backdrop" id="poster-modal" role="dialog" aria-modal="true" aria-label="液态玻璃战绩海报预览">
+    <div class="poster-modal">
+      <img id="poster-preview-img" alt="今日 AI 吃瓜战绩海报" />
+      <div class="poster-modal-actions">
+        <button class="btn btn-prism" id="poster-download-btn">💾 保存高清 PNG</button>
+        <button class="btn btn-glass" id="poster-copy-quote-btn">📋 复制今日谈资</button>
+        <button class="btn btn-glass" id="poster-close-btn">关闭</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Pipeline -->
-  <section class="section" id="how">
-    <div class="section-header reveal">
-      <div class="section-label">一图胜千言</div>
-      <h2 class="section-title">你只负责答题，剩下的全交给 AI</h2>
-    </div>
-    <div class="pipeline-wrap reveal">
-      <div class="pipeline">
-        <div class="pipe-step active">
-          <div class="step-num">1</div>
-          <div class="pipe-icon">🔍</div>
-          <p><strong>搜索资讯</strong>SerpAPI 全球搜索</p>
+  <!-- Floating Liquid Glass Navbar -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-brand" href="#">
+        <span class="brand-gem">✦</span>
+        <span>AI Daily Pulse</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#stage">今日 5 卡</a></li>
+        <li><a href="#glossary">概念星图</a></li>
+        <li><a href="#deploy">零动手部署</a></li>
+      </ul>
+      <button class="nav-cmd-btn" id="open-cmdk-btn" title="打开 Raycast 风格快捷指令面板">
+        <span>快捷指令</span><span class="kbd">⌘K</span>
+      </button>
+      <a class="nav-cta" href="https://github.com/fishflysky/ai-daily-pulse" target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow hero-stagger">
+        <span class="pulse-dot"></span>
+        <span>原生微信 ClawBot 直连 · 脱离 OpenClaw</span>
+        <code>v2.0</code>
+      </div>
+      <h1 class="hero-stagger">
+        把每日 AI 前沿，做成 <span class="prism-word">2 分钟轻松吃瓜局</span>
+      </h1>
+      <p class="hero-sub hero-stagger">
+        装在你自己的 Antigravity / Claude Code / Codex 里。结合你手头正在做的真实项目，难度直降 90%——不考背书、不打红叉，每天在个人微信里轻松点亮 AI 概念图鉴。
+      </p>
+      <div class="hero-actions hero-stagger">
+        <a href="#stage" class="btn btn-prism">
+          🎮 立即试玩今日 5 张趣味卡
+        </a>
+        <a href="#deploy" class="btn btn-glass">
+          🤖 一句话让 AI 替你部署 <span class="kbd">0 Key</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- SIGNATURE CENTERPIECE: Raycast Liquid-Glass Interactive Command Stage -->
+    <section id="stage" class="liquid-glass stage-shell hero-stagger" aria-label="今日 AI 每日吃瓜局交互台">
+      <div class="stage-specular-sweep" aria-hidden="true"></div>
+      <div class="stage-caustic" aria-hidden="true"></div>
+      <div class="stage-chrome">
+        <div class="chrome-left">
+          <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage-meta">
+            <select class="issue-select" id="issue-select" aria-label="切换往期日报">
+              <option value="latest">2026-12-21 · 最新一期</option>
+            </select>
+            <span id="issue-mood-label">🍿 轻松吃瓜日</span>
+          </div>
         </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step">
-          <div class="step-num">2</div>
-          <div class="pipe-icon">📖</div>
-          <p><strong>深度阅读</strong>抓取原文分析</p>
+
+        <div class="stage-tabs" id="stage-tabs" role="tablist">
+          <span class="stage-tab-pill" id="stage-tab-pill" aria-hidden="true"></span>
+          <button class="stage-tab active" role="tab" aria-selected="true" data-pane="pane-quiz">🎮 5 张趣味卡</button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-pane="pane-tldr">📰 30 秒看 3 瓜</button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-pane="pane-wechat">💚 微信 ClawBot 实景</button>
         </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step">
-          <div class="step-num">3</div>
-          <div class="pipe-icon">✍️</div>
-          <p><strong>智能出题</strong>LLM 生成 10 题</p>
-        </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step">
-          <div class="step-num">4</div>
-          <div class="pipe-icon">📱</div>
-          <p><strong>推送日报</strong>Telegram 即时送达</p>
-        </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step">
-          <div class="step-num">5</div>
-          <div class="pipe-icon">💬</div>
-          <p><strong>聊天答题</strong>回复 1③2①...</p>
-        </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step">
-          <div class="step-num">6</div>
-          <div class="pipe-icon">🔍</div>
-          <p><strong>盲区分析</strong>错题→知识短板</p>
-        </div>
-        <span class="pipe-arrow">→</span>
-        <div class="pipe-step active">
-          <div class="step-num">7</div>
-          <div class="pipe-icon">🗺️</div>
-          <p><strong>知识图谱</strong>Obsidian 自动生长</p>
+
+        <div class="chrome-right">
+          <button class="mini-pill" id="listen-btn" title="用浏览器语音听今日 3 条趣闻">🎧 躺平听</button>
+          <span class="mini-pill streak-pill" id="streak-pill">🔥 打卡 1 天</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Features with Tabs -->
-  <section class="section" id="features">
-    <div class="section-header reveal">
-      <div class="section-label">不只是日报，是完整的学习系统</div>
-      <h2 class="section-title">核心特性</h2>
-    </div>
-
-    <div class="tabs reveal">
-      <button class="tab-btn active" onclick="switchTab('automation')">🤖 自动化</button>
-      <button class="tab-btn" onclick="switchTab('knowledge')">🧠 知识管理</button>
-      <button class="tab-btn" onclick="switchTab('interaction')">📱 交互体验</button>
-    </div>
-
-    <!-- Tab 1: Automation -->
-    <div class="tab-panel active" id="tab-automation">
-      <div class="features-grid">
-        <div class="feature-card"><div class="badge green">Agent 编排</div><h4>全自动流水线</h4><p>搜索→阅读→出题→推送→批改→图谱，6 环节 AI Agent 接力，每日 20:00 准时触发。</p></div>
-        <div class="feature-card"><div class="badge green">定时调度</div><h4>Cron 隔离执行</h4><p>独立会话运行新闻采集与内容生成，主会话专注答题交互，互不干扰。</p></div>
-        <div class="feature-card"><div class="badge green">智能降级</div><h4>多模型 Fallback</h4><p>DeepSeek V4 Pro 主力 + MiMo V2.5 备用，确保服务稳定可用。</p></div>
-      </div>
-    </div>
-
-    <!-- Tab 2: Knowledge -->
-    <div class="tab-panel" id="tab-knowledge">
-      <div class="features-grid">
-        <div class="feature-card"><div class="badge blue">知识图谱</div><h4>Obsidian 双向链接</h4><p>每道题自动生成概念页，通过 [[wiki-link]] 编织知识网络。</p></div>
-        <div class="feature-card"><div class="badge blue">盲区分析</div><h4>精准定位短板</h4><p>答错自动映射知识盲区，推荐针对性学习资源，哪里薄弱补哪里。</p></div>
-        <div class="feature-card"><div class="badge blue">可视化生长</div><h4>Graph View 见证积累</h4><p>在 Obsidian Graph View 中直观看到你的 AI 知识网络每天扩张。</p></div>
-      </div>
-    </div>
-
-    <!-- Tab 3: Interaction -->
-    <div class="tab-panel" id="tab-interaction">
-      <div class="features-grid">
-        <div class="feature-card"><div class="badge purple">聊天式答题</div><h4>原生 Telegram 体验</h4><p>像聊天一样回复 1③ 2① 3②...，无需离开 Telegram，碎片时间即可完成。</p></div>
-        <div class="feature-card"><div class="badge purple">即时反馈</div><h4>秒级批改报告</h4><p>提交答案后立即获得正确率统计 + 逐题解析，学习效果一目了然。</p></div>
-        <div class="feature-card"><div class="badge purple">持续进化</div><h4>学习报告追踪</h4><p>每周生成分析报告，追踪知识成长曲线，可视化你的进步。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Knowledge Domains -->
-  <section class="section" id="domains">
-    <div class="section-header reveal">
-      <div class="section-label">系统化覆盖 AI 全景</div>
-      <h2 class="section-title">10 大知识领域</h2>
-    </div>
-    <div class="matrix reveal">
-      <div class="matrix-item"><span class="matrix-num">01</span><div class="matrix-content"><h4>🏭 产业趋势</h4><p>元年判断、市场格局 → 宏观感知力</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">02</span><div class="matrix-content"><h4>🔬 技术方向</h4><p>架构演进、推理优化 → 技术判断力</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">03</span><div class="matrix-content"><h4>📢 重大发布</h4><p>模型/产品发布、开源动态 → 信息第一手</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">04</span><div class="matrix-content"><h4>🏛️ 政策治理</h4><p>AI 监管、立法进展 → 合规意识</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">05</span><div class="matrix-content"><h4>🏢 企业战略</h4><p>巨头布局、商业动向 → 商业敏感度</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">06</span><div class="matrix-content"><h4>📚 学术前沿</h4><p>顶会论文、基准评测 → 学术视野</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">07</span><div class="matrix-content"><h4>🤖 Agent 智能体</h4><p>工具使用、自主系统 → 前沿技术</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">08</span><div class="matrix-content"><h4>🧬 AI+科学</h4><p>生物/化学/物理突破 → 交叉洞察</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">09</span><div class="matrix-content"><h4>🔐 安全对齐</h4><p>AI 安全、越狱防御 → 安全意识</p></div></div>
-      <div class="matrix-item"><span class="matrix-num">10</span><div class="matrix-content"><h4>🌐 开源生态</h4><p>开源模型、工具链 → 动手能力</p></div></div>
-    </div>
-  </section>
-
-  <!-- Screenshot Carousel -->
-  <section class="section" id="gallery">
-    <div class="section-header reveal">
-      <div class="section-label">实际效果</div>
-      <h2 class="section-title">项目截图</h2>
-    </div>
-    <div class="reveal">
-      <div class="carousel-wrap">
-        <div class="carousel-track" id="carousel-track">
-          <div class="carousel-slide"><img src="screenshots/262f53d09e672e20c267f3a0285a648d.png" alt="日报推送" loading="lazy"><div class="caption">📮 Telegram 日报推送预览</div></div>
-          <div class="carousel-slide"><img src="screenshots/3e8270c867c1a6b7ad0edd03c2628c35.png" alt="答题交互" loading="lazy"><div class="caption">📝 10 道选择题 · 聊天式答题</div></div>
-          <div class="carousel-slide"><img src="screenshots/2748a0b113b9b7d99a47609ca56ea07b.png" alt="批改反馈" loading="lazy"><div class="caption">📊 答题批改 & 逐题解析</div></div>
-          <div class="carousel-slide"><img src="screenshots/5361db75bb3f51314dcbfbfb6bf67bc0.jpg" alt="分析报告" loading="lazy"><div class="caption">🔍 个性化盲区分析报告</div></div>
-          <div class="carousel-slide"><img src="screenshots/3a68b3700c4c98fd2366d3d489a93022.png" alt="知识图谱" loading="lazy"><div class="caption">🧠 Obsidian 知识图谱视图</div></div>
-          <div class="carousel-slide"><img src="screenshots/8de9776b01f6d5dfd6389d4d1fb71a21.png" alt="每日笔记" loading="lazy"><div class="caption">📋 每日笔记 · 知识网络入口</div></div>
-          <div class="carousel-slide"><img src="screenshots/91f2d0a7506a3159c637f0c035469917.png" alt="概念页" loading="lazy"><div class="caption">🗂️ 自动生成的概念页</div></div>
-          <div class="carousel-slide"><img src="screenshots/87d58c10c6028b097ef1c3af31511683.png" alt="知识生长" loading="lazy"><div class="caption">📈 知识网络持续生长</div></div>
-          <div class="carousel-slide"><img src="screenshots/3493f9593fcd0030eb2db0a85ea36a8a.png" alt="Cron配置" loading="lazy"><div class="caption">⚙️ Cron 调度配置</div></div>
+      <div class="stage-body">
+        <!-- Pane 1: Playable 5-Card Quiz -->
+        <div class="stage-pane active" id="pane-quiz">
+          <div class="quiz-top">
+            <div class="quiz-headline" id="quiz-headline">加载今日 AI 趣闻中…</div>
+            <div class="progress-dots" id="progress-dots" aria-label="卡片进度"></div>
+          </div>
+          <div id="quiz-mount"></div>
         </div>
-        <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
-        <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+
+        <!-- Pane 2: 30s TL;DR -->
+        <div class="stage-pane" id="pane-tldr">
+          <div class="tldr-grid" id="tldr-mount"></div>
+        </div>
+
+        <!-- Pane 3: Live WeChat ClawBot Simulator -->
+        <div class="stage-pane" id="pane-wechat">
+          <div class="wechat-sim">
+            <div class="wechat-info">
+              <div>
+                <h3>💚 原生个人微信双向互动</h3>
+                <p>
+                  基于腾讯官方 iLink Bot API（<code>ilinkai.weixin.qq.com</code>），纯 Python 标准库直连，无需 OpenClaw 也不用买服务器。点下面任意指令，体验在个人微信里和 ClawBot 聊天的真实感觉：
+                </p>
+              </div>
+              <div class="quick-cmds">
+                <button class="cmd-chip" data-wx-cmd="今日吃瓜">📨 发送「今日吃瓜」→ 推送 5 张趣味卡</button>
+                <button class="cmd-chip" data-wx-cmd="1对 2A 3A 4假 5B">🎯 发送「1对 2A 3A 4假 5B」→ 解锁称号与反转</button>
+                <button class="cmd-chip" data-wx-cmd="图鉴">✨ 发送「图鉴」→ 查大白话 AI 概念收集册</button>
+              </div>
+            </div>
+
+            <div class="wechat-phone">
+              <div class="wechat-header">
+                <span>AI 每日吃瓜局 · ClawBot <small>● 官方 iLink 已直连</small></span>
+                <span style="font-size:0.75rem;color:var(--ink-muted)">个人微信</span>
+              </div>
+              <div class="wechat-messages" id="wechat-messages">
+                <div class="msg-row bot">
+                  <div class="msg-bubble">👋 晚上好！我是装在你自己 Agent 里的微信 AI 吃瓜搭子。点左侧按钮或直接在下面输入「今日吃瓜 / 1对 2A 3A 4假 5B / 概念 MCP」试试吧～</div>
+                </div>
+              </div>
+              <form class="wechat-input-bar" id="wechat-form">
+                <input class="wechat-input" id="wechat-input" type="text" placeholder="试试输入：今日吃瓜、1对 2A 3A 4假 5B 或 概念 MCP…" autocomplete="off" />
+                <button class="wechat-send-btn" type="submit">发送</button>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="carousel-dots" id="carousel-dots"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Architecture -->
-  <section class="section">
-    <div class="section-header reveal">
-      <div class="section-label">技术架构</div>
-      <h2 class="section-title">系统全景</h2>
-    </div>
-    <div class="arch-diagram reveal">
-      <div class="arch-col">
-        <div class="arch-box green">🧠 OpenClaw Gateway</div>
+    <!-- SECTION 2: Interactive Liquid-Glass AI Concept Constellation -->
+    <section id="glossary" class="block reveal-section">
+      <div class="block-head">
+        <div>
+          <span class="eyebrow">AI Concept Constellation</span>
+          <h2>不是焦虑的“知识盲区”，是你的 AI 概念图鉴</h2>
+        </div>
+        <p>每玩完一张趣味卡，就用一句大白话比喻点亮一颗星。拖拽星图或点击任意节点，随时重温核心直觉。</p>
       </div>
-      <div class="arch-arrows">──────▶</div>
-      <div class="arch-col">
-        <div class="arch-box blue">⏰ Cron Job · 每日 20:00</div>
-        <div class="arch-box blue">💬 Main Session · 答题批改</div>
-        <div class="arch-box blue">🤖 Subagent · 新闻采集</div>
+
+      <div class="constellation-grid">
+        <div class="liquid-glass star-stage">
+          <canvas id="star-canvas"></canvas>
+          <div class="star-overlay-hint">🖱️ 拖拽旋转 / 点击任意发光概念节点</div>
+        </div>
+
+        <div class="liquid-glass glossary-inspector">
+          <div class="inspector-active" id="glossary-detail">
+            <span class="emoji">🔌</span>
+            <h3>MCP 协议</h3>
+            <p>AI 界的 Type-C 通用接口，插上就能操控各类软件</p>
+            <div class="inspector-meta">
+              <span>已点亮</span>
+              <a href="https://github.com/fishflysky/ai-daily-pulse" target="_blank" rel="noopener">查看来源 ↗</a>
+            </div>
+          </div>
+          <div class="glossary-pills" id="glossary-pills"></div>
+        </div>
       </div>
-      <div class="arch-arrows">──────▶</div>
-      <div class="arch-col">
-        <div class="arch-box purple">📱 Telegram Bot</div>
-        <div class="arch-box purple">🧠 Obsidian 仓库</div>
-        <div class="arch-box purple">🔍 SerpAPI 搜索</div>
+    </section>
+
+    <!-- SECTION 3: Bento Highlights + Zero-Effort Multi-Agent Deploy Switcher -->
+    <section id="deploy" class="block reveal-section">
+      <div class="block-head">
+        <div>
+          <span class="eyebrow">Built For Your Own Agent</span>
+          <h2>3 种大脑自由切，一句话让 AI 替你部署</h2>
+        </div>
+        <p>不用被任何大模型或旧框架绑架。装在你的 Agent 里就能 0 API Key 运行，并结合你的真实工作上下文推送。</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Quick Start -->
-  <section class="section" id="start">
-    <div class="section-header reveal">
-      <div class="section-label">三步部署</div>
-      <h2 class="section-title">快速开始</h2>
-      <p class="section-desc">准备 OpenClaw + Telegram Bot + SerpAPI Key，三步启动你的 AI 日报。</p>
-    </div>
-    <div class="reveal" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 40px;box-shadow:var(--shadow-sm)">
-      <ol class="steps">
-        <li><h4>克隆仓库</h4><p>将项目克隆到本地，进入项目目录。</p></li>
-        <li><h4>配置环境</h4><p>复制配置模板，填入 Telegram Bot Token 和 SerpAPI Key。</p></li>
-        <li><h4>注册 Cron 任务</h4><p>使用 OpenClaw CLI 注册定时任务。明晚 20:00 首篇日报送达！</p></li>
-      </ol>
-      <div class="code-block">
-        <button class="copy-btn" onclick="copyCode()">📋 复制</button>
-        <pre><span class="c"># 1. 克隆项目</span>
-<span class="k">git clone</span> https://github.com/fishflysky/openclaw-ai-daily.git
-<span class="k">cd</span> openclaw-ai-daily
-
-<span class="c"># 2. 配置环境</span>
-<span class="k">cp</span> config/cron-job.example.json config/cron-job.json
-<span class="c"># 编辑 cron-job.json → 填入你的 Bot Token 和 API Key</span>
-
-<span class="c"># 3. 注册定时任务</span>
-<span class="k">openclaw cron add</span> --job "$(<span class="k">cat</span> config/cron-job.json)"
-
-<span class="c"># 🎉 完成！明晚 20:00见</span></pre>
+      <div class="bento-3">
+        <article class="liquid-glass bento-card">
+          <div class="bento-icon">🎯</div>
+          <h3>结合你的真实项目（For You）</h3>
+          <p>Agent 自动读取你本机私密画像（永不上传 GitHub），按你的领域定向抓新闻，每条都写一句「和你有关」。</p>
+        </article>
+        <article class="liquid-glass bento-card">
+          <div class="bento-icon">🧠</div>
+          <h3>内置大脑 / GitHub Models / API</h3>
+          <p>装在 Antigravity / Claude Code / Codex 里直接复用内置大脑（0 Key）；跑云端 Actions 自动白嫖 GitHub Models；也随时可接 DeepSeek。</p>
+        </article>
+        <article class="liquid-glass bento-card">
+          <div class="bento-icon">🪶</div>
+          <h3>零 pip 依赖 · 10 通道推送</h3>
+          <p>全套 Python 标准库开箱秒跑，默认原生直连个人微信 ClawBot，同时兼容企业微信、WxPusher、Server酱、飞书、钉钉与 Obsidian 导出。</p>
+        </article>
       </div>
-    </div>
-  </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <h2 class="reveal">准备好跟上前沿了吗？</h2>
-    <p class="reveal reveal-delay-1">每晚 8 分钟，让 AI 带你系统化学习 AI 前沿知识</p>
-    <div class="reveal reveal-delay-2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://github.com/fishflysky/openclaw-ai-daily" target="_blank" rel="noopener" class="btn btn-primary" onclick="ripple(event)">⭐ 立即开始</a>
-      <a href="https://github.com/fishflysky/openclaw-ai-daily/issues/new" target="_blank" rel="noopener" class="btn btn-outline">💬 提交反馈</a>
-    </div>
-  </section>
+      <div class="liquid-glass deploy-console">
+        <div>
+          <div class="selector-group">
+            <span class="selector-label">1. 选择你的运行环境</span>
+            <div class="seg-row" data-group="env">
+              <button class="seg-btn active" data-val="agent">Antigravity / Claude Code / Codex</button>
+              <button class="seg-btn" data-val="local">本地 Python 直连</button>
+              <button class="seg-btn" data-val="actions">GitHub Actions 零服务器</button>
+            </div>
+          </div>
 
-</main>
+          <div class="selector-group">
+            <span class="selector-label">2. 选择大模型大脑</span>
+            <div class="seg-row" data-group="brain">
+              <button class="seg-btn active" data-val="agent">Agent 内置大脑 (0 Key)</button>
+              <button class="seg-btn" data-val="github">GitHub Models (免申请)</button>
+              <button class="seg-btn" data-val="api">DeepSeek / 自定义 API</button>
+            </div>
+          </div>
 
-<footer class="footer">
-  <p>🧠 <strong>OpenClaw AI Daily</strong> · Powered by OpenClaw + Telegram + Obsidian</p>
-  <p style="margin-top:6px">MIT License · Created by <a href="https://github.com/fishflysky" target="_blank" rel="noopener">fishflysky</a></p>
-</footer>
+          <div class="selector-group" style="margin-bottom:0">
+            <span class="selector-label">3. 选择微信 / IM 推送方式</span>
+            <div class="seg-row" data-group="channel">
+              <button class="seg-btn active" data-val="clawbot">💚 微信 ClawBot (扫码直连)</button>
+              <button class="seg-btn" data-val="wecom">企业微信机器人</button>
+              <button class="seg-btn" data-val="wxpusher">WxPusher / 飞书 / 钉钉</button>
+            </div>
+          </div>
+        </div>
 
-<!-- Scripts -->
-<script>
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') })
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+        <div class="terminal-box">
+          <div class="terminal-head">
+            <span class="terminal-title" id="terminal-title">发给你的 AI Agent · 一键代部署指令</span>
+            <button class="copy-cmd-btn" id="copy-cmd-btn">📋 复制</button>
+          </div>
+          <pre class="terminal-code" id="terminal-code"></pre>
+          <div class="terminal-note" id="terminal-note"></div>
+        </div>
+      </div>
+    </section>
 
-// Nav shadow on scroll
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20)
-})
+    <footer class="footer">
+      <div>✦ <strong>AI Daily Pulse</strong> · Zero-OpenClaw WeChat ClawBot &amp; Multi-Agent Skill · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/fishflysky/ai-daily-pulse" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/fishflysky/ai-daily-pulse/blob/main/docs/wechat-setup.md" target="_blank" rel="noopener">微信直连文档</a>
+        <a href="https://github.com/fishflysky/video-to-kb" target="_blank" rel="noopener">video-to-kb</a>
+        <a href="https://github.com/fishflysky" target="_blank" rel="noopener">@fishflysky</a>
+      </div>
+    </footer>
+  </main>
 
-// Tab switching
-function switchTab(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'))
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'))
-  document.querySelector(`[onclick="switchTab('${id}')"]`).classList.add('active')
-  document.getElementById('tab-'+id).classList.add('active')
-}
+  <script>
+    /* =====================================================================
+       Embedded Fallback Data (for instant file:/// preview + offline safety)
+       Live GitHub Pages automatically hydrates from ./data/issues/latest.json
+       ===================================================================== */
+    const FALLBACK_ISSUE = {
+      date: "2026-12-21",
+      issue_no: 1,
+      personalized_for: "AI Agent 工作流与效率玩家",
+      headline: "🍿 今天的 AI 圈有点热闹：小模型上手机，Agent 学会组队干活了",
+      mood_tag: "🍿 轻松吃瓜日",
+      read_minutes: 2,
+      tldr: [
+        {
+          emoji: "🤖",
+          title: "AI 开始“拉群开会”自动干活",
+          blurb: "以前一个 AI 闷头写到底，现在多 Agent 学会拆任务互相查错，复杂任务返工率直线下降。",
+          why_it_matters_to_you: "直接对应你手头的 Agent 工作流：拆成“执行 + 审校”两个角色，稳定性立马翻倍。",
+          source: "HuggingFace Daily Papers",
+          url: "https://huggingface.co/papers"
+        },
+        {
+          emoji: "📱",
+          title: "端侧小模型越来越像“随身小助理”",
+          blurb: "3B–8B 量化模型在笔记本与手机本地就能流畅跑摘要与转写，断网也能秒回。",
+          why_it_matters_to_you: "处理不便上传云端的个人文档或本地笔记时，端侧小模型是零泄密的绝佳备胎。",
+          source: "Hacker News",
+          url: "https://news.ycombinator.com/"
+        },
+        {
+          emoji: "⚡",
+          title: "开源社区继续把推理成本往下卷",
+          blurb: "推理引擎与免费云端推理额度双双升级，个人开发者搭建自动化工作流的门槛近乎归零。",
+          why_it_matters_to_you: "以后给自己的 Agent 接每日定时推送，基本不用再操心高额 API 账单。",
+          source: "AI News",
+          url: "https://github.com/fishflysky/ai-daily-pulse"
+        }
+      ],
+      cards: [
+        {
+          id: 1,
+          type: "true_or_myth",
+          badge: "⚡ 真假吃瓜",
+          topic: "打工人外挂",
+          question: "真的假的？多项实战观察发现，用 AI 干活最拉开差距的往往不是“会不会背复杂咒语”，而是“你能不能说清楚自己到底想要什么”？",
+          options: [
+            { key: "A", label: "真的！目标说清楚，AI 瞬间变神仙" },
+            { key: "B", label: "假的！全看神秘提示词背得多不多" }
+          ],
+          answer: "A",
+          right_reply: "太懂了！说白了 AI 像个手速极快的新人，你目标清晰、能挑出它胡说的地方，效率直接起飞。",
+          twist_reply: "💡 冷知识反转：其实是真的！花里胡哨的“神秘咒语”早就过时了，清晰的业务判断力才是当下最强外挂。",
+          why_it_matters_to_you: "给 Agent 喂一份 5 行清晰的背景说明，比网上搜 100 条网红 Prompt 模板管用十倍。",
+          geek_note: "在真实 Agent 评测与代码协作研究中，明确验收标准、边界条件与上下文反馈对任务完成率的提升远高于单纯堆砌 Prompt 模板。",
+          source_name: "AI Research Digest",
+          source_url: "https://huggingface.co/papers",
+          concept: { name: "上下文工程", one_liner: "别只给 AI 喊口号，把背景和参考资料递到它手边", emoji: "🎒" }
+        },
+        {
+          id: 2,
+          type: "intuition",
+          badge: "🎯 直觉猜猜看",
+          topic: "随身科技",
+          question: "现在大家都在卷“端侧小模型”（直接装在手机或电脑本地的 AI），对普通人来说最直观的好处是啥？",
+          options: [
+            { key: "A", label: "飞机上断网也能用，且隐私数据不用上传云端" },
+            { key: "B", label: "能让手机电池容量自动翻倍" },
+            { key: "C", label: "以后再也不用给手机充电了" }
+          ],
+          answer: "A",
+          right_reply: "稳稳拿捏！隐私不离身 + 没网也能秒回，这就是本地小模型最大的杀手锏。",
+          twist_reply: "💡 冷知识反转：选 A 哦！小模型虽然还帮不了手机发电，但断网可用 + 隐私留在本地，已经让很多离线笔记和语音工具爽到飞起。",
+          why_it_matters_to_you: "像个人笔记摘要、本地音视频转写这类高频小任务，完全可以让本地模型免费扛下来。",
+          geek_note: "通过 4-bit 量化与知识蒸馏，3B–8B 参数量级模型已可在消费级手机 NPU 与轻薄本上流畅运行日常摘要、转写与检索任务。",
+          source_name: "Hacker News",
+          source_url: "https://news.ycombinator.com/",
+          concept: { name: "端侧小模型", one_liner: "住进你手机里的迷你学霸，断网也能干活还不泄密", emoji: "📱" }
+        },
+        {
+          id: 3,
+          type: "analogy",
+          badge: "🔮 生活类比题",
+          topic: "概念秒懂",
+          question: "最近 AI 圈天天挂在嘴边的「MCP 协议」，如果用日常数码配件来打个比方，它最像什么？",
+          options: [
+            { key: "A", label: "AI 界的 Type-C 通用接口，一根线连遍所有软件" },
+            { key: "B", label: "一台专门给电脑降温的电风扇" },
+            { key: "C", label: "用来防摔的加厚手机壳" }
+          ],
+          answer: "A",
+          right_reply: "一秒抓到精髓！以前每个软件都要单独写一套对接代码，有了 MCP 就像统一换上 Type-C，即插即用。",
+          twist_reply: "💡 冷知识反转：它最像 Type-C 接口！以前连微信、连 Obsidian、连表格各写各的胶水代码，MCP 把接口统一了，Agent 插上就能用。",
+          why_it_matters_to_you: "以后挑效率工具时优先看它支不支持 MCP——支持就意味着你的 Agent 能直接帮你自动操作它。",
+          geek_note: "Model Context Protocol（MCP）定义了 LLM 客户端与外部工具/数据源之间的标准 JSON-RPC 通信契约，大幅降低了多工具集成成本。",
+          source_name: "MCP Ecosystem",
+          source_url: "https://modelcontextprotocol.io/",
+          concept: { name: "MCP 协议", one_liner: "AI 界的 Type-C 通用接口，插上就能操控各类软件", emoji: "🔌" }
+        },
+        {
+          id: 4,
+          type: "true_or_myth",
+          badge: "⚡ 真假吃瓜",
+          topic: "微信直连",
+          question: "真的假的？现在哪怕完全不用 OpenClaw、也不买云服务器，也能把个人微信直接连上你的 Antigravity / Claude Code / Codex？",
+          options: [
+            { key: "A", label: "真的！走微信官方 iLink 接口扫码就能直连" },
+            { key: "B", label: "假的！必须租一台 24 小时开机的服务器装龙虾" }
+          ],
+          answer: "A",
+          right_reply: "Bingo！本项目内置的纯 Python `wechat_clawbot.py` 就是活例子——零第三方依赖，扫一下码就进你的个人微信列表。",
+          twist_reply: "💡 冷知识反转：完全是真的！腾讯开放的官方 iLink Bot 协议就是标准 HTTP/JSON，几十行代码就能脱离龙虾直连个人微信。",
+          why_it_matters_to_you: "以后在通勤路上发一条微信，就能顺手唤起本地 Agent 帮你查资料、整理笔记。",
+          geek_note: "微信官方 ClawBot 底层通过 ilinkai.weixin.qq.com 提供扫码鉴权、getupdates 长轮询与 sendmessage 推送接口，合规且零封号风险。",
+          source_name: "AI Daily Pulse",
+          source_url: "https://github.com/fishflysky/ai-daily-pulse",
+          concept: { name: "微信 iLink 协议", one_liner: "腾讯官方给个人微信开的合法机器人通道，扫码即连", emoji: "💚" }
+        },
+        {
+          id: 5,
+          type: "hot_take",
+          badge: "💬 压轴站队（无对错）",
+          topic: "摸鱼哲学",
+          question: "如果明天微信出了个官方 AI 替身，能模仿你的语气帮你自动回工作群消息，你敢开吗？",
+          options: [
+            { key: "A", label: "敢！直接解放双手，准点下班" },
+            { key: "B", label: "只敢让它帮我回“收到，马上看”" },
+            { key: "C", label: "不敢，怕它帮我一口答应了周末加班" }
+          ],
+          answer: null,
+          option_replies: {
+            A: "🚀 赛博先驱认证！记得给它加一条铁律：涉及“周末 / 加班 / 预算”一律先转人工。",
+            B: "🧠 人间清醒！把 80% 礼貌寒暄外包给 AI，关键拍板自己来，这才是最高段位的人机协同。",
+            C: "😂 太真实了！万一 AI 过于积极主动替你接了三个新需求，那可真是当场社死。"
+          },
+          right_reply: "这道题没有标准答案，每个选项都是当代打工人的真实写照！",
+          twist_reply: "",
+          why_it_matters_to_you: "设计自己的 Agent 工作流时记住黄金边界：抓取和整理全自动，对外发消息或改关键文件留确认键。",
+          geek_note: "Agent 工程中这叫 Human-in-the-Loop（人在回路）：低风险高频动作全自动，高风险决策交由人类拍板。",
+          source_name: "AI Daily Pulse",
+          source_url: "https://github.com/fishflysky/ai-daily-pulse",
+          concept: { name: "人在回路 HITL", one_liner: "小事放手让 AI 跑，大事拍板还得你点确认", emoji: "🛡️" }
+        }
+      ],
+      share_quote: "AI 时代真正拉开差距的，不是背了多少复杂咒语，而是你能不能像带新人一样把目标说清楚。",
+      personas: [
+        { min_hits: 4, title: "前沿吃瓜雷达 📡", desc: "直觉拉满！AI 圈刚冒头的新鲜事全在你的信号范围内。" },
+        { min_hits: 2, title: "松弛冲浪玩家 🏄", desc: "不卷不焦虑，2 分钟稳稳拿捏今天最值钱的聊天谈资。" },
+        { min_hits: 0, title: "冷知识宝藏猎人 💎", desc: "恭喜一口气收获满手反转冷知识，今天这波血赚！" }
+      ]
+    };
 
-// Button ripple
-function ripple(e) {
-  const btn = e.currentTarget
-  const rip = document.createElement('span')
-  rip.className = 'btn-ripple'
-  const rect = btn.getBoundingClientRect()
-  rip.style.left = (e.clientX - rect.left - 10) + 'px'
-  rip.style.top = (e.clientY - rect.top - 10) + 'px'
-  rip.style.width = rip.style.height = '20px'
-  btn.appendChild(rip)
-  rip.addEventListener('animationend', () => rip.remove())
-}
+    const FALLBACK_GLOSSARY = {
+      concepts: FALLBACK_ISSUE.cards.map(c => ({
+        name: c.concept.name,
+        emoji: c.concept.emoji,
+        one_liner: c.concept.one_liner,
+        topic: c.topic,
+        dates: [FALLBACK_ISSUE.date],
+        count: 1,
+        latest_url: c.source_url
+      }))
+    };
 
-// Copy code
-function copyCode() {
-  const code = `git clone https://github.com/fishflysky/openclaw-ai-daily.git
-cd openclaw-ai-daily
-cp config/cron-job.example.json config/cron-job.json
-openclaw cron add --job "$(cat config/cron-job.json)"`
-  navigator.clipboard.writeText(code).then(() => {
-    const btn = document.querySelector('.copy-btn')
-    btn.textContent = '✅ 已复制'
-    btn.classList.add('copied')
-    setTimeout(() => { btn.textContent = '📋 复制'; btn.classList.remove('copied') }, 2000)
-  })
-}
+    /* =====================================================================
+       App State
+       ===================================================================== */
+    let currentIssue = FALLBACK_ISSUE;
+    let currentGlossary = FALLBACK_GLOSSARY.concepts;
+    let archiveList = [];
+    let currentCardIdx = 0;
+    let showResultView = false;
+    let answers = {}; // { cardId: optionKey }
+    let unlockedConceptNames = new Set();
+    let lastPosterDataUrl = "";
+    const deployState = { env: "agent", brain: "agent", channel: "clawbot" };
 
-// Carousel
-let slideIdx = 0
-const totalSlides = document.querySelectorAll('.carousel-slide').length
-const dotsContainer = document.getElementById('carousel-dots')
-for(let i=0;i<totalSlides;i++) {
-  const dot = document.createElement('button')
-  dot.className = 'carousel-dot' + (i===0?' active':'')
-  dot.onclick = () => goToSlide(i)
-  dotsContainer.appendChild(dot)
-}
-function moveCarousel(dir) {
-  slideIdx = (slideIdx + dir + totalSlides) % totalSlides
-  updateCarousel()
-}
-function goToSlide(i) { slideIdx = i; updateCarousel() }
-function updateCarousel() {
-  document.getElementById('carousel-track').style.transform = `translateX(-${slideIdx * 100}%)`
-  document.querySelectorAll('.carousel-dot').forEach((d,i) => d.classList.toggle('active', i===slideIdx))
-}
-// Auto-advance
-setInterval(() => { if(document.querySelector('.carousel-wrap:hover')) return; moveCarousel(1) }, 5000)
+    /* ===== Toast Helper ===== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
-// Keyboard nav for carousel
-document.addEventListener('keydown', e => {
-  const wrap = document.querySelector('.carousel-wrap:hover') || document.querySelector('.carousel-wrap:focus-within')
-  if(!wrap && document.activeElement !== document.body) return
-  if(e.key === 'ArrowLeft') moveCarousel(-1)
-  if(e.key === 'ArrowRight') moveCarousel(1)
-})
-</script>
+    /* ===== Liquid Glass Pointer Refraction Tracking ===== */
+    document.querySelectorAll(".liquid-glass").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
 
+    /* ===== Confetti Burst (for fun hits!) ===== */
+    function fireConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ff5c57", "#ffb454", "#2de1a2", "#58d5ff", "#ffffff"];
+      const particles = Array.from({ length: 48 }, () => ({
+        x: canvas.width * (0.35 + Math.random() * 0.3),
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -5 - Math.random() * 8,
+        size: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 0.018;
+          if (p.life > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ===== Streak Storage ===== */
+    function loadStreak() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("adp_streak") || "{}");
+        const count = raw.count || 1;
+        document.getElementById("streak-pill").textContent = `🔥 打卡 ${count} 天`;
+      } catch {}
+    }
+    function recordCompletionStreak() {
+      try {
+        const today = currentIssue.date;
+        const raw = JSON.parse(localStorage.getItem("adp_streak") || "{}");
+        if (raw.lastDate !== today) {
+          const next = (raw.count || 0) + 1;
+          localStorage.setItem("adp_streak", JSON.stringify({ count: next, lastDate: today }));
+          document.getElementById("streak-pill").textContent = `🔥 打卡 ${next} 天`;
+        }
+      } catch {}
+    }
+
+    /* ===== Stage Tab Switching + Sliding Liquid Glass Pill ===== */
+    function positionStageTabPill(animate = true) {
+      const container = document.getElementById("stage-tabs");
+      const pill = document.getElementById("stage-tab-pill");
+      const active = container && container.querySelector(".stage-tab.active");
+      if (!container || !pill || !active) return;
+      const x = active.offsetLeft - 4;
+      const w = active.offsetWidth;
+      if (window.gsap && animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.to(pill, { x, width: w, duration: 0.42, ease: "back.out(1.25)", overwrite: "auto" });
+      } else {
+        pill.style.width = `${w}px`;
+        pill.style.transform = `translateX(${x}px)`;
+      }
+    }
+    window.addEventListener("resize", () => positionStageTabPill(false));
+
+    document.querySelectorAll(".stage-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".stage-tab").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".stage-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        positionStageTabPill(true);
+        const pane = document.getElementById(btn.dataset.pane);
+        pane.classList.add("active");
+        if (window.gsap) {
+          gsap.fromTo(pane, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" });
+        }
+      });
+    });
+
+    /* ===== Top Reading Hairline + Subtle 3D Micro-Tilt on Bento Cards ===== */
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("scroll-progress");
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".bento-card").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-ny * 4.2).toFixed(2)}deg) rotateY(${(nx * 4.2).toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    /* ===== 🎧 Web Speech 1-Minute Listen Mode ===== */
+    const listenBtn = document.getElementById("listen-btn");
+    let isSpeaking = false;
+    listenBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器暂不支持内置语音播报");
+        return;
+      }
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        listenBtn.classList.remove("speaking");
+        listenBtn.textContent = "🎧 躺平听";
+        return;
+      }
+      const script = [
+        `欢迎收听今日 AI 每日吃瓜局。${currentIssue.headline}。`,
+        ...currentIssue.tldr.map((t, i) => `第 ${i + 1} 条，${t.title}。${t.blurb}`),
+        `今日吹牛谈资：${currentIssue.share_quote}`
+      ].join(" ");
+      const utter = new SpeechSynthesisUtterance(script);
+      utter.lang = "zh-CN";
+      utter.rate = 1.06;
+      utter.onend = utter.onerror = () => {
+        isSpeaking = false;
+        listenBtn.classList.remove("speaking");
+        listenBtn.textContent = "🎧 躺平听";
+      };
+      isSpeaking = true;
+      listenBtn.classList.add("speaking");
+      listenBtn.textContent = "⏹ 停止播报";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    });
+
+    /* ===== Render Quiz Sandbox ===== */
+    function renderProgressDots() {
+      const wrap = document.getElementById("progress-dots");
+      wrap.innerHTML = "";
+      currentIssue.cards.forEach((c, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "p-dot" + (!showResultView && idx === currentCardIdx ? " current" : "") + (answers[c.id] ? " answered" : "");
+        dot.title = `第 ${idx + 1} 张卡`;
+        dot.addEventListener("click", () => {
+          showResultView = false;
+          currentCardIdx = idx;
+          renderQuiz();
+        });
+        wrap.appendChild(dot);
+      });
+    }
+
+    function computePersona() {
+      let hits = 0;
+      let scored = 0;
+      for (const c of currentIssue.cards) {
+        if (c.answer !== null && c.answer !== undefined) {
+          scored++;
+          if (answers[c.id] === c.answer) hits++;
+        }
+      }
+      const sorted = [...(currentIssue.personas || [])].sort((a, b) => (b.min_hits || 0) - (a.min_hits || 0));
+      const matched = sorted.find(p => hits >= (p.min_hits || 0)) || {
+        title: "松弛冲浪玩家 🏄",
+        desc: "2 分钟轻松拿捏今天最值钱的 AI 谈资！"
+      };
+      return { hits, scored, persona: matched };
+    }
+
+    function renderQuiz() {
+      document.getElementById("issue-mood-label").textContent = currentIssue.mood_tag || "🍿 轻松吃瓜日";
+      document.getElementById("quiz-headline").textContent = currentIssue.headline;
+      renderProgressDots();
+
+      const mount = document.getElementById("quiz-mount");
+      if (showResultView) {
+        recordCompletionStreak();
+        const { hits, scored, persona } = computePersona();
+        const conceptsHtml = currentIssue.cards
+          .filter(c => c.concept && c.concept.name)
+          .map(c => `<span class="concept-unlock">${c.concept.emoji || "✨"} <strong>${c.concept.name}</strong> · ${c.concept.one_liner}</span>`)
+          .join("");
+
+        mount.innerHTML = `
+          <div class="quiz-card result-card">
+            <div class="persona-badge">🏆 ${persona.title}</div>
+            <p class="result-desc">${persona.desc}（直觉命中 <strong>${hits}/${scored}</strong>，外加 1 场灵魂站队！）</p>
+            <div class="quote-slab">
+              <small>TODAY'S DINNER-TABLE QUOTE · 今日吹牛谈资</small>
+              “${currentIssue.share_quote}”
+            </div>
+            <div class="unlocked-row">${conceptsHtml}</div>
+            <div class="result-actions">
+              <button class="btn btn-prism" id="btn-poster">🖼️ 生成液态玻璃战绩海报</button>
+              <button class="btn btn-glass" id="btn-export-md">📥 导出 Obsidian 笔记</button>
+              <button class="btn btn-glass" id="btn-replay">↻ 重玩一遍</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("btn-poster").addEventListener("click", downloadSharePoster);
+        document.getElementById("btn-export-md").addEventListener("click", exportObsidianMd);
+        document.getElementById("btn-replay").addEventListener("click", () => {
+          answers = {};
+          currentCardIdx = 0;
+          showResultView = false;
+          renderQuiz();
+        });
+        if (window.gsap) {
+          gsap.fromTo(".result-card", { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "power2.out" });
+        }
+        return;
+      }
+
+      const card = currentIssue.cards[currentCardIdx];
+      const chosen = answers[card.id];
+      const isVote = card.answer === null || card.answer === undefined;
+      const isHit = !isVote && chosen === card.answer;
+      const total = currentIssue.cards.length;
+      const allAnswered = currentIssue.cards.every(c => answers[c.id]);
+
+      const optionsHtml = card.options.map(opt => {
+        let cls = "option-btn";
+        if (chosen) {
+          if (isVote) {
+            cls += chosen === opt.key ? " selected-vote" : " dimmed";
+          } else if (opt.key === card.answer) {
+            cls += " selected-hit";
+          } else if (opt.key === chosen) {
+            cls += " selected-twist";
+          } else {
+            cls += " dimmed";
+          }
+        }
+        return `
+          <button class="${cls}" data-key="${opt.key}" ${chosen ? "disabled" : ""}>
+            <span class="opt-key">${opt.key}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      let fbClass = "feedback-box";
+      let fbMain = "";
+      if (chosen) {
+        fbClass += " show " + (isVote ? "vote" : isHit ? "hit" : "twist");
+        if (isVote) {
+          fbMain = (card.option_replies && card.option_replies[chosen]) || card.right_reply;
+        } else if (isHit) {
+          fbMain = `🎉 猜中啦！${card.right_reply}`;
+        } else {
+          fbMain = card.twist_reply || `💡 冷知识反转：其实是 ${card.answer}！${card.right_reply}`;
+        }
+      }
+
+      mount.innerHTML = `
+        <div class="quiz-card">
+          <div class="card-badges">
+            <span class="badge-chip ${isVote ? "vote" : ""}">${card.badge}</span>
+            <span class="topic-tag">${currentCardIdx + 1} / ${total} · ${card.topic}</span>
+          </div>
+          <div class="quiz-question">${card.question}</div>
+          <div class="options-list">${optionsHtml}</div>
+
+          <div class="${fbClass}">
+            <div class="feedback-main">${fbMain}</div>
+            ${card.why_it_matters_to_you ? `<div class="for-you-box"><strong>🎯 和你有关：</strong>${card.why_it_matters_to_you}</div>` : ""}
+            ${card.concept ? `<div class="concept-unlock">${card.concept.emoji || "✨"} 点亮图鉴：<strong>${card.concept.name}</strong> — ${card.concept.one_liner}</div>` : ""}
+            ${card.geek_note ? `
+              <details class="geek-drawer">
+                <summary>🔬 查看极客彩蛋 &amp; 一手原文</summary>
+                <p>${card.geek_note} <a href="${card.source_url}" target="_blank" rel="noopener">查看来源 (${card.source_name || "原文"}) ↗</a></p>
+              </details>
+            ` : ""}
+          </div>
+
+          <div class="quiz-footer">
+            <span class="kbd-hint">快捷键 <span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> 选卡 · <span class="kbd">→</span> 下一张</span>
+            <div class="quiz-nav-btns">
+              ${currentCardIdx > 0 ? `<button class="mini-pill" id="btn-prev">← 上一张</button>` : ""}
+              ${currentCardIdx < total - 1
+                ? `<button class="mini-pill" id="btn-next" style="border-color:rgba(255,255,255,0.25);color:#fff;">下一张 →</button>`
+                : `<button class="mini-pill" id="btn-finish" style="border-color:rgba(45,225,162,0.5);background:rgba(45,225,162,0.16);color:#fff;">${allAnswered ? "🏆 查看今日称号与海报" : "🏆 直接看总结"}</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      mount.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(card, btn.dataset.key));
+      });
+      const prevBtn = document.getElementById("btn-prev");
+      const nextBtn = document.getElementById("btn-next");
+      const finBtn = document.getElementById("btn-finish");
+      if (prevBtn) prevBtn.addEventListener("click", () => { currentCardIdx--; renderQuiz(); });
+      if (nextBtn) nextBtn.addEventListener("click", () => { currentCardIdx++; renderQuiz(); });
+      if (finBtn) finBtn.addEventListener("click", () => { showResultView = true; fireConfetti(); renderQuiz(); });
+    }
+
+    function selectOption(card, key) {
+      if (answers[card.id]) return;
+      answers[card.id] = key;
+      if (card.concept && card.concept.name) {
+        unlockedConceptNames.add(card.concept.name);
+      }
+      const isVote = card.answer === null || card.answer === undefined;
+      if (isVote || key === card.answer) fireConfetti();
+      renderQuiz();
+      if (window.gsap) {
+        gsap.fromTo(".feedback-box.show", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" });
+      }
+    }
+
+    // Keyboard shortcuts for Raycast-like tactility
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById("pane-quiz").classList.contains("active")) return;
+      if (showResultView) return;
+      const k = e.key.toUpperCase();
+      const card = currentIssue.cards[currentCardIdx];
+      if (["A", "B", "C"].includes(k) && card && !answers[card.id]) {
+        if (card.options.some(o => o.key === k)) selectOption(card, k);
+      } else if (e.key === "ArrowRight") {
+        if (currentCardIdx < currentIssue.cards.length - 1) { currentCardIdx++; renderQuiz(); }
+        else { showResultView = true; fireConfetti(); renderQuiz(); }
+      } else if (e.key === "ArrowLeft" && currentCardIdx > 0) {
+        currentCardIdx--;
+        renderQuiz();
+      }
+    });
+
+    /* ===== Render 30s TL;DR ===== */
+    function renderTldr() {
+      const mount = document.getElementById("tldr-mount");
+      mount.innerHTML = currentIssue.tldr.map((item, idx) => `
+        <article class="tldr-card">
+          <div class="tldr-icon">${item.emoji || "✨"}</div>
+          <h3>${item.title}</h3>
+          <p class="tldr-blurb">${item.blurb}</p>
+          ${item.why_it_matters_to_you ? `<div class="for-you-box" style="margin:0;"><strong>🎯 和你有关：</strong>${item.why_it_matters_to_you}</div>` : ""}
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
+            <a class="tldr-source" href="${item.url}" target="_blank" rel="noopener">一手来源 · ${item.source} ↗</a>
+            <button class="mini-pill" data-jump-card="${Math.min(idx, currentIssue.cards.length - 1)}" style="padding:4px 10px;font-size:0.74rem;">玩对应卡 →</button>
+          </div>
+        </article>
+      `).join("");
+      mount.querySelectorAll("[data-jump-card]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCardIdx = Number(btn.dataset.jumpCard);
+          showResultView = false;
+          document.querySelector('[data-pane="pane-quiz"]').click();
+          renderQuiz();
+        });
+      });
+    }
+
+    /* ===== Shareable Liquid-Glass Poster Generator (Preview Modal + PNG Download) ===== */
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        return;
+      }
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadSharePoster() {
+      const { hits, scored, persona } = computePersona();
+      const c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 1120;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#06070b";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const g1 = ctx.createRadialGradient(220, 180, 20, 220, 180, 420);
+      g1.addColorStop(0, "rgba(255,92,87,0.38)");
+      g1.addColorStop(1, "rgba(255,92,87,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 900, 1120);
+
+      const g2 = ctx.createRadialGradient(720, 880, 20, 720, 880, 440);
+      g2.addColorStop(0, "rgba(45,225,162,0.28)");
+      g2.addColorStop(1, "rgba(45,225,162,0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, 900, 1120);
+
+      ctx.fillStyle = "rgba(22, 25, 38, 0.82)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, 64, 72, 772, 976, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#2de1a2";
+      ctx.font = "600 22px monospace";
+      ctx.fillText(`AI DAILY PULSE · ${currentIssue.date}`, 114, 148);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 46px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText(persona.title, 114, 224);
+
+      ctx.fillStyle = "#b4bcd0";
+      ctx.font = "500 24px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText(`直觉命中 ${hits}/${scored} · 2 分钟轻松解锁今日 AI 谈资`, 114, 274);
+
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      drawRoundedRect(ctx, 114, 326, 672, 230, 24);
+      ctx.fill();
+      ctx.fillStyle = "#ffb454";
+      ctx.font = "700 20px monospace";
+      ctx.fillText("TODAY'S SHARE QUOTE · 今日谈资", 148, 376);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 30px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      wrapText(ctx, `“${currentIssue.share_quote}”`, 148, 434, 604, 46);
+
+      ctx.fillStyle = "#98a0b8";
+      ctx.font = "600 20px monospace";
+      ctx.fillText("UNLOCKED CONCEPTS · 今日点亮概念图鉴", 114, 620);
+
+      let y = 670;
+      currentIssue.cards.slice(0, 5).forEach(card => {
+        if (!card.concept) return;
+        ctx.fillStyle = "#f5f7fb";
+        ctx.font = "700 24px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText(`${card.concept.emoji || "✨"} ${card.concept.name}`, 114, y);
+        ctx.fillStyle = "#98a0b8";
+        ctx.font = "400 20px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText(card.concept.one_liner.slice(0, 24), 336, y);
+        y += 56;
+      });
+
+      ctx.fillStyle = "#58d5ff";
+      ctx.font = "600 22px monospace";
+      ctx.fillText("scalesky.cc  ·  github.com/fishflysky/ai-daily-pulse", 114, 996);
+
+      lastPosterDataUrl = c.toDataURL("image/png");
+      document.getElementById("poster-preview-img").src = lastPosterDataUrl;
+      document.getElementById("poster-modal").classList.add("open");
+    }
+
+    document.getElementById("poster-download-btn").addEventListener("click", () => {
+      if (!lastPosterDataUrl) return;
+      const link = document.createElement("a");
+      link.download = `ai-daily-pulse-${currentIssue.date}.png`;
+      link.href = lastPosterDataUrl;
+      link.click();
+      showToast("💾 液态玻璃战绩海报已保存！");
+    });
+    document.getElementById("poster-copy-quote-btn").addEventListener("click", () => {
+      navigator.clipboard.writeText(`${currentIssue.share_quote} —— 来自 scalesky.cc`).then(() => {
+        showToast("📋 今日吹牛谈资已复制！");
+      });
+    });
+    document.getElementById("poster-close-btn").addEventListener("click", () => {
+      document.getElementById("poster-modal").classList.remove("open");
+    });
+    document.getElementById("poster-modal").addEventListener("click", e => {
+      if (e.target.id === "poster-modal") e.target.classList.remove("open");
+    });
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = "";
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          line = ch;
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, y);
+    }
+
+    /* ===== Export Obsidian Markdown ===== */
+    function exportObsidianMd() {
+      const md = [
+        "---",
+        `title: "AI 每日吃瓜局 · ${currentIssue.date}"`,
+        "type: ai_daily_pulse",
+        `date: ${currentIssue.date}`,
+        "tags: [AI日报, 轻松吃瓜, AI概念图鉴]",
+        "---",
+        "",
+        `# ${currentIssue.headline}`,
+        "",
+        "## 📰 30 秒看 3 个大瓜",
+        ...currentIssue.tldr.map(t => `- ${t.emoji} **${t.title}**：${t.blurb} ([来源](${t.url}))\n  - 🎯 **和你有关**：${t.why_it_matters_to_you || ""}`),
+        "",
+        "## ✨ 今日点亮 AI 概念图鉴",
+        ...currentIssue.cards.filter(c => c.concept).map(c => `- ${c.concept.emoji} [[${c.concept.name}]] — ${c.concept.one_liner}`),
+        "",
+        "## 💬 今日吹牛谈资",
+        `> ${currentIssue.share_quote}`,
+        ""
+      ].join("\n");
+
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${currentIssue.date}-AI吃瓜日报.md`;
+      a.click();
+      showToast("📥 已导出 Obsidian 双链笔记！");
+    }
+
+    /* ===== WeChat ClawBot Interactive Simulator ===== */
+    const wxMessages = document.getElementById("wechat-messages");
+    function appendWx(role, text) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      wxMessages.appendChild(row);
+      wxMessages.scrollTop = wxMessages.scrollHeight;
+    }
+
+    function replyWechatSim(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      appendWx("user", cmd);
+      setTimeout(() => {
+        if (/今日吃瓜|日报|你好|hi|hello/i.test(cmd)) {
+          const lines = [
+            `${currentIssue.headline}`,
+            `${currentIssue.mood_tag} · ${currentIssue.date}`,
+            "",
+            ...currentIssue.tldr.map(t => `• ${t.emoji} ${t.title}\n  🎯 和你有关：${t.why_it_matters_to_you || t.blurb}`),
+            "",
+            `🎮 第1张（${currentIssue.cards[0].badge}）：${currentIssue.cards[0].question}`,
+            "💬 直接回复「1对 2A 3A 4假 5B」秒解彩蛋！"
+          ];
+          appendWx("bot", lines.join("\n"));
+        } else if (/^(图鉴|概念|词典)/.test(cmd)) {
+          const kw = cmd.replace(/^(图鉴|概念|词典)\s*/, "").trim().toLowerCase();
+          const matched = currentGlossary.filter(c => !kw || c.name.toLowerCase().includes(kw) || c.one_liner.toLowerCase().includes(kw));
+          appendWx("bot", matched.length ? [
+            `✨ AI 概念图鉴（命中 ${matched.length} 个）：`,
+            ...matched.slice(0, 6).map(c => `• ${c.emoji || "✨"} ${c.name} — ${c.one_liner}`)
+          ].join("\n") : `图鉴里还没收录「${kw}」，发「图鉴」看看已点亮的全部词条吧 ✨`);
+        } else if (/[1-5][A-Ca-c对错真假]|[A-Ca-c对错真假]{3,}/.test(cmd)) {
+          appendWx("bot", [
+            "🏆 今日 AI 冲浪称号：【松弛冲浪玩家 🏄】",
+            "✨ 不卷不焦虑，2 分钟稳稳拿捏今天最值钱的聊天谈资！",
+            "",
+            "🎉 第1张猜中：目标清晰比背神秘咒语强十倍！",
+            "✨ 第4张冷知识反转：不用龙虾、不买服务器，走微信官方 iLink 扫码就能直连个人微信！",
+            "💬 第5张站队：人间清醒，小事放手让 AI 跑，拍板留给自己。",
+            "",
+            `🗣️ 今日谈资：${currentIssue.share_quote}`
+          ].join("\n"));
+        } else {
+          appendWx("bot", "收到啦！试试发「今日吃瓜」、「1对 2A 3A 4假 5B」或「概念 MCP」体验真实 ClawBot 互动 🍿");
+        }
+      }, 240);
+    }
+
+    document.querySelectorAll("[data-wx-cmd]").forEach(btn => {
+      btn.addEventListener("click", () => replyWechatSim(btn.dataset.wxCmd));
+    });
+    document.getElementById("wechat-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("wechat-input");
+      replyWechatSim(inp.value);
+      inp.value = "";
+    });
+
+    /* ===== Interactive Liquid-Glass AI Concept Constellation (Canvas) ===== */
+    let activeConceptIdx = 0;
+    let nodes = [];
+    let dragNode = null;
+
+    function selectConcept(idx) {
+      activeConceptIdx = idx;
+      const c = currentGlossary[idx];
+      if (!c) return;
+      document.getElementById("glossary-detail").innerHTML = `
+        <span class="emoji">${c.emoji || "✨"}</span>
+        <h3>${c.name}</h3>
+        <p>${c.one_liner}</p>
+        <div class="inspector-meta">
+          <span>主题 · ${c.topic || "AI 前沿"} · 出现 ${c.count || 1} 次</span>
+          ${c.latest_url ? `<a href="${c.latest_url}" target="_blank" rel="noopener">查看来源 ↗</a>` : ""}
+        </div>
+      `;
+      document.querySelectorAll(".g-pill").forEach((p, i) => p.classList.toggle("active", i === idx));
+    }
+
+    function initGlossary() {
+      const pills = document.getElementById("glossary-pills");
+      pills.innerHTML = currentGlossary.map((c, i) => `
+        <button class="g-pill ${i === 0 ? "active" : ""}" data-idx="${i}">${c.emoji || "✨"} ${c.name}</button>
+      `).join("");
+      pills.querySelectorAll(".g-pill").forEach(btn => {
+        btn.addEventListener("click", () => selectConcept(Number(btn.dataset.idx)));
+      });
+      selectConcept(0);
+      initStarCanvas();
+    }
+
+    function initStarCanvas() {
+      const canvas = document.getElementById("star-canvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const w = rect.width;
+        const h = rect.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const rad = Math.min(w, h) * 0.31;
+        nodes = currentGlossary.map((c, i) => {
+          const angle = (i / Math.max(1, currentGlossary.length)) * Math.PI * 2 - Math.PI / 2;
+          return {
+            idx: i,
+            label: c.name,
+            emoji: c.emoji || "✨",
+            x: cx + Math.cos(angle) * rad,
+            y: cy + Math.sin(angle) * rad,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: 22
+          };
+        });
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function pointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        const p = pointerPos(e);
+        for (const n of nodes) {
+          if (Math.hypot(n.x - p.x, n.y - p.y) < n.r + 14) {
+            dragNode = n;
+            selectConcept(n.idx);
+            break;
+          }
+        }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragNode) return;
+        const p = pointerPos(e);
+        const rect = canvas.getBoundingClientRect();
+        dragNode.x = Math.max(36, Math.min(rect.width - 36, p.x));
+        dragNode.y = Math.max(36, Math.min(rect.height - 36, p.y));
+      });
+      window.addEventListener("pointerup", () => { dragNode = null; });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let hoverIdx = -1;
+      let frameT = 0;
+
+      canvas.addEventListener("pointermove", e => {
+        if (dragNode) return;
+        const p = pointerPos(e);
+        hoverIdx = -1;
+        for (const n of nodes) {
+          if (Math.hypot(n.x - p.x, n.y - p.y) < n.r + 14) {
+            hoverIdx = n.idx;
+            break;
+          }
+        }
+        canvas.style.cursor = hoverIdx !== -1 ? "pointer" : "grab";
+      });
+      canvas.addEventListener("pointerleave", () => { hoverIdx = -1; });
+
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+        frameT += 0.008;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const b = nodes[(i + 1) % nodes.length];
+          const c = nodes[(i + 2) % nodes.length];
+          [b, c].forEach((t, k) => {
+            if (!t || t === a) return;
+            const activeLink = a.idx === activeConceptIdx || t.idx === activeConceptIdx;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(t.x, t.y);
+            ctx.strokeStyle = activeLink
+              ? "rgba(88, 213, 255, 0.44)"
+              : k === 0 ? "rgba(255, 255, 255, 0.11)" : "rgba(255, 255, 255, 0.045)";
+            ctx.lineWidth = activeLink ? 1.6 : 1;
+            ctx.stroke();
+
+            // Flowing photon pulse along primary orbital links
+            if (!reducedMotion && (k === 0 || activeLink)) {
+              const prog = (frameT * (activeLink ? 0.9 : 0.45) + i * 0.23) % 1;
+              const px = a.x + (t.x - a.x) * prog;
+              const py = a.y + (t.y - a.y) * prog;
+              const pg = ctx.createRadialGradient(px, py, 0, px, py, activeLink ? 6 : 3.5);
+              pg.addColorStop(0, activeLink ? "rgba(255, 255, 255, 0.95)" : "rgba(88, 213, 255, 0.65)");
+              pg.addColorStop(1, "rgba(88, 213, 255, 0)");
+              ctx.fillStyle = pg;
+              ctx.beginPath();
+              ctx.arc(px, py, activeLink ? 6 : 3.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+
+        for (const n of nodes) {
+          if (n !== dragNode && !reducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 48 || n.x > w - 48) n.vx *= -1;
+            if (n.y < 48 || n.y > h - 48) n.vy *= -1;
+          }
+          const isAct = n.idx === activeConceptIdx;
+          const isHover = n.idx === hoverIdx;
+          const isUnlocked = unlockedConceptNames.has(n.label);
+          const rad = isAct ? 27 : isHover ? 23 : 21;
+
+          // Outer ambient dispersion halo
+          const glow = ctx.createRadialGradient(n.x, n.y, 4, n.x, n.y, rad * 2.15);
+          glow.addColorStop(0, isAct ? "rgba(255, 92, 87, 0.45)" : isUnlocked ? "rgba(45, 225, 162, 0.4)" : "rgba(88, 213, 255, 0.18)");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, rad * 2.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 3D Liquid-Glass Sphere body with internal bottom caustic refraction
+          const bodyGrad = ctx.createRadialGradient(n.x - rad * 0.35, n.y - rad * 0.38, rad * 0.12, n.x, n.y, rad);
+          bodyGrad.addColorStop(0, isAct ? "rgba(255, 210, 196, 0.36)" : "rgba(220, 240, 255, 0.24)");
+          bodyGrad.addColorStop(0.55, isAct ? "rgba(42, 34, 54, 0.9)" : "rgba(18, 22, 36, 0.88)");
+          bodyGrad.addColorStop(1, isUnlocked ? "rgba(45, 225, 162, 0.34)" : isAct ? "rgba(255, 92, 87, 0.3)" : "rgba(88, 213, 255, 0.14)");
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp refractive rim border
+          ctx.strokeStyle = isAct ? "rgba(255, 160, 140, 0.92)" : isUnlocked ? "rgba(45, 225, 162, 0.82)" : isHover ? "rgba(255,255,255,0.45)" : "rgba(255, 255, 255, 0.24)";
+          ctx.lineWidth = isAct || isUnlocked ? 1.8 : 1.15;
+          ctx.stroke();
+
+          // Upper-left specular crescent highlight (glass lens reflection)
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(n.x - rad * 0.28, n.y - rad * 0.34, rad * 0.42, rad * 0.2, -Math.PI / 5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+          ctx.fill();
+          ctx.restore();
+
+          ctx.font = `${isAct ? 18 : 15}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(n.emoji, n.x, n.y + 1);
+
+          ctx.font = `600 12px "Plus Jakarta Sans", "PingFang SC", sans-serif`;
+          ctx.fillStyle = isAct ? "#ffffff" : isUnlocked ? "#8df7d0" : "#b4bcd0";
+          ctx.fillText(isUnlocked ? `★ ${n.label}` : n.label, n.x, n.y + rad + 15);
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ===== Multi-Agent Zero-Effort Deploy Switcher ===== */
+    function renderDeploySnippet() {
+      const { env, brain, channel } = deployState;
+      const titleEl = document.getElementById("terminal-title");
+      const codeEl = document.getElementById("terminal-code");
+      const noteEl = document.getElementById("terminal-note");
+
+      const brainDesc = {
+        agent: "直接复用当前 Agent 内置大模型（0 外部 API Key）",
+        github: "使用免费 GitHub Models（GITHUB_TOKEN，免申请第三方 Key）",
+        api: "使用自定义 DeepSeek / 通义 / OpenAI API"
+      }[brain];
+
+      const channelDesc = {
+        clawbot: "原生微信 ClawBot（扫码直连个人微信，零 OpenClaw）",
+        wecom: "企业微信群机器人（微信插件直收）",
+        wxpusher: "WxPusher / 飞书 / 钉钉 Webhook"
+      }[channel];
+
+      if (env === "agent") {
+        titleEl.textContent = "发给你的 Antigravity / Claude Code / Codex · 一句话代部署";
+        codeEl.textContent = `请读取 https://github.com/fishflysky/ai-daily-pulse 的 SKILL.md，
+结合我平时正在做的项目和关注领域，帮我全自动部署个人专属的 AI 吃瓜日报：
+1. 自动生成仅存本机的个人画像 config/user-profile.local.yaml
+2. 大脑模式选择：${brainDesc}
+3. 推送通道选择：${channelDesc}
+4. 帮我完成绑定测试，发来我的第一期 5 张轻松趣味卡！`;
+        noteEl.textContent = "✨ AI 会自动完成环境探测、画像生成与安装；接入微信时仅需你本人微信扫一次码确认授权。";
+      } else if (env === "local") {
+        titleEl.textContent = "终端 3 行直跑 · 0 pip 依赖";
+        const brainCmd = brain === "agent"
+          ? "python3 scripts/generate_daily.py --brain agent"
+          : brain === "github"
+            ? "GITHUB_TOKEN=你的Token python3 scripts/run_daily.py --brain github"
+            : "LLM_API_KEY=你的DeepSeekKey python3 scripts/run_daily.py --brain api";
+        const chCmd = channel === "clawbot"
+          ? "# 扫码直连个人微信 ClawBot，并开启双向互动\npython3 scripts/wechat_clawbot.py --login\npython3 scripts/wechat_clawbot.py --listen"
+          : channel === "wecom"
+            ? "export WECOM_WEBHOOK_URL='你的企业微信Webhook'\npython3 scripts/notify.py --test --channels wecom_webhook"
+            : "export WXPUSHER_APP_TOKEN='AT_xxx' WXPUSHER_UIDS='UID_xxx'\npython3 scripts/notify.py --test --channels wxpusher";
+        codeEl.textContent = `git clone https://github.com/fishflysky/ai-daily-pulse.git && cd ai-daily-pulse\n\n# 1. 生成今日专属 5 卡\n${brainCmd}\n\n# 2. 打通推送\n${chCmd}`;
+        noteEl.textContent = "🪶 纯 Python 标准库实现，不需任何 pip install，也不依赖 OpenClaw。";
+      } else {
+        titleEl.textContent = "GitHub Actions 云端零服务器 · 每晚 20:00 自动推送";
+        const secretHint = channel === "clawbot"
+          ? "WECHAT_CLAWBOT_TOKEN / WECHAT_CLAWBOT_USER_ID / WECHAT_CLAWBOT_CONTEXT_TOKEN"
+          : channel === "wecom"
+            ? "WECOM_WEBHOOK_URL"
+            : "WXPUSHER_APP_TOKEN + WXPUSHER_UIDS (或 FEISHU_WEBHOOK_URL)";
+        const llmSecret = brain === "api"
+          ? "\n# 自定义模型 Secret：\nLLM_BASE_URL=https://api.deepseek.com/v1\nLLM_API_KEY=你的Key\nLLM_MODEL=deepseek-chat"
+          : "\n# 大脑 Secret：无需填写！Workflow 已开启 permissions: models: read\n# 自动白嫖 GitHub Models (openai/gpt-4o-mini)";
+        codeEl.textContent = `# 1. Fork https://github.com/fishflysky/ai-daily-pulse\n# 2. 打开 Settings -> Secrets and variables -> Actions\n# 3. 添加微信/IM 推送 Secret：\n${secretHint}${llmSecret}\n\n# 4. 打开 Actions -> Daily AI Pulse -> Run workflow 立即收第一条！`;
+        noteEl.textContent = "☁️ 电脑关机照常准点推送，同时每天自动刷新你的 scalesky.cc 网页与概念图鉴。";
+      }
+    }
+
+    document.querySelectorAll(".seg-row").forEach(row => {
+      const group = row.dataset.group;
+      row.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          deployState[group] = btn.dataset.val;
+          renderDeploySnippet();
+        });
+      });
+    });
+
+    document.getElementById("copy-cmd-btn").addEventListener("click", () => {
+      const text = document.getElementById("terminal-code").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copy-cmd-btn");
+        btn.textContent = "✅ 已复制";
+        btn.classList.add("copied");
+        showToast("📋 指令已复制，直接发给你的 AI 或贴到终端即可！");
+        setTimeout(() => { btn.textContent = "📋 复制"; btn.classList.remove("copied"); }, 2000);
+      });
+    });
+
+    /* ===== Raycast Cmd+K Command Palette ===== */
+    const cmdkModal = document.getElementById("cmdk-modal");
+    const cmdkInput = document.getElementById("cmdk-input");
+    const cmdkList = document.getElementById("cmdk-list");
+
+    function getCmdkActions() {
+      const base = [
+        { label: "🎮 玩今日 5 张轻松趣味卡", hint: "主台", run: () => { document.querySelector('[data-pane="pane-quiz"]').click(); document.getElementById("stage").scrollIntoView({ behavior: "smooth" }); } },
+        { label: "📰 30 秒速览今日 3 个 AI 大瓜", hint: "主台", run: () => { document.querySelector('[data-pane="pane-tldr"]').click(); document.getElementById("stage").scrollIntoView({ behavior: "smooth" }); } },
+        { label: "💚 体验原生微信 ClawBot 实景对话", hint: "微信", run: () => { document.querySelector('[data-pane="pane-wechat"]').click(); document.getElementById("stage").scrollIntoView({ behavior: "smooth" }); } },
+        { label: "🎧 躺平听今日 AI 趣闻（语音播报）", hint: "语音", run: () => listenBtn.click() },
+        { label: "🖼️ 预览并保存液态玻璃战绩海报", hint: "海报", run: () => downloadSharePoster() },
+        { label: "📥 导出今日 Obsidian 双链笔记", hint: "Obsidian", run: () => exportObsidianMd() },
+        { label: "📋 复制「一句话让 AI 替你部署」指令", hint: "部署", run: () => { deployState.env = "agent"; renderDeploySnippet(); document.getElementById("copy-cmd-btn").click(); } },
+        { label: "✨ 跳转到 AI 概念图鉴星图", hint: "图鉴", run: () => document.getElementById("glossary").scrollIntoView({ behavior: "smooth" }) }
+      ];
+      const conceptItems = currentGlossary.map((c, idx) => ({
+        label: `${c.emoji || "✨"} 查概念：${c.name}`,
+        hint: c.one_liner.slice(0, 18),
+        run: () => { selectConcept(idx); document.getElementById("glossary").scrollIntoView({ behavior: "smooth" }); }
+      }));
+      return [...base, ...conceptItems];
+    }
+
+    function renderCmdkList(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const items = getCmdkActions().filter(a => !q || a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
+      cmdkList.innerHTML = items.slice(0, 9).map((it, i) => `
+        <button class="cmdk-item ${i === 0 ? "active" : ""}" data-cmd-idx="${i}">
+          <span>${it.label}</span>
+          <small>${it.hint}</small>
+        </button>
+      `).join("") || `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:0.86rem;">没找到匹配指令，试试输入「微信」「海报」或概念名</div>`;
+      cmdkList.querySelectorAll(".cmdk-item").forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          closeCmdk();
+          items[i].run();
+        });
+      });
+    }
+
+    function openCmdk() {
+      cmdkModal.classList.add("open");
+      cmdkInput.value = "";
+      renderCmdkList("");
+      setTimeout(() => cmdkInput.focus(), 30);
+    }
+    function closeCmdk() {
+      cmdkModal.classList.remove("open");
+    }
+
+    document.getElementById("open-cmdk-btn").addEventListener("click", openCmdk);
+    cmdkModal.addEventListener("click", e => { if (e.target === cmdkModal) closeCmdk(); });
+    cmdkInput.addEventListener("input", () => renderCmdkList(cmdkInput.value));
+    cmdkInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const first = cmdkList.querySelector(".cmdk-item");
+        if (first) first.click();
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        cmdkModal.classList.contains("open") ? closeCmdk() : openCmdk();
+      } else if (e.key === "Escape") {
+        closeCmdk();
+        document.getElementById("poster-modal").classList.remove("open");
+      }
+    });
+
+    /* ===== Archive Issue Selector ===== */
+    function populateArchiveSelect() {
+      const sel = document.getElementById("issue-select");
+      if (!archiveList.length) {
+        sel.innerHTML = `<option value="latest">${currentIssue.date} · #${currentIssue.issue_no || 1}</option>`;
+        return;
+      }
+      sel.innerHTML = archiveList.map((it, idx) =>
+        `<option value="${it.file}">${it.date} · #${it.issue_no}${idx === 0 ? " (最新)" : ""}</option>`
+      ).join("");
+    }
+    document.getElementById("issue-select").addEventListener("change", async e => {
+      const file = e.target.value;
+      if (!file || file === "latest") return;
+      try {
+        const res = await fetch(`./${file}`, { cache: "no-cache" });
+        if (res.ok) {
+          currentIssue = await res.json();
+          answers = {};
+          currentCardIdx = 0;
+          showResultView = false;
+          renderQuiz();
+          renderTldr();
+          showToast(`📅 已切换到 ${currentIssue.date} 第 #${currentIssue.issue_no} 期`);
+        }
+      } catch {
+        showToast("当前为本地离线预览模式");
+      }
+    });
+
+    /* ===== Hydrate Live JSON from GitHub Pages + GSAP Entrance ===== */
+    async function boot() {
+      loadStreak();
+      try {
+        const [issueRes, glossRes, idxRes] = await Promise.all([
+          fetch("./data/issues/latest.json", { cache: "no-cache" }),
+          fetch("./data/glossary.json", { cache: "no-cache" }),
+          fetch("./data/index.json", { cache: "no-cache" })
+        ]);
+        if (issueRes.ok) {
+          const liveIssue = await issueRes.json();
+          if (liveIssue && Array.isArray(liveIssue.cards) && liveIssue.cards.length >= 3) {
+            currentIssue = liveIssue;
+          }
+        }
+        if (glossRes.ok) {
+          const liveGloss = await glossRes.json();
+          if (liveGloss && Array.isArray(liveGloss.concepts) && liveGloss.concepts.length > 0) {
+            currentGlossary = liveGloss.concepts;
+          }
+        }
+        if (idxRes.ok) {
+          const liveIdx = await idxRes.json();
+          if (liveIdx && Array.isArray(liveIdx.issues)) {
+            archiveList = liveIdx.issues;
+          }
+        }
+      } catch {
+        // Offline / file:/// preview uses embedded fallback cleanly
+      }
+
+      populateArchiveSelect();
+      renderQuiz();
+      renderTldr();
+      initGlossary();
+      renderDeploySnippet();
+      positionStageTabPill(false);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => positionStageTabPill(false));
+      }
+
+      if (window.gsap) {
+        const mm = gsap.matchMedia();
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.from(".hero-stagger", {
+            y: 26,
+            autoAlpha: 0,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "transform"
+          });
+          gsap.to(".orb-coral", { x: "+=36", y: "+=20", duration: 9, repeat: -1, yoyo: true, ease: "sine.inOut" });
+          gsap.to(".orb-cyan", { x: "-=32", y: "+=28", duration: 11, repeat: -1, yoyo: true, ease: "sine.inOut" });
+          if (window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            document.querySelectorAll(".reveal-section").forEach(sec => {
+              gsap.from(sec, {
+                y: 34,
+                autoAlpha: 0,
+                duration: 0.75,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: { trigger: sec, start: "top 82%", once: true }
+              });
+            });
+          }
+        });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", boot);
+  </script>
 </body>
 </html>
