@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-22T04:42:02.567966+00:00",
-  "total": 7,
+  "updated_at": "2026-12-23T18:20:56.900691+00:00",
+  "total": 8,
   "concepts": [
+    {
+      "name": "数学能力",
+      "emoji": "📚",
+      "one_liner": "AI 的数学能力取决于其训练数据和算法。",
+      "topic": "AI神器",
+      "dates": [
+        "2026-12-24"
+      ],
+      "count": 1,
+      "latest_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+    },
     {
       "name": "科学自由",
       "emoji": "🔬",

@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-22",
-  "issue_no": 2,
+  "date": "2026-12-24",
+  "issue_no": 3,
   "personalized_for": "通用大众轻松视角",
-  "headline": "🍿 AI 瓜田，笑果满满！",
+  "headline": "🔥 AI 吃瓜局：今天哪些瓜让你眼皮跳？",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "Anthropic 引发科学自由风波",
-      "blurb": "AI 大厂Anthropic成了科学自由的头号威胁，这瓜太硬核了！",
-      "why_it_matters_to_you": "关注AI发展的小伙伴，这可是了解行业动态的重要信息哦！",
+      "title": "Claude 搞不定 XSS 审计？",
+      "blurb": "AI 工具 Claude 在 XSS 审计上遇到了难题，看来 AI 也不是万能的。",
+      "why_it_matters_to_you": "如果你在做网站安全相关的项目，这可能会提醒你 AI 工具也有局限性。",
       "source": "Hacker News",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497"
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
     },
     {
       "emoji": "🔍",
-      "title": "MIT 发布新许可证，MITNC-1.0",
-      "blurb": "MIT又放大招，推出了新的许可证，这将对开源界有何影响？",
-      "why_it_matters_to_you": "如果你是开源爱好者，这个新许可证可能会改变你对开源项目的看法。",
+      "title": "Mistral Discovery 的科学家们正在使用前沿 AI",
+      "blurb": "科学家们开始使用 Mistral Discovery，AI 又一次站在了科研前沿。",
+      "why_it_matters_to_you": "如果你对科研感兴趣，这可能会激发你对 AI 在科研领域的应用探索。",
       "source": "Hacker News",
-      "url": "https://github.com/the-shop/mitnc"
+      "url": "https://mistral.ai/news/mistral-discovery/"
     },
     {
-      "emoji": "🤖",
-      "title": "微软CEO炮轰AI实验室，涉嫌双重标准",
-      "blurb": "微软CEO Satya Nadella炮轰AI实验室，这背后有什么故事？",
-      "why_it_matters_to_you": "这涉及到AI领域的伦理问题，值得每一位AI从业者深思。",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+      "emoji": "💰",
+      "title": "ChatGPT 金融版升级，金融行业迎来 AI 新时代",
+      "blurb": "ChatGPT 金融版升级，AI 在金融领域的应用越来越广泛。",
+      "why_it_matters_to_you": "如果你在金融行业工作，这可能会让你对 AI 在金融领域的应用有所期待。",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates"
     }
   ],
   "cards": [
@@ -37,28 +37,28 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "Anthropic真的威胁到科学自由了吗？",
+      "question": "Claude 能搞定所有数学题吗？",
       "options": [
         {
           "key": "A",
-          "label": "真的！离谱但合理"
+          "label": "真的！数学小能手"
         },
         {
           "key": "B",
-          "label": "假的！纯属瞎编"
+          "label": "假的！数学界的难题"
         }
       ],
-      "answer": "A",
-      "right_reply": "恭喜你，选对了！AI的力量有时候确实让人瞠目结舌。",
-      "twist_reply": "看来你对AI界还是有所了解的，不过Anthropic具体做了什么，你可能还需要再挖挖。",
-      "why_it_matters_to_you": "了解AI界的动态，有助于你更好地把握行业趋势。",
-      "geek_note": "Anthropic是一家专注于AI研究的公司，其行为引起了科学界的广泛关注。",
-      "source_name": "Hacker News",
-      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "answer": "B",
+      "right_reply": "哈哈，AI 也有数学盲区，看来数学还是要靠我们这些凡人。",
+      "twist_reply": "其实 Claude 在数学上还是有挺多局限的，别被它的智能外表骗了。",
+      "why_it_matters_to_you": "在挑选 AI 工具时，要认清它们的局限性，不要过分依赖。",
+      "geek_note": "AI 的数学能力取决于其训练数据和算法，并非无所不能。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "concept": {
-        "name": "科学自由",
-        "one_liner": "科学自由是指科学家在研究过程中不受政治、经济等因素干扰的自由。",
-        "emoji": "🔬"
+        "name": "数学能力",
+        "one_liner": "AI 的数学能力取决于其训练数据和算法。",
+        "emoji": "📚"
       }
     },
     {
@@ -66,136 +66,113 @@
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
       "topic": "开源界",
-      "question": "MITNC-1.0许可证与传统的MIT许可证有什么不同？",
+      "question": "以下哪个 AI 工具最可能被开源？",
       "options": [
         {
           "key": "A",
-          "label": "更严格"
+          "label": "ChatGPT"
         },
         {
           "key": "B",
-          "label": "更宽松"
+          "label": "Mistral Discovery"
         },
         {
           "key": "C",
-          "label": "没有区别"
+          "label": "Claude"
         }
       ],
-      "answer": "A",
+      "answer": "B",
       "option_replies": {
-        "A": "选A的，你的直觉很准！MITNC-1.0确实比传统的MIT许可证更严格。",
-        "B": "选B的，你有点想多了。",
-        "C": "选C的，看来你对新许可证还不够了解。"
+        "A": "ChatGPT 可能不会开源，它是 OpenAI 的核心产品。",
+        "B": "Mistral Discovery 是一个开源项目，可能性较大。",
+        "C": "Claude 是 Anthropic 的产品，不太可能开源。"
       },
-      "why_it_matters_to_you": "了解新的开源许可证，有助于你更好地参与开源项目。",
-      "geek_note": "MITNC-1.0许可证在MIT许可证的基础上，增加了一些对开源项目的保护措施。",
-      "source_name": "Hacker News",
-      "source_url": "https://github.com/the-shop/mitnc"
+      "why_it_matters_to_you": "开源 AI 工具可以让我们更好地了解 AI 技术的发展。",
+      "geek_note": "开源 AI 工具可以促进 AI 技术的交流和共享，推动 AI 的发展。"
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "AI神器",
-      "question": "如果你把AI比作什么，你会选择以下哪个选项？",
+      "topic": "打工人",
+      "question": "AI 工具相当于什么？",
       "options": [
         {
           "key": "A",
-          "label": "超级大脑"
-        },
-        {
-          "key": "B",
           "label": "智能助手"
         },
         {
+          "key": "B",
+          "label": "超级员工"
+        },
+        {
           "key": "C",
-          "label": "魔法师"
+          "label": "个人秘书"
         }
       ],
       "answer": "A",
-      "right_reply": "选A的，你的想象力很丰富！AI确实像超级大脑一样，能够处理大量信息。",
-      "twist_reply": "选B的，AI确实是智能助手，但它的能力远不止于此。",
-      "why_it_matters_to_you": "理解AI的比喻，有助于你更好地与AI互动。",
-      "geek_note": "AI是一种能够模拟人类智能的技术，它能够学习、推理和解决问题。",
-      "source_name": "Hacker News",
-      "source_url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "concept": {
-        "name": "AI",
-        "one_liner": "AI是一种模拟人类智能的技术，它能够学习、推理和解决问题。",
-        "emoji": "🤖"
-      }
+      "option_replies": {
+        "A": "AI 工具更像智能助手，帮助我们完成一些任务。",
+        "B": "AI 工具可以代替一些重复性工作，但无法完全替代人类。",
+        "C": "AI 工具可以帮助我们管理日程，但无法完全代替个人秘书。"
+      },
+      "why_it_matters_to_you": "了解 AI 工具的能力和局限性，可以帮助我们更好地利用它们。",
+      "geek_note": "AI 工具可以帮助我们提高工作效率，但无法完全替代人类的工作。"
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "AI神器",
-      "question": "微软CEO真的炮轰AI实验室了吗？",
+      "topic": "未来生活",
+      "question": "OpenAI 在加拿大开设办公室？",
       "options": [
         {
           "key": "A",
-          "label": "真的！怒火中烧"
+          "label": "真的！拓展国际市场"
         },
         {
           "key": "B",
-          "label": "假的！纯属谣言"
-        },
-        {
-          "key": "C",
-          "label": "不知道"
+          "label": "假的！谣言"
         }
       ],
       "answer": "A",
-      "right_reply": "恭喜你，选对了！Satya Nadella确实在个人博客上炮轰了AI实验室。",
-      "twist_reply": "选C的，看来你对这个新闻还不够了解。",
-      "why_it_matters_to_you": "了解AI领域的伦理问题，有助于你更好地把握行业趋势。",
-      "geek_note": "Satya Nadella在个人博客上批评了AI实验室在网络安全方面的行为。",
-      "source_name": "TechCrunch AI",
-      "source_url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+      "right_reply": "没错，OpenAI 在加拿大开设办公室，AI 的发展越来越国际化。",
+      "twist_reply": "看来 AI 的脚步真的无处不在，连加拿大都成了它的舞台。",
+      "why_it_matters_to_you": "这表明 AI 技术正在全球范围内得到推广和应用。",
+      "geek_note": "OpenAI 的国际化战略表明 AI 技术正在全球范围内得到推广和应用。"
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
-      "topic": "AI神器",
-      "question": "以下哪个AI应用最有可能改变你的生活？",
-      "options": [
-        {
-          "key": "A",
-          "label": "智能助手"
-        },
-        {
-          "key": "B",
-          "label": "智能家居"
-        },
-        {
-          "key": "C",
-          "label": "自动驾驶"
-        }
-      ],
+      "topic": "大厂整活",
+      "question": "你支持 Claude 还是 ChatGPT？",
+      "answer": null,
       "option_replies": {
-        "A": "选A的，你的生活已经被智能助手改变了。",
-        "B": "选B的，智能家居让你的生活更加便捷。",
-        "C": "选C的，自动驾驶让你的出行更加安全。"
-      }
+        "A": "我更喜欢 Claude，它的风格更亲切。",
+        "B": "ChatGPT 更强大，功能更全面。",
+        "C": "两者各有千秋，难分高下。"
+      },
+      "why_it_matters_to_you": "了解不同 AI 工具的特点，可以帮助你选择更适合自己需求的工具。",
+      "geek_note": "不同的 AI 工具有不同的特点和优势，选择合适的工具可以提高工作效率。"
     }
   ],
-  "share_quote": "今天AI界的瓜，比圣诞树上的彩灯还多！",
+  "share_quote": "AI 时代，数学题都成了难题？Claude 搞不定 XSS 审计？🤔",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "吃瓜小能手，今天你瓜吃了多少？"
+      "desc": "你今天的吃瓜雷达是不是又响了？"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "今天的瓜，你冲浪了吗？"
+      "desc": "今天是不是被 AI 吃瓜局冲浪到爽？"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "今天的瓜，你挖到什么宝藏了？"
+      "desc": "今天的 AI 冷知识，你挖到了吗？"
     }
   ]
 }
