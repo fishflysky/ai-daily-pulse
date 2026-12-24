@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-25",
+  "issue_no": 4,
+  "personalized_for": "AI大众轻松视角",
+  "headline": "🚀 AI大瓜连连看！",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "DeepSeek 或让 Anthropic 影响政府监管",
+      "blurb": "DeepSeek 的价格可能让 Anthropic 开始影响政府AI监管了。",
+      "why_it_matters_to_you": "这可是AI行业的大事，关系到我们用的AI工具的未来。",
+      "source": "Hacker News",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+    },
+    {
+      "emoji": "🤖",
+      "title": "Sam Altman 建议新联邦机构管理AI安全",
+      "blurb": "Altman 认为AI安全需要联邦政府的关注，他还提议成立新机构。",
+      "why_it_matters_to_you": "这跟我们用的AI工具的安全直接相关，让人放心。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+    },
+    {
+      "emoji": "📱",
+      "title": "流行待办事项应用Things支持ChatGPT和Claude",
+      "blurb": "现在你可以让AI助手帮你创建待办事项、组织项目和安排日程了。",
+      "why_it_matters_to_you": "这让你管理工作和生活更轻松，效率提升不是梦。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Meta员工知道AI回答可能会让出版商流失流量？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！AI太强大，影响大"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属谣言"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "答对了！AI的力量真是大，连大厂都感受到了。",
+      "twist_reply": "假的？看来AI的影响比我们想象的还要大呢。",
+      "why_it_matters_to_you": "了解AI对媒体行业的影响，对我们的内容创作有启发。",
+      "geek_note": "AI的自动生成内容对传统媒体的影响日益显著。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "concept": {
+        "name": "AI自动生成内容",
+        "one_liner": "AI根据数据自动生成内容，比如文章、图片等。",
+        "emoji": "🔌"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "开源界",
+      "question": "以下哪个不是OpenAI的模型？",
+      "options": [
+        {
+          "key": "A",
+          "label": "GPT-3"
+        },
+        {
+          "key": "B",
+          "label": "EIM-1"
+        },
+        {
+          "key": "C",
+          "label": "Gemini"
+        }
+      ],
+      "answer": "C",
+      "option_replies": {
+        "A": "GPT-3可是OpenAI的明星模型，谁不知道啊。",
+        "B": "EIM-1也是OpenAI的实验模型，挺有意思的。",
+        "C": "Gemini？这名字听起来像是Google的，哈哈。"
+      },
+      "why_it_matters_to_you": "了解OpenAI的模型，对我们使用AI工具有帮助。",
+      "geek_note": "Gemini是Google的产品，不是OpenAI的。",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "打工人",
+      "question": "MCP协议在AI界的角色，类比成生活中的什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "电脑的USB接口"
+        },
+        {
+          "key": "B",
+          "label": "手机的充电线"
+        },
+        {
+          "key": "C",
+          "label": "汽车的加油口"
+        }
+      ],
+      "answer": "A",
+      "option_replies": {
+        "A": "MCP协议就像电脑的USB接口，是AI界的通用接口。",
+        "B": "手机的充电线虽然也重要，但不如USB接口那么通用。",
+        "C": "汽车的加油口是必需的，但不是通用的。"
+      },
+      "why_it_matters_to_you": "了解MCP协议，有助于我们更好地理解AI的连接方式。",
+      "geek_note": "MCP协议是AI设备之间通信的通用接口。",
+      "source_name": "Google AI Blog",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "未来生活",
+      "question": "SpaceX计划把数据中心放在太空中？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！太空数据中心"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属科幻"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "答对了！太空数据中心，听起来就酷。",
+      "twist_reply": "假的？那我们也期待一下太空数据中心吧。",
+      "why_it_matters_to_you": "了解太空技术的发展，对未来生活有启发。",
+      "geek_note": "SpaceX计划在太空中建立数据中心，以解决地球上的计算能力需求。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "大厂整活",
+      "question": "你更喜欢哪个AI助手？",
+      "options": [
+        {
+          "key": "A",
+          "label": "ChatGPT"
+        },
+        {
+          "key": "B",
+          "label": "Claude"
+        },
+        {
+          "key": "C",
+          "label": "Gemini"
+        }
+      ],
+      "option_replies": {
+        "A": "ChatGPT功能强大，回答问题总是那么准确。",
+        "B": "Claude虽然年轻，但学习能力强，用起来很舒服。",
+        "C": "Gemini听起来就很高大上，功能肯定也很全面。"
+      }
+    }
+  ],
+  "share_quote": "AI大瓜，天天有，吃瓜群众，乐逍遥。",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "今天你吃瓜了吗？"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "跟着AI的潮流，一起冲浪吧！"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "今天又学到了新知识，太开心了！"
+    }
+  ]
+}

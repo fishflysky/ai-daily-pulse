@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-24",
-  "issue_no": 3,
-  "personalized_for": "通用大众轻松视角",
-  "headline": "🔥 AI 吃瓜局：今天哪些瓜让你眼皮跳？",
+  "date": "2026-12-25",
+  "issue_no": 4,
+  "personalized_for": "AI大众轻松视角",
+  "headline": "🚀 AI大瓜连连看！",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "Claude 搞不定 XSS 审计？",
-      "blurb": "AI 工具 Claude 在 XSS 审计上遇到了难题，看来 AI 也不是万能的。",
-      "why_it_matters_to_you": "如果你在做网站安全相关的项目，这可能会提醒你 AI 工具也有局限性。",
+      "title": "DeepSeek 或让 Anthropic 影响政府监管",
+      "blurb": "DeepSeek 的价格可能让 Anthropic 开始影响政府AI监管了。",
+      "why_it_matters_to_you": "这可是AI行业的大事，关系到我们用的AI工具的未来。",
       "source": "Hacker News",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
     },
     {
-      "emoji": "🔍",
-      "title": "Mistral Discovery 的科学家们正在使用前沿 AI",
-      "blurb": "科学家们开始使用 Mistral Discovery，AI 又一次站在了科研前沿。",
-      "why_it_matters_to_you": "如果你对科研感兴趣，这可能会激发你对 AI 在科研领域的应用探索。",
-      "source": "Hacker News",
-      "url": "https://mistral.ai/news/mistral-discovery/"
+      "emoji": "🤖",
+      "title": "Sam Altman 建议新联邦机构管理AI安全",
+      "blurb": "Altman 认为AI安全需要联邦政府的关注，他还提议成立新机构。",
+      "why_it_matters_to_you": "这跟我们用的AI工具的安全直接相关，让人放心。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
     },
     {
-      "emoji": "💰",
-      "title": "ChatGPT 金融版升级，金融行业迎来 AI 新时代",
-      "blurb": "ChatGPT 金融版升级，AI 在金融领域的应用越来越广泛。",
-      "why_it_matters_to_you": "如果你在金融行业工作，这可能会让你对 AI 在金融领域的应用有所期待。",
-      "source": "OpenAI News",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      "emoji": "📱",
+      "title": "流行待办事项应用Things支持ChatGPT和Claude",
+      "blurb": "现在你可以让AI助手帮你创建待办事项、组织项目和安排日程了。",
+      "why_it_matters_to_you": "这让你管理工作和生活更轻松，效率提升不是梦。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
     }
   ],
   "cards": [
@@ -37,28 +37,28 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "Claude 能搞定所有数学题吗？",
+      "question": "Meta员工知道AI回答可能会让出版商流失流量？",
       "options": [
         {
           "key": "A",
-          "label": "真的！数学小能手"
+          "label": "真的！AI太强大，影响大"
         },
         {
           "key": "B",
-          "label": "假的！数学界的难题"
+          "label": "假的！纯属谣言"
         }
       ],
-      "answer": "B",
-      "right_reply": "哈哈，AI 也有数学盲区，看来数学还是要靠我们这些凡人。",
-      "twist_reply": "其实 Claude 在数学上还是有挺多局限的，别被它的智能外表骗了。",
-      "why_it_matters_to_you": "在挑选 AI 工具时，要认清它们的局限性，不要过分依赖。",
-      "geek_note": "AI 的数学能力取决于其训练数据和算法，并非无所不能。",
+      "answer": "A",
+      "right_reply": "答对了！AI的力量真是大，连大厂都感受到了。",
+      "twist_reply": "假的？看来AI的影响比我们想象的还要大呢。",
+      "why_it_matters_to_you": "了解AI对媒体行业的影响，对我们的内容创作有启发。",
+      "geek_note": "AI的自动生成内容对传统媒体的影响日益显著。",
       "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
       "concept": {
-        "name": "数学能力",
-        "one_liner": "AI 的数学能力取决于其训练数据和算法。",
-        "emoji": "📚"
+        "name": "AI自动生成内容",
+        "one_liner": "AI根据数据自动生成内容，比如文章、图片等。",
+        "emoji": "🔌"
       }
     },
     {
@@ -66,7 +66,93 @@
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
       "topic": "开源界",
-      "question": "以下哪个 AI 工具最可能被开源？",
+      "question": "以下哪个不是OpenAI的模型？",
+      "options": [
+        {
+          "key": "A",
+          "label": "GPT-3"
+        },
+        {
+          "key": "B",
+          "label": "EIM-1"
+        },
+        {
+          "key": "C",
+          "label": "Gemini"
+        }
+      ],
+      "answer": "C",
+      "option_replies": {
+        "A": "GPT-3可是OpenAI的明星模型，谁不知道啊。",
+        "B": "EIM-1也是OpenAI的实验模型，挺有意思的。",
+        "C": "Gemini？这名字听起来像是Google的，哈哈。"
+      },
+      "why_it_matters_to_you": "了解OpenAI的模型，对我们使用AI工具有帮助。",
+      "geek_note": "Gemini是Google的产品，不是OpenAI的。",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "打工人",
+      "question": "MCP协议在AI界的角色，类比成生活中的什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "电脑的USB接口"
+        },
+        {
+          "key": "B",
+          "label": "手机的充电线"
+        },
+        {
+          "key": "C",
+          "label": "汽车的加油口"
+        }
+      ],
+      "answer": "A",
+      "option_replies": {
+        "A": "MCP协议就像电脑的USB接口，是AI界的通用接口。",
+        "B": "手机的充电线虽然也重要，但不如USB接口那么通用。",
+        "C": "汽车的加油口是必需的，但不是通用的。"
+      },
+      "why_it_matters_to_you": "了解MCP协议，有助于我们更好地理解AI的连接方式。",
+      "geek_note": "MCP协议是AI设备之间通信的通用接口。",
+      "source_name": "Google AI Blog",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "未来生活",
+      "question": "SpaceX计划把数据中心放在太空中？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！太空数据中心"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属科幻"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "答对了！太空数据中心，听起来就酷。",
+      "twist_reply": "假的？那我们也期待一下太空数据中心吧。",
+      "why_it_matters_to_you": "了解太空技术的发展，对未来生活有启发。",
+      "geek_note": "SpaceX计划在太空中建立数据中心，以解决地球上的计算能力需求。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "大厂整活",
+      "question": "你更喜欢哪个AI助手？",
       "options": [
         {
           "key": "A",
@@ -74,105 +160,36 @@
         },
         {
           "key": "B",
-          "label": "Mistral Discovery"
-        },
-        {
-          "key": "C",
           "label": "Claude"
-        }
-      ],
-      "answer": "B",
-      "option_replies": {
-        "A": "ChatGPT 可能不会开源，它是 OpenAI 的核心产品。",
-        "B": "Mistral Discovery 是一个开源项目，可能性较大。",
-        "C": "Claude 是 Anthropic 的产品，不太可能开源。"
-      },
-      "why_it_matters_to_you": "开源 AI 工具可以让我们更好地了解 AI 技术的发展。",
-      "geek_note": "开源 AI 工具可以促进 AI 技术的交流和共享，推动 AI 的发展。"
-    },
-    {
-      "id": 3,
-      "type": "analogy",
-      "badge": "🔮 生活类比题",
-      "topic": "打工人",
-      "question": "AI 工具相当于什么？",
-      "options": [
-        {
-          "key": "A",
-          "label": "智能助手"
-        },
-        {
-          "key": "B",
-          "label": "超级员工"
         },
         {
           "key": "C",
-          "label": "个人秘书"
+          "label": "Gemini"
         }
       ],
-      "answer": "A",
       "option_replies": {
-        "A": "AI 工具更像智能助手，帮助我们完成一些任务。",
-        "B": "AI 工具可以代替一些重复性工作，但无法完全替代人类。",
-        "C": "AI 工具可以帮助我们管理日程，但无法完全代替个人秘书。"
-      },
-      "why_it_matters_to_you": "了解 AI 工具的能力和局限性，可以帮助我们更好地利用它们。",
-      "geek_note": "AI 工具可以帮助我们提高工作效率，但无法完全替代人类的工作。"
-    },
-    {
-      "id": 4,
-      "type": "true_or_myth",
-      "badge": "⚡ 真假吃瓜",
-      "topic": "未来生活",
-      "question": "OpenAI 在加拿大开设办公室？",
-      "options": [
-        {
-          "key": "A",
-          "label": "真的！拓展国际市场"
-        },
-        {
-          "key": "B",
-          "label": "假的！谣言"
-        }
-      ],
-      "answer": "A",
-      "right_reply": "没错，OpenAI 在加拿大开设办公室，AI 的发展越来越国际化。",
-      "twist_reply": "看来 AI 的脚步真的无处不在，连加拿大都成了它的舞台。",
-      "why_it_matters_to_you": "这表明 AI 技术正在全球范围内得到推广和应用。",
-      "geek_note": "OpenAI 的国际化战略表明 AI 技术正在全球范围内得到推广和应用。"
-    },
-    {
-      "id": 5,
-      "type": "hot_take",
-      "badge": "💬 压轴站队投票",
-      "topic": "大厂整活",
-      "question": "你支持 Claude 还是 ChatGPT？",
-      "answer": null,
-      "option_replies": {
-        "A": "我更喜欢 Claude，它的风格更亲切。",
-        "B": "ChatGPT 更强大，功能更全面。",
-        "C": "两者各有千秋，难分高下。"
-      },
-      "why_it_matters_to_you": "了解不同 AI 工具的特点，可以帮助你选择更适合自己需求的工具。",
-      "geek_note": "不同的 AI 工具有不同的特点和优势，选择合适的工具可以提高工作效率。"
+        "A": "ChatGPT功能强大，回答问题总是那么准确。",
+        "B": "Claude虽然年轻，但学习能力强，用起来很舒服。",
+        "C": "Gemini听起来就很高大上，功能肯定也很全面。"
+      }
     }
   ],
-  "share_quote": "AI 时代，数学题都成了难题？Claude 搞不定 XSS 审计？🤔",
+  "share_quote": "AI大瓜，天天有，吃瓜群众，乐逍遥。",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "你今天的吃瓜雷达是不是又响了？"
+      "desc": "今天你吃瓜了吗？"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "今天是不是被 AI 吃瓜局冲浪到爽？"
+      "desc": "跟着AI的潮流，一起冲浪吧！"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "今天的 AI 冷知识，你挖到了吗？"
+      "desc": "今天又学到了新知识，太开心了！"
     }
   ]
 }

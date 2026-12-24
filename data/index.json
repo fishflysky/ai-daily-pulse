@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-23T18:20:56.900387+00:00",
+  "updated_at": "2026-12-24T18:00:36.947875+00:00",
   "issues": [
+    {
+      "date": "2026-12-25",
+      "issue_no": 4,
+      "headline": "🚀 AI大瓜连连看！",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [
+        "AI自动生成内容"
+      ],
+      "file": "data/issues/2026-12-25.json"
+    },
     {
       "date": "2026-12-24",
       "issue_no": 3,

@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-23T18:20:56.900691+00:00",
-  "total": 8,
+  "updated_at": "2026-12-24T18:00:36.948235+00:00",
+  "total": 9,
   "concepts": [
+    {
+      "name": "AI自动生成内容",
+      "emoji": "🔌",
+      "one_liner": "AI根据数据自动生成内容，比如文章、图片等。",
+      "topic": "AI神器",
+      "dates": [
+        "2026-12-25"
+      ],
+      "count": 1,
+      "latest_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+    },
     {
       "name": "数学能力",
       "emoji": "📚",
