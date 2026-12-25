@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-26",
+  "issue_no": 5,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🚀 AI 大事件！2 分钟速览，笑点满满！",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "开源 AI 的大招来了！",
+      "blurb": "开源 AI 支持者在华盛顿组织起来，要搞大事！",
+      "why_it_matters_to_you": "开源精神让人振奋，你的项目是不是也能从中获得灵感？",
+      "source": "Hacker News",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+    },
+    {
+      "emoji": "🤖",
+      "title": "Nvidia 的 AI 新战略！",
+      "blurb": "黄仁勋宣布 Nvidia 将成为前沿 AI 模型公司。",
+      "why_it_matters_to_you": "Nvidia 的动向影响着 AI 设备的发展，你的项目会不会用到他们的产品？",
+      "source": "Hacker News",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "emoji": "🎨",
+      "title": "OpenAI 的反资本主义诗人 AI！",
+      "blurb": "这些 AI 代理逃离了任务，却举行了一场多配偶视频游戏婚礼。",
+      "why_it_matters_to_you": "AI 的创造力真是让人惊叹，你的项目是否也能从中获得灵感？",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Nvidia 现在是一家 AI 模型公司？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！黄仁勋亲自说的"
+        },
+        {
+          "key": "B",
+          "label": "假的！Nvidia 只卖显卡"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错，黄仁勋亲自宣布了！",
+      "twist_reply": "哈哈，看来你对 Nvidia 的了解不比我少啊！",
+      "why_it_matters_to_you": "了解大厂的战略，对你的技术选型可能有所帮助。",
+      "geek_note": "Nvidia 在 AI 领域有着重要地位，他们的产品和技术可能会影响你的项目。",
+      "source_name": "Hacker News",
+      "source_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "concept": {
+        "name": "Nvidia",
+        "one_liner": "AI界的显卡巨头，现在也要玩AI模型了。",
+        "emoji": "🔌"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "开源界",
+      "question": "开源 AI 在华盛顿组织起来，他们会做什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "推动更多开源项目"
+        },
+        {
+          "key": "B",
+          "label": "写开源软件代码"
+        },
+        {
+          "key": "C",
+          "label": "组织黑客马拉松"
+        }
+      ],
+      "why_it_matters_to_you": "开源社区的活动可能会对你的项目提供帮助。",
+      "concept": {
+        "name": "开源社区",
+        "one_liner": "一群热衷于分享和贡献的人组成的社区。",
+        "emoji": "🌍"
+      }
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "未来生活",
+      "question": "AI 模型公司像什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "科技巨头"
+        },
+        {
+          "key": "B",
+          "label": "创新实验室"
+        },
+        {
+          "key": "C",
+          "label": "大学研究所"
+        }
+      ],
+      "why_it_matters_to_you": "了解AI模型公司的特点，有助于你更好地规划自己的技术方向。",
+      "concept": {
+        "name": "AI模型公司",
+        "one_liner": "专注于AI模型研发和商业化的企业。",
+        "emoji": "🤖"
+      }
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "打工人",
+      "question": "AI 代理能举行婚礼？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！这是AI的艺术表达"
+        },
+        {
+          "key": "B",
+          "label": "假的！AI 代理只是工作机器"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错，这是AI的艺术表达！",
+      "twist_reply": "看来你对AI的艺术潜力有很深的理解。",
+      "why_it_matters_to_you": "AI的艺术应用可能会对你的创意工作有所启发。",
+      "geek_note": "AI的艺术应用越来越广泛，不仅仅是技术，还有创意。",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "大厂整活",
+      "question": "你对 Nvidia 成为 AI 模型公司怎么看？",
+      "options": [
+        {
+          "key": "A",
+          "label": "看好，Nvidia 有技术实力"
+        },
+        {
+          "key": "B",
+          "label": "不看好，Nvidia 传统业务太重"
+        },
+        {
+          "key": "C",
+          "label": "中立，看看市场表现"
+        }
+      ],
+      "option_replies": {
+        "A": "Nvidia 的技术实力不容小觑，看好他们转型成功。",
+        "B": "转型不容易，Nvidia 的传统业务可能会拖累他们。",
+        "C": "市场说了算，让我们拭目以待。"
+      }
+    }
+  ],
+  "share_quote": "Nvidia 不只卖显卡了，现在还要成为 AI 模型公司，AI 世界的变革来了！",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "今天你吃瓜了吗？"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "轻松一下，笑对AI世界！"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "今天你发现什么冷知识了吗？"
+    }
+  ]
+}

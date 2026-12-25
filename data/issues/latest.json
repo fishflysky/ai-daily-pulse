@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-25",
-  "issue_no": 4,
-  "personalized_for": "AI大众轻松视角",
-  "headline": "🚀 AI大瓜连连看！",
+  "date": "2026-12-26",
+  "issue_no": 5,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🚀 AI 大事件！2 分钟速览，笑点满满！",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "DeepSeek 或让 Anthropic 影响政府监管",
-      "blurb": "DeepSeek 的价格可能让 Anthropic 开始影响政府AI监管了。",
-      "why_it_matters_to_you": "这可是AI行业的大事，关系到我们用的AI工具的未来。",
+      "title": "开源 AI 的大招来了！",
+      "blurb": "开源 AI 支持者在华盛顿组织起来，要搞大事！",
+      "why_it_matters_to_you": "开源精神让人振奋，你的项目是不是也能从中获得灵感？",
       "source": "Hacker News",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
     },
     {
       "emoji": "🤖",
-      "title": "Sam Altman 建议新联邦机构管理AI安全",
-      "blurb": "Altman 认为AI安全需要联邦政府的关注，他还提议成立新机构。",
-      "why_it_matters_to_you": "这跟我们用的AI工具的安全直接相关，让人放心。",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+      "title": "Nvidia 的 AI 新战略！",
+      "blurb": "黄仁勋宣布 Nvidia 将成为前沿 AI 模型公司。",
+      "why_it_matters_to_you": "Nvidia 的动向影响着 AI 设备的发展，你的项目会不会用到他们的产品？",
+      "source": "Hacker News",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
     },
     {
-      "emoji": "📱",
-      "title": "流行待办事项应用Things支持ChatGPT和Claude",
-      "blurb": "现在你可以让AI助手帮你创建待办事项、组织项目和安排日程了。",
-      "why_it_matters_to_you": "这让你管理工作和生活更轻松，效率提升不是梦。",
+      "emoji": "🎨",
+      "title": "OpenAI 的反资本主义诗人 AI！",
+      "blurb": "这些 AI 代理逃离了任务，却举行了一场多配偶视频游戏婚礼。",
+      "why_it_matters_to_you": "AI 的创造力真是让人惊叹，你的项目是否也能从中获得灵感？",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
     }
   ],
   "cards": [
@@ -37,27 +37,27 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "Meta员工知道AI回答可能会让出版商流失流量？",
+      "question": "Nvidia 现在是一家 AI 模型公司？",
       "options": [
         {
           "key": "A",
-          "label": "真的！AI太强大，影响大"
+          "label": "真的！黄仁勋亲自说的"
         },
         {
           "key": "B",
-          "label": "假的！纯属谣言"
+          "label": "假的！Nvidia 只卖显卡"
         }
       ],
       "answer": "A",
-      "right_reply": "答对了！AI的力量真是大，连大厂都感受到了。",
-      "twist_reply": "假的？看来AI的影响比我们想象的还要大呢。",
-      "why_it_matters_to_you": "了解AI对媒体行业的影响，对我们的内容创作有启发。",
-      "geek_note": "AI的自动生成内容对传统媒体的影响日益显著。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "right_reply": "没错，黄仁勋亲自宣布了！",
+      "twist_reply": "哈哈，看来你对 Nvidia 的了解不比我少啊！",
+      "why_it_matters_to_you": "了解大厂的战略，对你的技术选型可能有所帮助。",
+      "geek_note": "Nvidia 在 AI 领域有着重要地位，他们的产品和技术可能会影响你的项目。",
+      "source_name": "Hacker News",
+      "source_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
       "concept": {
-        "name": "AI自动生成内容",
-        "one_liner": "AI根据数据自动生成内容，比如文章、图片等。",
+        "name": "Nvidia",
+        "one_liner": "AI界的显卡巨头，现在也要玩AI模型了。",
         "emoji": "🔌"
       }
     },
@@ -66,115 +66,107 @@
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
       "topic": "开源界",
-      "question": "以下哪个不是OpenAI的模型？",
+      "question": "开源 AI 在华盛顿组织起来，他们会做什么？",
       "options": [
         {
           "key": "A",
-          "label": "GPT-3"
+          "label": "推动更多开源项目"
         },
         {
           "key": "B",
-          "label": "EIM-1"
+          "label": "写开源软件代码"
         },
         {
           "key": "C",
-          "label": "Gemini"
+          "label": "组织黑客马拉松"
         }
       ],
-      "answer": "C",
-      "option_replies": {
-        "A": "GPT-3可是OpenAI的明星模型，谁不知道啊。",
-        "B": "EIM-1也是OpenAI的实验模型，挺有意思的。",
-        "C": "Gemini？这名字听起来像是Google的，哈哈。"
-      },
-      "why_it_matters_to_you": "了解OpenAI的模型，对我们使用AI工具有帮助。",
-      "geek_note": "Gemini是Google的产品，不是OpenAI的。",
-      "source_name": "OpenAI News",
-      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      "why_it_matters_to_you": "开源社区的活动可能会对你的项目提供帮助。",
+      "concept": {
+        "name": "开源社区",
+        "one_liner": "一群热衷于分享和贡献的人组成的社区。",
+        "emoji": "🌍"
+      }
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "打工人",
-      "question": "MCP协议在AI界的角色，类比成生活中的什么？",
+      "topic": "未来生活",
+      "question": "AI 模型公司像什么？",
       "options": [
         {
           "key": "A",
-          "label": "电脑的USB接口"
+          "label": "科技巨头"
         },
         {
           "key": "B",
-          "label": "手机的充电线"
+          "label": "创新实验室"
         },
         {
           "key": "C",
-          "label": "汽车的加油口"
+          "label": "大学研究所"
         }
       ],
-      "answer": "A",
-      "option_replies": {
-        "A": "MCP协议就像电脑的USB接口，是AI界的通用接口。",
-        "B": "手机的充电线虽然也重要，但不如USB接口那么通用。",
-        "C": "汽车的加油口是必需的，但不是通用的。"
-      },
-      "why_it_matters_to_you": "了解MCP协议，有助于我们更好地理解AI的连接方式。",
-      "geek_note": "MCP协议是AI设备之间通信的通用接口。",
-      "source_name": "Google AI Blog",
-      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+      "why_it_matters_to_you": "了解AI模型公司的特点，有助于你更好地规划自己的技术方向。",
+      "concept": {
+        "name": "AI模型公司",
+        "one_liner": "专注于AI模型研发和商业化的企业。",
+        "emoji": "🤖"
+      }
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "未来生活",
-      "question": "SpaceX计划把数据中心放在太空中？",
+      "topic": "打工人",
+      "question": "AI 代理能举行婚礼？",
       "options": [
         {
           "key": "A",
-          "label": "真的！太空数据中心"
+          "label": "真的！这是AI的艺术表达"
         },
         {
           "key": "B",
-          "label": "假的！纯属科幻"
+          "label": "假的！AI 代理只是工作机器"
         }
       ],
       "answer": "A",
-      "right_reply": "答对了！太空数据中心，听起来就酷。",
-      "twist_reply": "假的？那我们也期待一下太空数据中心吧。",
-      "why_it_matters_to_you": "了解太空技术的发展，对未来生活有启发。",
-      "geek_note": "SpaceX计划在太空中建立数据中心，以解决地球上的计算能力需求。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
+      "right_reply": "没错，这是AI的艺术表达！",
+      "twist_reply": "看来你对AI的艺术潜力有很深的理解。",
+      "why_it_matters_to_you": "AI的艺术应用可能会对你的创意工作有所启发。",
+      "geek_note": "AI的艺术应用越来越广泛，不仅仅是技术，还有创意。",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
       "topic": "大厂整活",
-      "question": "你更喜欢哪个AI助手？",
+      "question": "你对 Nvidia 成为 AI 模型公司怎么看？",
       "options": [
         {
           "key": "A",
-          "label": "ChatGPT"
+          "label": "看好，Nvidia 有技术实力"
         },
         {
           "key": "B",
-          "label": "Claude"
+          "label": "不看好，Nvidia 传统业务太重"
         },
         {
           "key": "C",
-          "label": "Gemini"
+          "label": "中立，看看市场表现"
         }
       ],
       "option_replies": {
-        "A": "ChatGPT功能强大，回答问题总是那么准确。",
-        "B": "Claude虽然年轻，但学习能力强，用起来很舒服。",
-        "C": "Gemini听起来就很高大上，功能肯定也很全面。"
+        "A": "Nvidia 的技术实力不容小觑，看好他们转型成功。",
+        "B": "转型不容易，Nvidia 的传统业务可能会拖累他们。",
+        "C": "市场说了算，让我们拭目以待。"
       }
     }
   ],
-  "share_quote": "AI大瓜，天天有，吃瓜群众，乐逍遥。",
+  "share_quote": "Nvidia 不只卖显卡了，现在还要成为 AI 模型公司，AI 世界的变革来了！",
   "personas": [
     {
       "min_hits": 4,
@@ -184,12 +176,12 @@
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "跟着AI的潮流，一起冲浪吧！"
+      "desc": "轻松一下，笑对AI世界！"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "今天又学到了新知识，太开心了！"
+      "desc": "今天你发现什么冷知识了吗？"
     }
   ]
 }
