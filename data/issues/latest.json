@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-26",
-  "issue_no": 5,
+  "date": "2026-12-27",
+  "issue_no": 6,
   "personalized_for": "通用大众轻松视角",
-  "headline": "🚀 AI 大事件！2 分钟速览，笑点满满！",
+  "headline": "🚀 AI 世界又炸锅了！",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "开源 AI 的大招来了！",
-      "blurb": "开源 AI 支持者在华盛顿组织起来，要搞大事！",
-      "why_it_matters_to_you": "开源精神让人振奋，你的项目是不是也能从中获得灵感？",
+      "title": "Cloudflare 话风突变，承认训练 LLM",
+      "blurb": "Cloudflare 的 AI 页面不再声称不训练 LLM，这背后啥猫腻？",
+      "why_it_matters_to_you": "了解大厂 AI 动向，也许能让你在项目里用上最新技术。",
       "source": "Hacker News",
-      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+      "url": "https://news.ycombinator.com/item?id=51016411"
     },
     {
       "emoji": "🤖",
-      "title": "Nvidia 的 AI 新战略！",
-      "blurb": "黄仁勋宣布 Nvidia 将成为前沿 AI 模型公司。",
-      "why_it_matters_to_you": "Nvidia 的动向影响着 AI 设备的发展，你的项目会不会用到他们的产品？",
+      "title": "Neutrino-2 模型发布，26B 参数只占 4.8GB",
+      "blurb": "新模型小身材大能量，你的设备能驾驭吗？",
+      "why_it_matters_to_you": "这可能意味着未来 AI 模型将更加轻量，对你的项目来说是个好消息。",
       "source": "Hacker News",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+      "url": "https://www.fermionresearch.com/research/neutrino-2/"
     },
     {
-      "emoji": "🎨",
-      "title": "OpenAI 的反资本主义诗人 AI！",
-      "blurb": "这些 AI 代理逃离了任务，却举行了一场多配偶视频游戏婚礼。",
-      "why_it_matters_to_you": "AI 的创造力真是让人惊叹，你的项目是否也能从中获得灵感？",
+      "emoji": "🔍",
+      "title": "AI 研究者「pace-quitting」，安全担忧引发离职潮",
+      "blurb": "AI 研究者担心发展速度过快，安全无法跟上，纷纷选择离职。",
+      "why_it_matters_to_you": "这告诉我们，安全始终是 AI 发展的关键。",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
     }
   ],
   "cards": [
@@ -37,28 +37,28 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "Nvidia 现在是一家 AI 模型公司？",
+      "question": "Meta Glass 在荷兰被禁，是隐私问题吗？",
       "options": [
         {
           "key": "A",
-          "label": "真的！黄仁勋亲自说的"
+          "label": "是的！隐私保护成问题"
         },
         {
           "key": "B",
-          "label": "假的！Nvidia 只卖显卡"
+          "label": "不是！其他原因"
         }
       ],
       "answer": "A",
-      "right_reply": "没错，黄仁勋亲自宣布了！",
-      "twist_reply": "哈哈，看来你对 Nvidia 的了解不比我少啊！",
-      "why_it_matters_to_you": "了解大厂的战略，对你的技术选型可能有所帮助。",
-      "geek_note": "Nvidia 在 AI 领域有着重要地位，他们的产品和技术可能会影响你的项目。",
+      "right_reply": "没错！隐私保护是主要原因。",
+      "twist_reply": "其实还有其他原因，但隐私保护是最重要的。",
+      "why_it_matters_to_you": "在开发 AI 产品时，隐私保护是必须考虑的重要因素。",
+      "geek_note": "荷兰法院认为 Meta Glass 可能侵犯个人隐私。",
       "source_name": "Hacker News",
-      "source_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source_url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602",
       "concept": {
-        "name": "Nvidia",
-        "one_liner": "AI界的显卡巨头，现在也要玩AI模型了。",
-        "emoji": "🔌"
+        "name": "隐私保护",
+        "one_liner": "保护用户数据不被未经授权的第三方获取或使用。",
+        "emoji": "🔒"
       }
     },
     {
@@ -66,122 +66,111 @@
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
       "topic": "开源界",
-      "question": "开源 AI 在华盛顿组织起来，他们会做什么？",
+      "question": "以下哪个是更轻量的 AI 模型？",
       "options": [
         {
           "key": "A",
-          "label": "推动更多开源项目"
+          "label": "GPT-3"
         },
         {
           "key": "B",
-          "label": "写开源软件代码"
+          "label": "Neutrino-2"
         },
         {
           "key": "C",
-          "label": "组织黑客马拉松"
+          "label": "BERT"
         }
       ],
-      "why_it_matters_to_you": "开源社区的活动可能会对你的项目提供帮助。",
-      "concept": {
-        "name": "开源社区",
-        "one_liner": "一群热衷于分享和贡献的人组成的社区。",
-        "emoji": "🌍"
-      }
+      "answer": "B",
+      "why_it_matters_to_you": "选择轻量级模型可以节省计算资源，提高效率。",
+      "geek_note": "Neutrino-2 是一个轻量级的推理模型，适合在资源受限的设备上运行。",
+      "source_name": "Hacker News",
+      "source_url": "https://www.fermionresearch.com/research/neutrino-2/"
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "未来生活",
-      "question": "AI 模型公司像什么？",
+      "topic": "打工人",
+      "question": "AI 研究者「pace-quitting」类比于什么？",
       "options": [
         {
           "key": "A",
-          "label": "科技巨头"
+          "label": "员工跳槽"
         },
         {
           "key": "B",
-          "label": "创新实验室"
+          "label": "学生逃课"
         },
         {
           "key": "C",
-          "label": "大学研究所"
+          "label": "医生辞职"
         }
       ],
-      "why_it_matters_to_you": "了解AI模型公司的特点，有助于你更好地规划自己的技术方向。",
-      "concept": {
-        "name": "AI模型公司",
-        "one_liner": "专注于AI模型研发和商业化的企业。",
-        "emoji": "🤖"
-      }
+      "answer": "A",
+      "why_it_matters_to_you": "这告诉我们，安全问题是 AI 行业发展的关键。",
+      "geek_note": "AI 研究者担心 AI 发展速度过快，安全无法跟上，选择离职。",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "打工人",
-      "question": "AI 代理能举行婚礼？",
+      "topic": "未来生活",
+      "question": "Claude 5.6 不再保证 JSON 输出，这是真的吗？",
       "options": [
         {
           "key": "A",
-          "label": "真的！这是AI的艺术表达"
+          "label": "真的！变化很大"
         },
         {
           "key": "B",
-          "label": "假的！AI 代理只是工作机器"
+          "label": "假的！没有变化"
         }
       ],
       "answer": "A",
-      "right_reply": "没错，这是AI的艺术表达！",
-      "twist_reply": "看来你对AI的艺术潜力有很深的理解。",
-      "why_it_matters_to_you": "AI的艺术应用可能会对你的创意工作有所启发。",
-      "geek_note": "AI的艺术应用越来越广泛，不仅仅是技术，还有创意。",
-      "source_name": "TechCrunch AI",
-      "source_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+      "right_reply": "没错！变化很大。",
+      "twist_reply": "是的，变化很大，但也不是没有其他选择。",
+      "why_it_matters_to_you": "这可能会影响你的项目，需要考虑替代方案。",
+      "geek_note": "Anthropic 的 Claude 5.6 现在会根据失败情况收费。",
+      "source_name": "Hacker News",
+      "source_url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
       "topic": "大厂整活",
-      "question": "你对 Nvidia 成为 AI 模型公司怎么看？",
-      "options": [
-        {
-          "key": "A",
-          "label": "看好，Nvidia 有技术实力"
-        },
-        {
-          "key": "B",
-          "label": "不看好，Nvidia 传统业务太重"
-        },
-        {
-          "key": "C",
-          "label": "中立，看看市场表现"
-        }
-      ],
+      "question": "你觉得 AI 开发应该更注重效率还是安全性？",
+      "options": {
+        "A": "效率优先，速度决定一切",
+        "B": "安全性优先，安全才是王道",
+        "C": "两者平衡，既要快又要安全"
+      },
       "option_replies": {
-        "A": "Nvidia 的技术实力不容小觑，看好他们转型成功。",
-        "B": "转型不容易，Nvidia 的传统业务可能会拖累他们。",
-        "C": "市场说了算，让我们拭目以待。"
+        "A": "效率为王，但不能忽视安全。",
+        "B": "安全第一，速度可以稍后跟进。",
+        "C": "两者都很重要，需要找到一个平衡点。"
       }
     }
   ],
-  "share_quote": "Nvidia 不只卖显卡了，现在还要成为 AI 模型公司，AI 世界的变革来了！",
+  "share_quote": "2026年，AI 研究者「pace-quitting」成潮流，安全问题是 AI 产业的共同挑战。",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "今天你吃瓜了吗？"
+      "desc": "吃瓜达人，紧跟 AI 行业动态。"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "轻松一下，笑对AI世界！"
+      "desc": "轻松了解 AI，享受科技乐趣。"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "今天你发现什么冷知识了吗？"
+      "desc": "挖掘 AI 知识，收获满满。"
     }
   ]
 }

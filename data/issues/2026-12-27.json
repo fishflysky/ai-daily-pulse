@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-27",
+  "issue_no": 6,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🚀 AI 世界又炸锅了！",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "Cloudflare 话风突变，承认训练 LLM",
+      "blurb": "Cloudflare 的 AI 页面不再声称不训练 LLM，这背后啥猫腻？",
+      "why_it_matters_to_you": "了解大厂 AI 动向，也许能让你在项目里用上最新技术。",
+      "source": "Hacker News",
+      "url": "https://news.ycombinator.com/item?id=51016411"
+    },
+    {
+      "emoji": "🤖",
+      "title": "Neutrino-2 模型发布，26B 参数只占 4.8GB",
+      "blurb": "新模型小身材大能量，你的设备能驾驭吗？",
+      "why_it_matters_to_you": "这可能意味着未来 AI 模型将更加轻量，对你的项目来说是个好消息。",
+      "source": "Hacker News",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/"
+    },
+    {
+      "emoji": "🔍",
+      "title": "AI 研究者「pace-quitting」，安全担忧引发离职潮",
+      "blurb": "AI 研究者担心发展速度过快，安全无法跟上，纷纷选择离职。",
+      "why_it_matters_to_you": "这告诉我们，安全始终是 AI 发展的关键。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Meta Glass 在荷兰被禁，是隐私问题吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "是的！隐私保护成问题"
+        },
+        {
+          "key": "B",
+          "label": "不是！其他原因"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错！隐私保护是主要原因。",
+      "twist_reply": "其实还有其他原因，但隐私保护是最重要的。",
+      "why_it_matters_to_you": "在开发 AI 产品时，隐私保护是必须考虑的重要因素。",
+      "geek_note": "荷兰法院认为 Meta Glass 可能侵犯个人隐私。",
+      "source_name": "Hacker News",
+      "source_url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602",
+      "concept": {
+        "name": "隐私保护",
+        "one_liner": "保护用户数据不被未经授权的第三方获取或使用。",
+        "emoji": "🔒"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "开源界",
+      "question": "以下哪个是更轻量的 AI 模型？",
+      "options": [
+        {
+          "key": "A",
+          "label": "GPT-3"
+        },
+        {
+          "key": "B",
+          "label": "Neutrino-2"
+        },
+        {
+          "key": "C",
+          "label": "BERT"
+        }
+      ],
+      "answer": "B",
+      "why_it_matters_to_you": "选择轻量级模型可以节省计算资源，提高效率。",
+      "geek_note": "Neutrino-2 是一个轻量级的推理模型，适合在资源受限的设备上运行。",
+      "source_name": "Hacker News",
+      "source_url": "https://www.fermionresearch.com/research/neutrino-2/"
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "打工人",
+      "question": "AI 研究者「pace-quitting」类比于什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "员工跳槽"
+        },
+        {
+          "key": "B",
+          "label": "学生逃课"
+        },
+        {
+          "key": "C",
+          "label": "医生辞职"
+        }
+      ],
+      "answer": "A",
+      "why_it_matters_to_you": "这告诉我们，安全问题是 AI 行业发展的关键。",
+      "geek_note": "AI 研究者担心 AI 发展速度过快，安全无法跟上，选择离职。",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "未来生活",
+      "question": "Claude 5.6 不再保证 JSON 输出，这是真的吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！变化很大"
+        },
+        {
+          "key": "B",
+          "label": "假的！没有变化"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错！变化很大。",
+      "twist_reply": "是的，变化很大，但也不是没有其他选择。",
+      "why_it_matters_to_you": "这可能会影响你的项目，需要考虑替代方案。",
+      "geek_note": "Anthropic 的 Claude 5.6 现在会根据失败情况收费。",
+      "source_name": "Hacker News",
+      "source_url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "大厂整活",
+      "question": "你觉得 AI 开发应该更注重效率还是安全性？",
+      "options": {
+        "A": "效率优先，速度决定一切",
+        "B": "安全性优先，安全才是王道",
+        "C": "两者平衡，既要快又要安全"
+      },
+      "option_replies": {
+        "A": "效率为王，但不能忽视安全。",
+        "B": "安全第一，速度可以稍后跟进。",
+        "C": "两者都很重要，需要找到一个平衡点。"
+      }
+    }
+  ],
+  "share_quote": "2026年，AI 研究者「pace-quitting」成潮流，安全问题是 AI 产业的共同挑战。",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "吃瓜达人，紧跟 AI 行业动态。"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "轻松了解 AI，享受科技乐趣。"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "挖掘 AI 知识，收获满满。"
+    }
+  ]
+}
