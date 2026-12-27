@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-26T17:04:11.388561+00:00",
+  "updated_at": "2026-12-27T17:35:49.472463+00:00",
   "issues": [
+    {
+      "date": "2026-12-28",
+      "issue_no": 7,
+      "headline": "🍿 AI 吃瓜局：今天这些瓜，你吃了没？",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [],
+      "file": "data/issues/2026-12-28.json"
+    },
     {
       "date": "2026-12-27",
       "issue_no": 6,
