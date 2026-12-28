@@ -1,7 +1,62 @@
 {
-  "updated_at": "2026-12-27T17:35:49.472914+00:00",
-  "total": 13,
+  "updated_at": "2026-12-28T21:47:06.113037+00:00",
+  "total": 18,
   "concepts": [
+    {
+      "name": "AI伦理",
+      "emoji": "🔬",
+      "one_liner": "AI发展过程中，关于伦理和道德的探讨。",
+      "topic": "AI神器",
+      "dates": [
+        "2026-12-29"
+      ],
+      "count": 1,
+      "latest_url": "https://twitter.com/centendwiz/status/2137249654743941211"
+    },
+    {
+      "name": "AI应用",
+      "emoji": "🌐",
+      "one_liner": "AI技术在各个领域的应用和影响。",
+      "topic": "未来生活",
+      "dates": [
+        "2026-12-29"
+      ],
+      "count": 1,
+      "latest_url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026"
+    },
+    {
+      "name": "AI技术",
+      "emoji": "🔧",
+      "one_liner": "AI技术的基本概念和发展趋势。",
+      "topic": "AI神器",
+      "dates": [
+        "2026-12-29"
+      ],
+      "count": 1,
+      "latest_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+    },
+    {
+      "name": "AI芯片",
+      "emoji": "🔍",
+      "one_liner": "AI芯片是AI系统的重要组成部分。",
+      "topic": "AI神器",
+      "dates": [
+        "2026-12-29"
+      ],
+      "count": 1,
+      "latest_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+    },
+    {
+      "name": "AI未来",
+      "emoji": "🌟",
+      "one_liner": "AI的未来发展方向和可能带来的影响。",
+      "topic": "未来生活",
+      "dates": [
+        "2026-12-29"
+      ],
+      "count": 1,
+      "latest_url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win"
+    },
     {
       "name": "隐私保护",
       "emoji": "🔒",

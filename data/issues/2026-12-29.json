@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-29",
+  "issue_no": 8,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🚀 AI 世界大瓜连连，今天你瓜了吗？",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "blurb": "AI 工程师在 Claude Desktop 中植入了木马，这瓜有点大！",
+      "why_it_matters_to_you": "让你知道，AI 世界的安全风险也很大，得时刻警惕。",
+      "source": "Hacker News",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+    },
+    {
+      "emoji": "🔍",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "blurb": "Anthropic 被指控剽窃研究者的成果并封禁账号，这瓜有点黑！",
+      "why_it_matters_to_you": "让你看到，AI 界也存在着利益冲突和道德困境。",
+      "source": "Hacker News",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211"
+    },
+    {
+      "emoji": "🤖",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "blurb": "日本年度热词是「gyurareru」，意为被 AI 取代工作，这瓜有点现实！",
+      "why_it_matters_to_you": "让你意识到，AI 的发展可能带来就业挑战。",
+      "source": "The Verge AI",
+      "url": "https://www.nippon.com/en/articles/-/58275"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Anthropic 被指控剽窃研究者的成果并封禁账号，这是真的吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！AI界的黑暗面"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属谣言"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "猜对了！AI界的黑暗面真是让人咋舌。",
+      "twist_reply": "哎呀，看来你对AI界的事还挺了解的，这瓜你吃对啦！",
+      "why_it_matters_to_you": "让你知道，AI界也有利益冲突和道德困境。",
+      "geek_note": "Anthropic 是一家专注于AI研究的公司，此次事件引发了广泛关注。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "concept": {
+        "name": "AI伦理",
+        "one_liner": "AI发展过程中，关于伦理和道德的探讨。",
+        "emoji": "🔬"
+      }
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "未来生活",
+      "question": "以下哪个不是AI可能带来的变革？",
+      "options": [
+        {
+          "key": "A",
+          "label": "无人驾驶汽车"
+        },
+        {
+          "key": "B",
+          "label": "自动翻译器"
+        },
+        {
+          "key": "C",
+          "label": "时间旅行"
+        }
+      ],
+      "answer": "C",
+      "option_replies": {
+        "A": "无人驾驶汽车，这可是AI的强项。",
+        "B": "自动翻译器，AI已经可以做到实时翻译。",
+        "C": "时间旅行？这可是科幻电影里的情节，AI目前还做不到。"
+      },
+      "why_it_matters_to_you": "让你了解AI可能带来的变革，为未来做好准备。",
+      "geek_note": "时间旅行目前属于理论物理范畴，与AI技术无关。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "concept": {
+        "name": "AI应用",
+        "one_liner": "AI技术在各个领域的应用和影响。",
+        "emoji": "🌐"
+      }
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "AI神器",
+      "question": "以下哪个不是AI界的‘明星’？",
+      "options": [
+        {
+          "key": "A",
+          "label": "GPT-3"
+        },
+        {
+          "key": "B",
+          "label": "BERT"
+        },
+        {
+          "key": "C",
+          "label": "Wi-Fi"
+        }
+      ],
+      "answer": "C",
+      "option_replies": {
+        "A": "GPT-3，自然语言处理领域的明星。",
+        "B": "BERT，预训练语言模型领域的明星。",
+        "C": "Wi-Fi，虽然很常见，但不是AI界的‘明星’。"
+      },
+      "why_it_matters_to_you": "让你了解AI界的明星技术，为你的项目选择提供参考。",
+      "geek_note": "Wi-Fi 是一种无线通信技术，与AI技术不同。",
+      "source_name": "Hacker News",
+      "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "concept": {
+        "name": "AI技术",
+        "one_liner": "AI技术的基本概念和发展趋势。",
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Nvidia的AI芯片使用全球6-9%的EUV产能，这是真的吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！Nvidia的AI芯片需求量巨大"
+        },
+        {
+          "key": "B",
+          "label": "假的！数据不准确"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错！Nvidia的AI芯片在全球市场上占据了重要地位。",
+      "twist_reply": "看来你对AI芯片的市场份额还挺了解的，这瓜你吃对啦！",
+      "why_it_matters_to_you": "让你了解AI芯片市场的竞争格局。",
+      "geek_note": "EUV是极紫外光刻技术的简称，用于制造高端芯片。",
+      "source_name": "Hacker News",
+      "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "concept": {
+        "name": "AI芯片",
+        "one_liner": "AI芯片是AI系统的重要组成部分。",
+        "emoji": "🔍"
+      }
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "未来生活",
+      "question": "你觉得AI会在未来取代人类吗？",
+      "options": [
+        {
+          "key": "A",
+          "label": "会，AI将彻底改变我们的生活方式"
+        },
+        {
+          "key": "B",
+          "label": "不会，AI只是工具，不会取代人类"
+        },
+        {
+          "key": "C",
+          "label": "两者都有可能，取决于AI的发展方向"
+        }
+      ],
+      "option_replies": {
+        "A": "选A的趣味锐评：AI时代，人类将面临前所未有的挑战。",
+        "B": "选B的趣味锐评：AI只是工具，人类才是主导者。",
+        "C": "选C的趣味锐评：AI的未来，取决于我们如何引导它的发展。"
+      },
+      "why_it_matters_to_you": "让你思考AI对未来生活的影响，为未来的自己做好准备。",
+      "geek_note": "AI的发展方向和伦理问题需要我们共同关注。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "concept": {
+        "name": "AI未来",
+        "one_liner": "AI的未来发展方向和可能带来的影响。",
+        "emoji": "🌟"
+      }
+    }
+  ],
+  "share_quote": "AI，这个时代的‘黑科技’，你准备好迎接它带来的变革了吗？",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "你今天的吃瓜雷达灵敏度满分！"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "你今天的吃瓜之旅轻松愉快！"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "你今天的吃瓜之旅收获满满！"
+    }
+  ]
+}

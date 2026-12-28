@@ -1,6 +1,21 @@
 {
-  "updated_at": "2026-12-27T17:35:49.472463+00:00",
+  "updated_at": "2026-12-28T21:47:06.112838+00:00",
   "issues": [
+    {
+      "date": "2026-12-29",
+      "issue_no": 8,
+      "headline": "🚀 AI 世界大瓜连连，今天你瓜了吗？",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [
+        "AI伦理",
+        "AI应用",
+        "AI技术",
+        "AI芯片",
+        "AI未来"
+      ],
+      "file": "data/issues/2026-12-29.json"
+    },
     {
       "date": "2026-12-28",
       "issue_no": 7,
