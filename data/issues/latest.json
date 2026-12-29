@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-29",
-  "issue_no": 8,
-  "personalized_for": "通用大众轻松视角",
-  "headline": "🚀 AI 世界大瓜连连，今天你瓜了吗？",
+  "date": "2026-12-30",
+  "issue_no": 9,
+  "personalized_for": "AI小白也能轻松懂",
+  "headline": "🤖 AI界热闹非凡，你get了吗？",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "blurb": "AI 工程师在 Claude Desktop 中植入了木马，这瓜有点大！",
-      "why_it_matters_to_you": "让你知道，AI 世界的安全风险也很大，得时刻警惕。",
+      "title": "AI大厂内斗，代码被偷？",
+      "blurb": "谷歌表示有人复制了Gemini 4的代码。",
+      "why_it_matters_to_you": "这让你知道，即使是AI大厂，也逃不过内斗。",
       "source": "Hacker News",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
     },
     {
       "emoji": "🔍",
-      "title": "Anthropic is stealing researchers' work and banning their accounts?",
-      "blurb": "Anthropic 被指控剽窃研究者的成果并封禁账号，这瓜有点黑！",
-      "why_it_matters_to_you": "让你看到，AI 界也存在着利益冲突和道德困境。",
-      "source": "Hacker News",
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211"
+      "title": "Claude的隐私问题",
+      "blurb": "Anthropic移除了Claude Desktop中悄悄扫描设备的模块。",
+      "why_it_matters_to_you": "提醒你关注AI工具的隐私问题。",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
     },
     {
-      "emoji": "🤖",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "blurb": "日本年度热词是「gyurareru」，意为被 AI 取代工作，这瓜有点现实！",
-      "why_it_matters_to_you": "让你意识到，AI 的发展可能带来就业挑战。",
-      "source": "The Verge AI",
-      "url": "https://www.nippon.com/en/articles/-/58275"
+      "emoji": "💰",
+      "title": "AI成本大降",
+      "blurb": "AI投资者和创始人预测，2027年AI将更便宜使用，但更贵建造。",
+      "why_it_matters_to_you": "这可能会影响你未来对AI技术的投资决策。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
     }
   ],
   "cards": [
@@ -37,11 +37,11 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "Anthropic 被指控剽窃研究者的成果并封禁账号，这是真的吗？",
+      "question": "PlayStation一直在用你的数据训练AI？",
       "options": [
         {
           "key": "A",
-          "label": "真的！AI界的黑暗面"
+          "label": "真的！索尼悄悄干的"
         },
         {
           "key": "B",
@@ -49,171 +49,141 @@
         }
       ],
       "answer": "A",
-      "right_reply": "猜对了！AI界的黑暗面真是让人咋舌。",
-      "twist_reply": "哎呀，看来你对AI界的事还挺了解的，这瓜你吃对啦！",
-      "why_it_matters_to_you": "让你知道，AI界也有利益冲突和道德困境。",
-      "geek_note": "Anthropic 是一家专注于AI研究的公司，此次事件引发了广泛关注。",
-      "source_name": "Hacker News",
-      "source_url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "concept": {
-        "name": "AI伦理",
-        "one_liner": "AI发展过程中，关于伦理和道德的探讨。",
-        "emoji": "🔬"
-      }
+      "right_reply": "哈哈，果然是AI界的隐形巨头。",
+      "twist_reply": "没想到吧，游戏机也能搞AI。",
+      "why_it_matters_to_you": "提醒你注意日常生活中的AI应用。",
+      "geek_note": "AI技术已经渗透到我们生活的方方面面。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
     },
     {
       "id": 2,
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
-      "topic": "未来生活",
-      "question": "以下哪个不是AI可能带来的变革？",
+      "topic": "开源界",
+      "question": "Linux man-pages不再维护的原因是什么？",
       "options": [
         {
           "key": "A",
-          "label": "无人驾驶汽车"
+          "label": "资金问题"
         },
         {
           "key": "B",
-          "label": "自动翻译器"
+          "label": "技术过时"
         },
         {
           "key": "C",
-          "label": "时间旅行"
+          "label": "开发者流失"
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "option_replies": {
-        "A": "无人驾驶汽车，这可是AI的强项。",
-        "B": "自动翻译器，AI已经可以做到实时翻译。",
-        "C": "时间旅行？这可是科幻电影里的情节，AI目前还做不到。"
+        "A": "没错，资金问题导致了维护中断。",
+        "B": "技术过时可能是原因之一，但不是主要原因。",
+        "C": "开发者流失确实有，但资金问题是根本。"
       },
-      "why_it_matters_to_you": "让你了解AI可能带来的变革，为未来做好准备。",
-      "geek_note": "时间旅行目前属于理论物理范畴，与AI技术无关。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
-      "concept": {
-        "name": "AI应用",
-        "one_liner": "AI技术在各个领域的应用和影响。",
-        "emoji": "🌐"
-      }
+      "why_it_matters_to_you": "这让你了解到开源项目面临的挑战。",
+      "geek_note": "开源项目需要持续的资金支持才能维持。"
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "AI神器",
-      "question": "以下哪个不是AI界的‘明星’？",
+      "topic": "打工人",
+      "question": "MCP协议在AI界的角色，类似于什么？",
       "options": [
         {
           "key": "A",
-          "label": "GPT-3"
+          "label": "AI界的Type-C通用接口"
         },
         {
           "key": "B",
-          "label": "BERT"
+          "label": "AI界的Wi-Fi"
         },
         {
           "key": "C",
-          "label": "Wi-Fi"
+          "label": "AI界的蓝牙"
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "option_replies": {
-        "A": "GPT-3，自然语言处理领域的明星。",
-        "B": "BERT，预训练语言模型领域的明星。",
-        "C": "Wi-Fi，虽然很常见，但不是AI界的‘明星’。"
+        "A": "没错，MCP协议就像AI界的Type-C，通用且高效。",
+        "B": "Wi-Fi虽然广泛，但不如Type-C直接。",
+        "C": "蓝牙连接速度较慢，不适合AI。"
       },
-      "why_it_matters_to_you": "让你了解AI界的明星技术，为你的项目选择提供参考。",
-      "geek_note": "Wi-Fi 是一种无线通信技术，与AI技术不同。",
-      "source_name": "Hacker News",
-      "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "concept": {
-        "name": "AI技术",
-        "one_liner": "AI技术的基本概念和发展趋势。",
-        "emoji": "🔧"
-      }
+      "why_it_matters_to_you": "这让你对AI技术有更直观的理解。",
+      "geek_note": "MCP协议是一种高速数据传输协议，适用于AI设备。"
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "AI神器",
-      "question": "Nvidia的AI芯片使用全球6-9%的EUV产能，这是真的吗？",
+      "topic": "未来生活",
+      "question": "Claude的办公套件会让工作变得更糟？",
       "options": [
         {
           "key": "A",
-          "label": "真的！Nvidia的AI芯片需求量巨大"
+          "label": "真的！功能太多，容易分心"
         },
         {
           "key": "B",
-          "label": "假的！数据不准确"
+          "label": "假的！提高效率神器"
+        },
+        {
+          "key": "C",
+          "label": "不好说，看个人习惯"
         }
       ],
       "answer": "A",
-      "right_reply": "没错！Nvidia的AI芯片在全球市场上占据了重要地位。",
-      "twist_reply": "看来你对AI芯片的市场份额还挺了解的，这瓜你吃对啦！",
-      "why_it_matters_to_you": "让你了解AI芯片市场的竞争格局。",
-      "geek_note": "EUV是极紫外光刻技术的简称，用于制造高端芯片。",
-      "source_name": "Hacker News",
-      "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "concept": {
-        "name": "AI芯片",
-        "one_liner": "AI芯片是AI系统的重要组成部分。",
-        "emoji": "🔍"
-      }
+      "right_reply": "哈哈，功能太多确实容易让人分心。",
+      "twist_reply": "原来AI也能让人陷入选择困难。",
+      "why_it_matters_to_you": "这让你对AI办公工具有了新的认识。",
+      "geek_note": "AI办公工具的设计需要考虑用户体验。"
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
-      "topic": "未来生活",
-      "question": "你觉得AI会在未来取代人类吗？",
+      "topic": "大厂整活",
+      "question": "你认为2027年AI技术将如何发展？",
       "options": [
         {
           "key": "A",
-          "label": "会，AI将彻底改变我们的生活方式"
+          "label": "AI将更加普及，成为日常生活的一部分"
         },
         {
           "key": "B",
-          "label": "不会，AI只是工具，不会取代人类"
+          "label": "AI技术将面临更多监管，发展受限"
         },
         {
           "key": "C",
-          "label": "两者都有可能，取决于AI的发展方向"
+          "label": "AI技术将保持现状，缓慢发展"
         }
       ],
       "option_replies": {
-        "A": "选A的趣味锐评：AI时代，人类将面临前所未有的挑战。",
-        "B": "选B的趣味锐评：AI只是工具，人类才是主导者。",
-        "C": "选C的趣味锐评：AI的未来，取决于我们如何引导它的发展。"
+        "A": "选A的，你对未来充满期待。",
+        "B": "选B的，你对AI的发展有些担忧。",
+        "C": "选C的，你比较保守，喜欢稳定。"
       },
-      "why_it_matters_to_you": "让你思考AI对未来生活的影响，为未来的自己做好准备。",
-      "geek_note": "AI的发展方向和伦理问题需要我们共同关注。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
-      "concept": {
-        "name": "AI未来",
-        "one_liner": "AI的未来发展方向和可能带来的影响。",
-        "emoji": "🌟"
-      }
+      "answer": null
     }
   ],
-  "share_quote": "AI，这个时代的‘黑科技’，你准备好迎接它带来的变革了吗？",
+  "share_quote": "2027年，AI将更便宜，但更贵建造。",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "你今天的吃瓜雷达灵敏度满分！"
+      "desc": "你今天吃瓜吃得很到位啊！"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "你今天的吃瓜之旅轻松愉快！"
+      "desc": "看来你今天很放松，享受AI带来的乐趣。"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "你今天的吃瓜之旅收获满满！"
+      "desc": "你对AI的冷知识了解得真多！"
     }
   ]
 }

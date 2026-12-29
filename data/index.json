@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-28T21:47:06.112838+00:00",
+  "updated_at": "2026-12-29T19:19:53.773249+00:00",
   "issues": [
+    {
+      "date": "2026-12-30",
+      "issue_no": 9,
+      "headline": "🤖 AI界热闹非凡，你get了吗？",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [],
+      "file": "data/issues/2026-12-30.json"
+    },
     {
       "date": "2026-12-29",
       "issue_no": 8,
