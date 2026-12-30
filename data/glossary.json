@@ -1,17 +1,29 @@
 {
-  "updated_at": "2026-12-29T19:19:53.773451+00:00",
-  "total": 18,
+  "updated_at": "2026-12-30T23:26:39.633273+00:00",
+  "total": 19,
   "concepts": [
     {
       "name": "AI伦理",
       "emoji": "🔬",
-      "one_liner": "AI发展过程中，关于伦理和道德的探讨。",
+      "one_liner": "AI在道德和伦理上的判断，需要人类来引导和规范。",
       "topic": "AI神器",
       "dates": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "count": 2,
+      "latest_url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+    },
+    {
+      "name": "AI安全",
+      "emoji": "🔐",
+      "one_liner": "AI安全关乎数据安全和隐私，需要我们共同关注。",
+      "topic": "大厂整活",
+      "dates": [
+        "2026-12-31"
       ],
       "count": 1,
-      "latest_url": "https://twitter.com/centendwiz/status/2137249654743941211"
+      "latest_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
     },
     {
       "name": "AI应用",

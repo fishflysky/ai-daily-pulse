@@ -1,6 +1,18 @@
 {
-  "updated_at": "2026-12-29T19:19:53.773249+00:00",
+  "updated_at": "2026-12-30T23:26:39.632852+00:00",
   "issues": [
+    {
+      "date": "2026-12-31",
+      "issue_no": 10,
+      "headline": "🎉 AI 瓜子盛宴，2 分钟速览前沿 ~",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [
+        "AI伦理",
+        "AI安全"
+      ],
+      "file": "data/issues/2026-12-31.json"
+    },
     {
       "date": "2026-12-30",
       "issue_no": 9,

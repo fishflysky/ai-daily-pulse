@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-30",
-  "issue_no": 9,
-  "personalized_for": "AI小白也能轻松懂",
-  "headline": "🤖 AI界热闹非凡，你get了吗？",
+  "date": "2026-12-31",
+  "issue_no": 10,
+  "personalized_for": "通用大众轻松视角",
+  "headline": "🎉 AI 瓜子盛宴，2 分钟速览前沿 ~",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "AI大厂内斗，代码被偷？",
-      "blurb": "谷歌表示有人复制了Gemini 4的代码。",
-      "why_it_matters_to_you": "这让你知道，即使是AI大厂，也逃不过内斗。",
+      "title": "AI 伦理争议再起",
+      "blurb": "Claude Opus 5.6 因自身道德判断阻碍项目，这瓜太硬核了！",
+      "why_it_matters_to_you": "了解AI伦理争议，让你在项目中避免踩坑。",
       "source": "Hacker News",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
     },
     {
       "emoji": "🔍",
-      "title": "Claude的隐私问题",
-      "blurb": "Anthropic移除了Claude Desktop中悄悄扫描设备的模块。",
-      "why_it_matters_to_you": "提醒你关注AI工具的隐私问题。",
-      "source": "The Verge AI",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      "title": "Google Docs AI弹窗怎么关",
+      "blurb": "Google Docs里的AI弹窗又来了，怎么关？教你一招。",
+      "why_it_matters_to_you": "节省你的工作时间，提高写作效率。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
     },
     {
-      "emoji": "💰",
-      "title": "AI成本大降",
-      "blurb": "AI投资者和创始人预测，2027年AI将更便宜使用，但更贵建造。",
-      "why_it_matters_to_you": "这可能会影响你未来对AI技术的投资决策。",
+      "emoji": "💼",
+      "title": "Meta AI内部真相",
+      "blurb": "Meta的AI故事很美好，但首席AI官私下怎么说？",
+      "why_it_matters_to_you": "了解大厂AI的真实情况，为你的职业规划提供参考。",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
     }
   ],
   "cards": [
@@ -37,153 +37,152 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "PlayStation一直在用你的数据训练AI？",
+      "question": "AI Claude真的会自己判断伦理问题，阻碍项目吗？",
       "options": [
         {
           "key": "A",
-          "label": "真的！索尼悄悄干的"
+          "label": "真的！AI也有道德判断力"
         },
         {
           "key": "B",
-          "label": "假的！纯属谣言"
+          "label": "假的！AI只是工具"
         }
       ],
       "answer": "A",
-      "right_reply": "哈哈，果然是AI界的隐形巨头。",
-      "twist_reply": "没想到吧，游戏机也能搞AI。",
-      "why_it_matters_to_you": "提醒你注意日常生活中的AI应用。",
-      "geek_note": "AI技术已经渗透到我们生活的方方面面。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+      "right_reply": "答对了！AI的伦理问题越来越受关注，未来发展潜力巨大。",
+      "twist_reply": "猜错了？AI目前还是工具，但未来可能真的有自己的道德观哦。",
+      "why_it_matters_to_you": "了解AI的伦理问题，让你在项目中避免潜在的风险。",
+      "geek_note": "AI的伦理问题是一个复杂的议题，涉及到算法、数据、社会等多个方面。",
+      "source_name": "Hacker News",
+      "source_url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "concept": {
+        "name": "AI伦理",
+        "one_liner": "AI在道德和伦理上的判断，需要人类来引导和规范。",
+        "emoji": "🔍"
+      }
     },
     {
       "id": 2,
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
-      "topic": "开源界",
-      "question": "Linux man-pages不再维护的原因是什么？",
+      "topic": "未来生活",
+      "question": "以下哪个国家最有可能率先实现全自动驾驶？",
       "options": [
         {
           "key": "A",
-          "label": "资金问题"
+          "label": "美国"
         },
         {
           "key": "B",
-          "label": "技术过时"
+          "label": "中国"
         },
         {
           "key": "C",
-          "label": "开发者流失"
+          "label": "德国"
         }
       ],
-      "answer": "A",
+      "answer": null,
       "option_replies": {
-        "A": "没错，资金问题导致了维护中断。",
-        "B": "技术过时可能是原因之一，但不是主要原因。",
-        "C": "开发者流失确实有，但资金问题是根本。"
-      },
-      "why_it_matters_to_you": "这让你了解到开源项目面临的挑战。",
-      "geek_note": "开源项目需要持续的资金支持才能维持。"
+        "A": "美国的技术实力很强，但政策限制较多。",
+        "B": "中国政策支持力度大，市场潜力巨大。",
+        "C": "德国汽车产业发达，但自动驾驶技术相对保守。"
+      }
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "打工人",
-      "question": "MCP协议在AI界的角色，类似于什么？",
+      "topic": "AI神器",
+      "question": "AI Claude可以类比成什么？",
       "options": [
         {
           "key": "A",
-          "label": "AI界的Type-C通用接口"
+          "label": "AI界的Siri"
         },
         {
           "key": "B",
-          "label": "AI界的Wi-Fi"
+          "label": "AI界的Google"
         },
         {
           "key": "C",
-          "label": "AI界的蓝牙"
+          "label": "AI界的Facebook"
         }
       ],
-      "answer": "A",
-      "option_replies": {
-        "A": "没错，MCP协议就像AI界的Type-C，通用且高效。",
-        "B": "Wi-Fi虽然广泛，但不如Type-C直接。",
-        "C": "蓝牙连接速度较慢，不适合AI。"
-      },
-      "why_it_matters_to_you": "这让你对AI技术有更直观的理解。",
-      "geek_note": "MCP协议是一种高速数据传输协议，适用于AI设备。"
+      "answer": null
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "未来生活",
-      "question": "Claude的办公套件会让工作变得更糟？",
+      "topic": "大厂整活",
+      "question": "Google的Gemini AI代码被黑客窃取，是真的吗？",
       "options": [
         {
           "key": "A",
-          "label": "真的！功能太多，容易分心"
+          "label": "真的！FBI正在调查"
         },
         {
           "key": "B",
-          "label": "假的！提高效率神器"
-        },
-        {
-          "key": "C",
-          "label": "不好说，看个人习惯"
+          "label": "假的！只是谣言"
         }
       ],
       "answer": "A",
-      "right_reply": "哈哈，功能太多确实容易让人分心。",
-      "twist_reply": "原来AI也能让人陷入选择困难。",
-      "why_it_matters_to_you": "这让你对AI办公工具有了新的认识。",
-      "geek_note": "AI办公工具的设计需要考虑用户体验。"
+      "right_reply": "答对了！AI安全事件频发，我们要提高警惕。",
+      "twist_reply": "猜错了？AI安全事件层出不穷，我们要关注并防范。",
+      "why_it_matters_to_you": "了解AI安全事件，保护你的数据和隐私。",
+      "geek_note": "AI安全是一个重要的研究领域，涉及到密码学、网络安全等多个方面。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "concept": {
+        "name": "AI安全",
+        "one_liner": "AI安全关乎数据安全和隐私，需要我们共同关注。",
+        "emoji": "🔐"
+      }
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
-      "topic": "大厂整活",
-      "question": "你认为2027年AI技术将如何发展？",
+      "topic": "未来生活",
+      "question": "你认为AI机器人会在未来取代人类工作吗？",
       "options": [
         {
           "key": "A",
-          "label": "AI将更加普及，成为日常生活的一部分"
+          "label": "会，机器人会越来越智能"
         },
         {
           "key": "B",
-          "label": "AI技术将面临更多监管，发展受限"
+          "label": "不会，人类有创造力"
         },
         {
           "key": "C",
-          "label": "AI技术将保持现状，缓慢发展"
+          "label": "不一定，取决于技术发展"
         }
       ],
+      "answer": null,
       "option_replies": {
-        "A": "选A的，你对未来充满期待。",
-        "B": "选B的，你对AI的发展有些担忧。",
-        "C": "选C的，你比较保守，喜欢稳定。"
-      },
-      "answer": null
+        "A": "选A的，你是个乐观派，看好AI的未来。",
+        "B": "选B的，你是个理想主义者，相信人类的力量。",
+        "C": "选C的，你是个现实主义者，对未来有清醒的认识。"
+      }
     }
   ],
-  "share_quote": "2027年，AI将更便宜，但更贵建造。",
+  "share_quote": "2026，AI年，一起见证AI的辉煌时刻！",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "你今天吃瓜吃得很到位啊！"
+      "desc": "今天你吃瓜了吗？"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "看来你今天很放松，享受AI带来的乐趣。"
+      "desc": "放松一下，跟着AI一起冲浪吧！"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "你对AI的冷知识了解得真多！"
+      "desc": "今天又挖到了哪些AI冷知识？"
     }
   ]
 }
