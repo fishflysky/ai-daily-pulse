@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-31",
-  "issue_no": 10,
+  "date": "2027-01-01",
+  "issue_no": 11,
   "personalized_for": "通用大众轻松视角",
-  "headline": "🎉 AI 瓜子盛宴，2 分钟速览前沿 ~",
+  "headline": "🍿 AI 大瓜季：2分钟吃遍天下 AI 美食！",
   "mood_tag": "🍿 吃瓜大日",
   "read_minutes": 2,
   "tldr": [
     {
       "emoji": "🚀",
-      "title": "AI 伦理争议再起",
-      "blurb": "Claude Opus 5.6 因自身道德判断阻碍项目，这瓜太硬核了！",
-      "why_it_matters_to_you": "了解AI伦理争议，让你在项目中避免踩坑。",
+      "title": "Claude Sift beacon 亮相，AI 信号增强新利器？",
+      "blurb": "新工具能增强 AI 信号，听起来像是未来战士的装备！",
+      "why_it_matters_to_you": "想要了解未来 AI 技术的小伙伴，这可是个新鲜货！",
       "source": "Hacker News",
-      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
     },
     {
-      "emoji": "🔍",
-      "title": "Google Docs AI弹窗怎么关",
-      "blurb": "Google Docs里的AI弹窗又来了，怎么关？教你一招。",
-      "why_it_matters_to_you": "节省你的工作时间，提高写作效率。",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+      "emoji": "🎨",
+      "title": "Ladybird 软件升级，Windows 用户也来享受 AI 绘画乐趣！",
+      "blurb": "Windows 用户终于也能用 Ladybird 享受 AI 绘画的魅力了，艺术与科技的结合！",
+      "why_it_matters_to_you": "如果你是设计或创意领域的从业者，这个升级会让你的工作更高效。",
+      "source": "Hacker News",
+      "url": "https://ladybird.org/posts/windows-alpha/"
     },
     {
-      "emoji": "💼",
-      "title": "Meta AI内部真相",
-      "blurb": "Meta的AI故事很美好，但首席AI官私下怎么说？",
-      "why_it_matters_to_you": "了解大厂AI的真实情况，为你的职业规划提供参考。",
+      "emoji": "📜",
+      "title": "AI 项目起死回生记，看看哪些曾经让我们失望的 AI 仍在坚持",
+      "blurb": "曾经的 AI 大神，如今境遇如何？让我们一起回顾那些起起落落的 AI 项目。",
+      "why_it_matters_to_you": "了解 AI 行业的发展历程，对未来趋势有更深的洞察。",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/"
     }
   ],
   "cards": [
@@ -37,152 +37,134 @@
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
       "topic": "AI神器",
-      "question": "AI Claude真的会自己判断伦理问题，阻碍项目吗？",
+      "question": "Meta 的 AI 数据中心真的能消耗整个新奥尔良一年的用电量？",
       "options": [
         {
           "key": "A",
-          "label": "真的！AI也有道德判断力"
+          "label": "真的！电力巨头"
         },
         {
           "key": "B",
-          "label": "假的！AI只是工具"
+          "label": "假的！只是个玩笑"
         }
       ],
       "answer": "A",
-      "right_reply": "答对了！AI的伦理问题越来越受关注，未来发展潜力巨大。",
-      "twist_reply": "猜错了？AI目前还是工具，但未来可能真的有自己的道德观哦。",
-      "why_it_matters_to_you": "了解AI的伦理问题，让你在项目中避免潜在的风险。",
-      "geek_note": "AI的伦理问题是一个复杂的议题，涉及到算法、数据、社会等多个方面。",
-      "source_name": "Hacker News",
-      "source_url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-      "concept": {
-        "name": "AI伦理",
-        "one_liner": "AI在道德和伦理上的判断，需要人类来引导和规范。",
-        "emoji": "🔍"
-      }
+      "right_reply": "没错！Meta 的数据中心野心勃勃，电力消耗惊人。",
+      "twist_reply": "哈，其实是个夸张的说法，但Meta的AI野心确实不容小觑。",
+      "why_it_matters_to_you": "了解大型科技公司对能源的影响，对环保科技有兴趣的同学不妨关注。",
+      "geek_note": "大型数据中心是高能耗设施，但同时也是推动科技发展的重要力量。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
     },
     {
       "id": 2,
       "type": "intuition",
       "badge": "🎯 直觉猜猜看",
-      "topic": "未来生活",
-      "question": "以下哪个国家最有可能率先实现全自动驾驶？",
+      "topic": "开源界",
+      "question": "以下哪个不是 HuggingFace Daily Papers 上的论文标题？",
       "options": [
         {
           "key": "A",
-          "label": "美国"
+          "label": "Rethinking Scene Graphs in the Foundation Model Era"
         },
         {
           "key": "B",
-          "label": "中国"
+          "label": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models"
         },
         {
           "key": "C",
-          "label": "德国"
+          "label": "Ladybird is now available for Windows"
         }
       ],
-      "answer": null,
+      "answer": "C",
       "option_replies": {
-        "A": "美国的技术实力很强，但政策限制较多。",
-        "B": "中国政策支持力度大，市场潜力巨大。",
-        "C": "德国汽车产业发达，但自动驾驶技术相对保守。"
+        "A": "这篇文章讨论了基础模型时代的场景图重构。",
+        "B": "这篇论文分析了全双工语音模型中的缓存淘汰机制。",
+        "C": "这是 Ladybird 的新闻，和论文无关。"
       }
     },
     {
       "id": 3,
       "type": "analogy",
       "badge": "🔮 生活类比题",
-      "topic": "AI神器",
-      "question": "AI Claude可以类比成什么？",
+      "topic": "未来生活",
+      "question": "场景图在 AI 领域的作用，可以类比成什么？",
       "options": [
         {
           "key": "A",
-          "label": "AI界的Siri"
+          "label": "地图导航"
         },
         {
           "key": "B",
-          "label": "AI界的Google"
+          "label": "烹饪食谱"
         },
         {
           "key": "C",
-          "label": "AI界的Facebook"
+          "label": "建筑蓝图"
         }
       ],
-      "answer": null
+      "answer": "C",
+      "right_reply": "是的，场景图就像是建筑蓝图，帮助 AI 理解和构建复杂世界。",
+      "twist_reply": "看来你对 AI 领域还是有所了解的，但场景图更像是一种理解世界的方式，而非蓝图。",
+      "why_it_matters_to_you": "了解 AI 理解世界的方式，有助于你更好地与 AI 沟通。",
+      "geek_note": "场景图是描述图像中对象及其关系的一种方式，对于 AI 理解视觉信息非常重要。"
     },
     {
       "id": 4,
       "type": "true_or_myth",
       "badge": "⚡ 真假吃瓜",
-      "topic": "大厂整活",
-      "question": "Google的Gemini AI代码被黑客窃取，是真的吗？",
+      "topic": "打工人",
+      "question": "AI 生成图像只是像素的重建？",
       "options": [
         {
           "key": "A",
-          "label": "真的！FBI正在调查"
+          "label": "真的！AI 只会像素级操作"
         },
         {
           "key": "B",
-          "label": "假的！只是谣言"
+          "label": "假的！AI 有更高的艺术境界"
         }
       ],
-      "answer": "A",
-      "right_reply": "答对了！AI安全事件频发，我们要提高警惕。",
-      "twist_reply": "猜错了？AI安全事件层出不穷，我们要关注并防范。",
-      "why_it_matters_to_you": "了解AI安全事件，保护你的数据和隐私。",
-      "geek_note": "AI安全是一个重要的研究领域，涉及到密码学、网络安全等多个方面。",
-      "source_name": "The Verge AI",
-      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-      "concept": {
-        "name": "AI安全",
-        "one_liner": "AI安全关乎数据安全和隐私，需要我们共同关注。",
-        "emoji": "🔐"
-      }
+      "answer": "B",
+      "right_reply": "完全正确！AI 在生成图像时不仅仅是像素重建，它还能创造全新的艺术形式。",
+      "twist_reply": "看来你对 AI 也有一定的了解，AI 在艺术创造上远超我们的想象。",
+      "why_it_matters_to_you": "对于从事创意工作的小伙伴来说，AI 可以成为你的艺术伙伴。",
+      "geek_note": "AI 图像生成技术已经超越了像素级操作，能够在视觉层面上进行创造性的表达。"
     },
     {
       "id": 5,
       "type": "hot_take",
       "badge": "💬 压轴站队投票",
-      "topic": "未来生活",
-      "question": "你认为AI机器人会在未来取代人类工作吗？",
-      "options": [
-        {
-          "key": "A",
-          "label": "会，机器人会越来越智能"
-        },
-        {
-          "key": "B",
-          "label": "不会，人类有创造力"
-        },
-        {
-          "key": "C",
-          "label": "不一定，取决于技术发展"
-        }
-      ],
-      "answer": null,
+      "topic": "大厂整活",
+      "question": "你认为哪家科技公司的 AI 发展最值得关注？",
+      "options": {
+        "A": "Google",
+        "B": "Amazon",
+        "C": "Microsoft"
+      },
       "option_replies": {
-        "A": "选A的，你是个乐观派，看好AI的未来。",
-        "B": "选B的，你是个理想主义者，相信人类的力量。",
-        "C": "选C的，你是个现实主义者，对未来有清醒的认识。"
+        "A": "选A的小伙伴，谷歌的AI实力不容小觑，技术前沿。",
+        "B": "选B的小伙伴，亚马逊的AI在电商领域的应用广泛，商业价值高。",
+        "C": "选C的小伙伴，微软的AI在多个领域都有所建树，稳健发展。"
       }
     }
   ],
-  "share_quote": "2026，AI年，一起见证AI的辉煌时刻！",
+  "share_quote": "今天的 AI 新闻，让人感叹：未来已来，AI 正在改变一切！",
   "personas": [
     {
       "min_hits": 4,
       "title": "前沿吃瓜雷达 📡",
-      "desc": "今天你吃瓜了吗？"
+      "desc": "今天吃瓜吃出了新高度！"
     },
     {
       "min_hits": 2,
       "title": "松弛冲浪玩家 🏄",
-      "desc": "放松一下，跟着AI一起冲浪吧！"
+      "desc": "跟着 AI 的浪，轻松冲一波！"
     },
     {
       "min_hits": 0,
       "title": "冷知识宝藏猎人 💎",
-      "desc": "今天又挖到了哪些AI冷知识？"
+      "desc": "今天又发现了几个 AI 冷知识宝藏！"
     }
   ]
 }
