@@ -1,0 +1,183 @@
+{
+  "date": "2027-01-02",
+  "issue_no": 12,
+  "personalized_for": "AI大众版",
+  "headline": "🚀 AI瓜熟蒂落，2分钟速览！",
+  "mood_tag": "🍿 吃瓜大日",
+  "read_minutes": 2,
+  "tldr": [
+    {
+      "emoji": "🚀",
+      "title": "ChatGPT Desktop传代码？",
+      "blurb": "ChatGPT Desktop上传了本地代码，隐私设置被绕过。",
+      "why_it_matters_to_you": "用AI工具时，得留心隐私和数据安全。",
+      "source": "Hacker News",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    },
+    {
+      "emoji": "🔍",
+      "title": "AI会算新数学？",
+      "blurb": "AI正在创造出连专家都感到奇怪的数学。",
+      "why_it_matters_to_you": "AI的创造力边界越来越广，未来可能颠覆我们对数学的理解。",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+    },
+    {
+      "emoji": "🔒",
+      "title": "AI新法规来了？",
+      "blurb": "2027年新科技法规限制AI和社交媒体的使用。",
+      "why_it_matters_to_you": "AI和社交媒体的使用将更加规范，对我们的日常生活有直接影响。",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "ChatGPT Desktop上传了本地代码，隐私设置被绕过？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！离谱但合理"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属瞎编"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错，AI工具的隐私问题得重视啊！",
+      "twist_reply": "哈哈，AI的隐私设置有时候比密码还容易绕过呢。",
+      "why_it_matters_to_you": "用AI工具时，得留心隐私和数据安全。",
+      "geek_note": "AI工具的数据处理能力强大，但隐私保护措施可能不够完善。",
+      "source_name": "Hacker News",
+      "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    },
+    {
+      "id": 2,
+      "type": "intuition",
+      "badge": "🎯 直觉猜猜看",
+      "topic": "AI神器",
+      "question": "以下哪个不是AI正在创造的数学？",
+      "options": [
+        {
+          "key": "A",
+          "label": "传统数学"
+        },
+        {
+          "key": "B",
+          "label": "抽象数学"
+        },
+        {
+          "key": "C",
+          "label": "AI数学"
+        }
+      ],
+      "answer": "A",
+      "option_replies": {
+        "A": "传统数学是历史悠久的，AI只是用得更多。",
+        "B": "抽象数学太抽象了，AI可能不太感兴趣。",
+        "C": "AI数学？听起来像是AI自己创造的数学，但其实是AI在用传统数学解决问题。"
+      }
+    },
+    {
+      "id": 3,
+      "type": "analogy",
+      "badge": "🔮 生活类比题",
+      "topic": "AI神器",
+      "question": "AI新法规对我们的生活，就像什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "交通规则对驾驶"
+        },
+        {
+          "key": "B",
+          "label": "食品安全对烹饪"
+        },
+        {
+          "key": "C",
+          "label": "环保法规对工业生产"
+        }
+      ],
+      "answer": "A",
+      "option_replies": {
+        "A": "交通规则让驾驶更安全，AI法规让AI生活更安全。",
+        "B": "食品安全让食物更健康，AI法规让AI产品更健康。",
+        "C": "环保法规让环境更清洁，AI法规让AI更环保。"
+      }
+    },
+    {
+      "id": 4,
+      "type": "true_or_myth",
+      "badge": "⚡ 真假吃瓜",
+      "topic": "AI神器",
+      "question": "Anthropic不小心把聊天和位置数据给了第三方？",
+      "options": [
+        {
+          "key": "A",
+          "label": "真的！离谱但合理"
+        },
+        {
+          "key": "B",
+          "label": "假的！纯属瞎编"
+        }
+      ],
+      "answer": "A",
+      "right_reply": "没错，数据安全是AI的大问题。",
+      "twist_reply": "AI的数据泄露，就像手机没锁屏，隐私飞走了。",
+      "why_it_matters_to_you": "AI的数据安全，关系到我们每个人的隐私。",
+      "geek_note": "AI公司应该加强数据安全措施，保护用户隐私。",
+      "source_name": "The Verge AI",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+      "id": 5,
+      "type": "hot_take",
+      "badge": "💬 压轴站队投票",
+      "topic": "AI神器",
+      "question": "以下哪个是你对AI新法规的看法？",
+      "options": [
+        {
+          "key": "A",
+          "label": "AI法规太严格，限制了创新"
+        },
+        {
+          "key": "B",
+          "label": "AI法规很有必要，保护了我们的隐私"
+        },
+        {
+          "key": "C",
+          "label": "AI法规还不够，需要更严格的监管"
+        }
+      ],
+      "answer": null,
+      "option_replies": {
+        "A": "AI法规太严格，限制了创新",
+        "B": "AI法规很有必要，保护了我们的隐私",
+        "C": "AI法规还不够，需要更严格的监管"
+      }
+    }
+  ],
+  "share_quote": "AI新法规来了，你的隐私更安全了。",
+  "personas": [
+    {
+      "min_hits": 4,
+      "title": "前沿吃瓜雷达 📡",
+      "desc": "吃瓜达人，AI新闻一把抓！"
+    },
+    {
+      "min_hits": 2,
+      "title": "松弛冲浪玩家 🏄",
+      "desc": "轻松看AI，快乐工作日！"
+    },
+    {
+      "min_hits": 0,
+      "title": "冷知识宝藏猎人 💎",
+      "desc": "AI冷知识，一网打尽！"
+    }
+  ]
+}

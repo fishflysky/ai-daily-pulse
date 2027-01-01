@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-31T19:12:10.724029+00:00",
+  "updated_at": "2027-01-01T19:11:12.776290+00:00",
   "issues": [
+    {
+      "date": "2027-01-02",
+      "issue_no": 12,
+      "headline": "🚀 AI瓜熟蒂落，2分钟速览！",
+      "mood_tag": "🍿 吃瓜大日",
+      "card_count": 5,
+      "concepts": [],
+      "file": "data/issues/2027-01-02.json"
+    },
     {
       "date": "2027-01-01",
       "issue_no": 11,
